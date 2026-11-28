@@ -41,6 +41,8 @@ const sizesFor = (width: number, height: number) => {
 const pageUrl = new URL('/photography/', Astro.site).href;
 const ids = schemaIds(Astro.site);
 const title = `Photography by ${profile.name}`;
+// The sheet starts with this many photos; the rest come in batches, so phones don't load hundreds at once.
+const PAGE = 48;
 const description = `Photography by ${profile.name} (${profile.shortName}): city skylines, architecture and travel, also published on Unsplash.`;
 const top = shots[0];
 const localCard = top ? undefined : await getImage({ src: photos[0].src, width: 1200, format: 'jpg', quality: 80 });
@@ -110,7 +112,7 @@ const structuredData = {
     {shots.length > 0 ? (
       <ul class="sheet" data-gallery>
         {shots.map((photo, i) => (
-          <li class="frame" style={`--ratio: ${(photo.width / photo.height).toFixed(4)}; aspect-ratio: ${photo.width} / ${photo.height}; background: ${photo.color};`}>
+          <li class="frame" data-later={i >= PAGE ? '' : undefined} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}; aspect-ratio: ${photo.width} / ${photo.height}; background: ${photo.color};`}>
             <a href={`${photo.page}?${UTM}`} data-full={sized(photo, 2000)} data-page={`${photo.page}?${UTM}`} aria-label={`View larger: ${photo.alt}`}>
               <img
                 src={sized(photo, 600)}
@@ -146,6 +148,11 @@ const structuredData = {
         ))}
       </ul>
     )}
+    {shots.length > PAGE && (
+      <p class="more-photos">
+        <button type="button" class="button" data-more hidden>Show more photos</button>
+      </p>
+    )}
     {shots.length > 0 && <p class="credit">Photos by <a href={profileUrl}>Veer Mickey Shah</a> on <a href={unsplashHome}>Unsplash</a>.</p>}
   </section>
 
@@ -169,6 +176,24 @@ const structuredData = {
 </Base>
 
 <script>
+  // Reveal the rest of the sheet a batch at a time. Without JavaScript every photo shows.
+  const moreButton = document.querySelector<HTMLButtonElement>('[data-more]');
+  if (moreButton) {
+    const BATCH = 48;
+    const update = () => {
+      const left = document.querySelectorAll('.frame[data-later]').length;
+      moreButton.hidden = left === 0;
+      moreButton.textContent = `Show ${Math.min(BATCH, left)} more photos (${left} left)`;
+    };
+    moreButton.addEventListener('click', () => {
+      const next = [...document.querySelectorAll<HTMLElement>('.frame[data-later]')].slice(0, BATCH);
+      next.forEach((frame) => frame.removeAttribute('data-later'));
+      next[0]?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+      update();
+    });
+    update();
+  }
+
   const gallery = document.querySelector<HTMLElement>('[data-gallery]');
   const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
   if (gallery && viewer && typeof viewer.showModal === 'function') {
@@ -354,4 +379,6 @@ const structuredData = {
   .viewer-next { right: 0.75rem; }
 
   @media (prefers-reduced-motion: reduce) { .unsplash svg { transition: none; } }
+  :global(.js) .frame[data-later] { display: none; }
+  .more-photos { margin-top: clamp(1.5rem, 3vw, 2.5rem); display: flex; justify-content: center; }
 </style>

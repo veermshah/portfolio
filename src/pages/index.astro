@@ -52,7 +52,9 @@ const links = ['GitHub', 'LinkedIn', 'Devpost', 'Resume']
 // shipped work and award winners lead.
 const featuredSlugs = new Set(featured.map((f) => f.project.slug));
 const isPrototype = (p: (typeof projects)[number]) => /prototype session/i.test(p.context ?? '');
-const sheet = projects.filter((p) => !featuredSlugs.has(p.slug)).sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
+const sheetAll = projects.filter((p) => !featuredSlugs.has(p.slug)).sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
+// The home page shows a short sheet; the full, filterable list lives on /projects/.
+const sheet = sheetAll.slice(0, 8);
 const siteUrl = new URL('/', Astro.site).href;
 const portrait = await getImage({ src: portraitSrc, width: 640, format: 'jpg' });
 const portraitUrl = new URL(portrait.src, Astro.site).href;
@@ -162,14 +164,6 @@ const structuredData = {
     </ol>
   </section>
 
-  <section id="projects" class="section" aria-labelledby="projects-heading">
-    <header class="section-head" data-rise>
-      <h2 id="projects-heading" class="section-title">More projects <span class="count">{sheet.length}</span></h2>
-      <a class="section-link" href="/projects/">All {projects.length} projects</a>
-    </header>
-    <ProjectGrid projects={sheet} />
-  </section>
-
   <section id="experience" class="section" aria-labelledby="experience-heading">
     <header class="section-head" data-rise>
       <h2 id="experience-heading" class="section-title">Experience</h2>
@@ -227,6 +221,14 @@ const structuredData = {
     </div>
   </section>
 
+  <section id="projects" class="section" aria-labelledby="projects-heading">
+    <header class="section-head" data-rise>
+      <h2 id="projects-heading" class="section-title">More projects</h2>
+      <a class="section-link" href="/projects/">All {projects.length} projects</a>
+    </header>
+    <ProjectGrid projects={sheet} filters={false} />
+  </section>
+
   <section class="contact-section" aria-labelledby="contact-heading">
     <div class="contact-inner" data-rise>
       <h2 id="contact-heading">Let’s talk</h2>
@@ -278,7 +280,7 @@ const structuredData = {
         animation-timeline: scroll(root);
         animation-range: 0 100vh;
       }
-      @keyframes portrait-rise { to { transform: translate3d(0, -18vh, 0) rotate(-1.5deg); } }
+      @keyframes portrait-rise { to { transform: translate3d(0, -18vh, 0); } }
       /* The text lags behind and fades; the dot name in Hero.astro uses the same keyframes. */
       .hero-text {
         animation-name: hero-text-drift; animation-timing-function: linear; animation-fill-mode: both;
@@ -298,10 +300,10 @@ const structuredData = {
         animation-timeline: view();
         animation-range: cover;
       }
-      .select .frame-media :global(img) { --drift: 7%; }
+      .select .frame-media :global(img) { --drift: 2%; }
       @keyframes frame-slide {
-        from { transform: translate3d(0, calc(-1 * var(--drift, 4%)), 0) scale(1.16); }
-        to { transform: translate3d(0, var(--drift, 4%), 0) scale(1.16); }
+        from { transform: translate3d(0, calc(-1 * var(--drift, 1.5%)), 0) scale(1.05); }
+        to { transform: translate3d(0, var(--drift, 1.5%), 0) scale(1.05); }
       }
       /* The picks print in: each frame wipes open from the bottom as it enters, like paper coming
          up in the tray. */
@@ -339,8 +341,8 @@ const structuredData = {
   .bio { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); font-size: var(--step-1); line-height: 1.55; color: var(--muted); max-width: 38rem; text-wrap: pretty; }
   @media (max-width: 40rem) { .bio { font-size: 1.0625rem; line-height: 1.6; } }
   .hero-actions { margin-top: clamp(1.75rem, 3vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-  .contact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.9375rem; }
-  .contact a { color: var(--muted); text-decoration: none; }
+  .contact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-size: 0.9375rem; }
+  .contact a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
   .contact a:hover { color: var(--ink); }
 
   /* Hero over a photo: light text on the dark scrim in both themes. */
