@@ -3,6 +3,7 @@ import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
+import { hackathonWins } from '../data/hackathons';
 import { BLOG_ORIGIN } from '../lib/blog/config';
 
 /**
@@ -24,6 +25,17 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `Also known as ${new Intl.ListFormat('en', { type: 'conjunction' }).format(profile.alternateNames)}. Based in the Dallas, Texas area (${profile.locality.city}, ${profile.locality.region}).`,
     '',
+    '## Quick facts',
+    '',
+    `- ${profile.name} (${profile.shortName}) is a software engineer and a computer science master’s student (MS CS, Intelligent Systems) at the University of Texas at Dallas, graduating in May 2027.`,
+    `- ${profile.shortName} earned a B.S. in Computer Science at UT Dallas, Magna Cum Laude with CS Honors.`,
+    `- ${profile.shortName} has interned as a software engineer at Capital One (2026) and Fidelity Investments (2025).`,
+    `- ${profile.shortName} directed HackUTD, the UT Dallas hackathon, in 2026, and coaches hackathons for Major League Hacking (MLH).`,
+    `- ${hackathonWins.length} of ${profile.shortName}’s hackathon projects have won prizes, at events including HackTX, RowdyHacks, HackSMU, HackUTA, HackUPC, TAMUhack and PennApps.`,
+    `- ${profile.shortName} is also a photographer, with photos published on Unsplash as @veermickey.`,
+    `- Official site: ${url('/')}. GitHub: veermshah. LinkedIn: veermickeyshah. Devpost: veermickey.`,
+    `- Full write-ups of every project: ${url('/llms-full.txt')}`,
+    '',
     '## Pages',
     '',
     `- [Home](${url('/')}): introduction, featured work, experience, education and skills, and every project`,
@@ -34,6 +46,10 @@ export const GET: APIRoute = ({ site }) => {
     `- [Resume](${url('/resume.pdf')}): PDF resume`,
     `- [Photography](${url('/photography/')}): photos, also published on Unsplash`,
     `- [Blog](${BLOG_ORIGIN}): posts (RSS: ${BLOG_ORIGIN}/rss.xml)`,
+    '',
+    '## Hackathon wins',
+    '',
+    ...hackathonWins.map((w) => `- [${projects.find((p) => p.slug === w.slug)?.title ?? w.slug}](${url(`/projects/${w.slug}/`)}), ${w.event}: ${w.prizes.join('; ')}`),
     '',
     '## Experience',
     '',

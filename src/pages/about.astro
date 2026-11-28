@@ -1,15 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import beach from '../assets/photos/me/beach.jpg';
+import slackline from '../assets/photos/me/slackline.jpg';
+import centralPark from '../assets/photos/me/central-park.jpg';
+import cameraCat from '../assets/photos/me/camera-cat.jpg';
 import { profile } from '../data/profile';
 import { hackathonWins } from '../data/hackathons';
 import { breadcrumbs, jsonLd, personRef, schemaIds } from '../lib/seo';
 
 const pageUrl = new URL('/about/', Astro.site).href;
+const photos = [
+  { src: beach, alt: 'Veer Shah smiling at the camera on a pebble beach, with the sea and a hillside town in the background' },
+  { src: cameraCat, alt: 'Veer Shah with a camera on a shoulder strap, petting a black cat on a mountain terrace' },
+  { src: slackline, alt: 'Veer Shah balancing on a slackline on a rooftop lawn, with the Dallas skyline in the background' },
+  { src: centralPark, alt: 'Veer Shah under the tiled ceiling of the Bethesda Terrace arcade in Central Park, New York' },
+];
 const ids = schemaIds(Astro.site);
 const email = profile.links.find((l) => l.label === 'Email')?.href;
 const unsplash = profile.links.find((l) => l.label === 'Unsplash')?.href;
 const title = `About ${profile.shortName} (${profile.name})`;
-const description = `${profile.name} (${profile.shortName}) is a software engineer and UT Dallas master’s student in Richardson, Texas, who builds cloud and AI systems and directed HackUTD in 2026.`;
+const description = `${profile.name} (${profile.shortName}) is a software engineer and UT Dallas master’s student near Dallas who builds cloud and AI systems.`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -44,6 +55,29 @@ const structuredData = {
     </p>
   </header>
 
+  <section class="quick-facts" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="visually-hidden">Quick facts</h2>
+    <p class="facts-summary">
+      {profile.name} ({profile.shortName}) is a software engineer and computer science master’s student at the University of Texas
+      at Dallas, based in Richardson, Texas. Veer has won prizes with {hackathonWins.length} hackathon projects and directed HackUTD
+      in 2026.
+    </p>
+    <dl class="fact-list">
+      <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
+      <div><dt>School</dt><dd>UT Dallas, MS CS ’27</dd></div>
+      <div><dt>Internships</dt><dd>Capital One, Fidelity</dd></div>
+      <div><dt>Hackathon wins</dt><dd>{hackathonWins.length}</dd></div>
+    </dl>
+  </section>
+
+  <ul class="about-photos" aria-label="Photos of Veer">
+    {photos.map((photo, i) => (
+      <li>
+        <Image src={photo.src} alt={photo.alt} widths={[360, 540, 720]} sizes="(max-width: 48rem) 50vw, 18rem" loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+      </li>
+    ))}
+  </ul>
+
   <div class="prose">
     <h2>School</h2>
     <p>
@@ -56,15 +90,13 @@ const structuredData = {
       As a software engineering intern at Capital One in Plano in summer 2026, I built a network-automation platform on AWS that
       schedules Ansible playbooks across more than 3,400 devices in two regions. At Fidelity Investments in 2025, I built hybrid
       semantic and lexical search for internal developers and architects. Earlier, as an undergraduate research
-      intern at UT Dallas, I ran ROS2 simulations for anomaly detection in autonomous vehicles. The details are in my
-      <a href="/#experience">experience</a> and on my <a href="/resume.pdf">resume</a>.
+      intern at UT Dallas, I ran ROS2 simulations for anomaly detection in autonomous vehicles. The details are in my <a href="/#experience">experience</a> and on my <a href="/resume.pdf">resume</a>.
     </p>
 
     <h2>Hackathons</h2>
     <p>
       {hackathonWins.length} of my hackathon projects have won prizes, at events including HackTX, RowdyHacks, HackUTA, HackUPC,
-      HackSMU, TAMUhack and PennApps. The full list is on my <a href="/hackathons/">hackathon wins</a> page. In 2026 I
-      <a href="/hackutd/">directed HackUTD</a> with a 45-person organizing team and more than 1,200 hackers. I also coach hackathons
+      HackSMU, TAMUhack and PennApps. The full list is on my <a href="/hackathons/">hackathon wins</a> page. In 2026 I <a href="/hackutd/">directed HackUTD</a> with a 45-person organizing team and more than 1,200 hackers. I also coach hackathons
       for Major League Hacking.
     </p>
 
@@ -72,28 +104,42 @@ const structuredData = {
     <p>
       Right now I’m working on <a href="/projects/proofsnap/">ProofSnap</a>, which checks a photo of a handwritten proof step by
       step in Lean 4. I’m also building <a href="/projects/veer/">Veer</a>, a language where LLM contexts are typed values the
-      compiler can budget, and <a href="/projects/riff/">Riff</a>, a music studio that writes loops with Claude. The rest are on the
-      <a href="/projects/">projects page</a>.
+      compiler can budget, and <a href="/projects/riff/">Riff</a>, a music studio that writes loops with Claude. The rest are on the <a href="/projects/">projects page</a>.
     </p>
 
     <h2>Photography</h2>
     <p>
-      I photograph cities, skylines and architecture when I travel, and publish them on
-      <a href={unsplash}>Unsplash</a>. A selection, with a globe of the places I’ve flown, is on my
-      <a href="/photography/">photography page</a>.
+      I photograph cities, skylines and architecture when I travel, and publish them on <a href={unsplash}>Unsplash</a>. A selection, with a globe of the places I’ve flown, is on my <a href="/photography/">photography page</a>.
     </p>
 
     <h2>Which Veer Shah?</h2>
     <p>
-      There are a few people named Veer Shah. I’m the one from UT Dallas who directed HackUTD in 2026, also known as Veer Mickey Shah and
-      <a href="https://github.com/veermshah">veermshah</a> on GitHub.
+      There are a few people named Veer Shah. I’m the one from UT Dallas who directed HackUTD in 2026, also known as Veer Mickey Shah and <a href="https://github.com/veermshah">veermshah</a> on GitHub.
     </p>
 
     <h2>Get in touch</h2>
     <p>
-      The best way to reach me is <a href={email}>email</a>. I’m also on
-      <a href="https://www.linkedin.com/in/veermickeyshah/">LinkedIn</a> and <a href="https://devpost.com/veermickey">Devpost</a>, and I
+      The best way to reach me is <a href={email}>email</a>. I’m also on <a href="https://www.linkedin.com/in/veermickeyshah/">LinkedIn</a> and <a href="https://devpost.com/veermickey">Devpost</a>, and I
       write on my <a href="https://blog.veermickey.com">blog</a>.
     </p>
   </div>
 </Base>
+
+<style>
+  .quick-facts { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .facts-summary { max-width: var(--measure); margin-bottom: 1.5rem; text-wrap: pretty; }
+  .about-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    max-width: 60rem;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    padding: 0;
+    list-style: none;
+  }
+  @media (width >= 48rem) {
+    .about-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .about-photos li { aspect-ratio: 4 / 5; overflow: clip; background: var(--accent-soft); }
+  .about-photos :global(img) { width: 100%; height: 100%; object-fit: cover; }
+</style>

@@ -28,7 +28,7 @@ const assets = import.meta.glob<{ default: ImageMetadata }>('../../assets/projec
   eager: true,
 });
 
-const images = p.images.map((img) => {
+const images = [...p.images, ...(winBySlug(p.slug)?.extraImages ?? [])].map((img) => {
   const mod = assets[`../../assets/projects/${p.slug}/${img.file}`];
   if (!mod) throw new Error(`Missing image src/assets/projects/${p.slug}/${img.file}`);
   return { ...img, src: mod.default };
