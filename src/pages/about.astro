@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import beach from '../assets/photos/me/beach.jpg';
 import slackline from '../assets/photos/me/slackline.jpg';
 import centralPark from '../assets/photos/me/central-park.jpg';
 import cameraCat from '../assets/photos/me/camera-cat.jpg';
+import portrait from '../assets/portrait.jpg';
 import { profile } from '../data/profile';
 import { blogHasPosts } from '../lib/blog/has-posts';
 import { hackathonWins } from '../data/hackathons';
 import { breadcrumbs, jsonLd, personRef, schemaIds } from '../lib/seo';
 
 const pageUrl = new URL('/about/', Astro.site).href;
+const portraitAlt = 'Veer Mickey Shah smiling in a graduation gown with an orange stole and a medal on a green ribbon, at the UT Dallas graduation';
+const portraitImage = await getImage({ src: portrait, width: 1080, format: 'jpg' });
 const photos = [
   { src: beach, alt: 'Veer Shah smiling at the camera on a pebble beach, with the sea and a hillside town in the background' },
   { src: cameraCat, position: 'center top', alt: 'Veer Shah with a camera on a shoulder strap, petting a black cat on a mountain terrace' },
@@ -37,6 +40,11 @@ const structuredData = {
       about: personRef(Astro.site),
       mainEntity: personRef(Astro.site),
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: new URL(portraitImage.src, Astro.site).href,
+        caption: portraitAlt,
+      },
     },
     breadcrumbs(`${pageUrl}#breadcrumb`, [
       ['Home', ids.home],
@@ -48,13 +56,18 @@ const structuredData = {
 
 <Base title={title} description={description} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
-  <header class="page-head">
-    <p class="page-kicker">About</p>
-    <h1>{profile.name}</h1>
-    <p class="page-lede">
-      I’m Veer Shah, a software engineer and grad student at UT Dallas in Richardson, Texas, just north of Dallas. I build cloud
-      and AI systems and compete in hackathons, and in 2026 I directed HackUTD.
-    </p>
+  <header class="page-head about-head">
+    <div class="about-head-text">
+      <p class="page-kicker">About</p>
+      <h1>{profile.name}</h1>
+      <p class="page-lede">
+        I’m Veer Shah, a software engineer and grad student at UT Dallas in Richardson, Texas, just north of Dallas. I build cloud
+        and AI systems and compete in hackathons, and in 2026 I directed HackUTD.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      <Image src={portrait} alt={portraitAlt} widths={[360, 540, 720, 1080]} sizes="(max-width: 48rem) min(calc(100vw - 2.5rem), 22rem), 24rem" format="webp" quality={80} loading="eager" fetchpriority="high" />
+    </figure>
   </header>
 
   <section class="quick-facts" aria-labelledby="facts-title">
@@ -75,7 +88,7 @@ const structuredData = {
   <ul class="about-photos" aria-label="Photos of Veer">
     {photos.map((photo, i) => (
       <li>
-        <Image src={photo.src} alt={photo.alt} style={photo.position ? `object-position: ${photo.position}` : undefined} widths={[360, 540, 720]} sizes="(max-width: 48rem) 50vw, 18rem" loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+        <Image src={photo.src} alt={photo.alt} style={photo.position ? `object-position: ${photo.position}` : undefined} widths={[360, 540, 720]} sizes="(max-width: 48rem) 50vw, 18rem" loading={i < 2 ? 'eager' : 'lazy'} />
       </li>
     ))}
   </ul>
@@ -127,6 +140,13 @@ const structuredData = {
 </Base>
 
 <style>
+  .about-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .about-portrait { order: -1; margin: 0; width: min(100%, 22rem); aspect-ratio: 4 / 5; overflow: clip; background: var(--accent-soft); }
+  .about-portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  @media (width >= 48rem) {
+    .about-head { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); }
+    .about-portrait { order: 0; width: 100%; }
+  }
   .quick-facts { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .facts-summary { max-width: var(--measure); margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); text-wrap: pretty; }
   .about-photos {

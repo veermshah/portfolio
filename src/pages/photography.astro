@@ -9,6 +9,7 @@ import bridge from '../assets/photos/bridge.jpg';
 import bokeh from '../assets/photos/bokeh.jpg';
 import netSculpture from '../assets/photos/net-sculpture.jpg';
 import { getUnsplashPhotos, sized, UTM } from '../lib/unsplash';
+import { orderPhotos } from '../data/photo-order';
 import { breadcrumbs, jsonLd, personRef, schemaIds } from '../lib/seo';
 
 const unsplash = profile.links.find((l) => l.label === 'Unsplash')?.href ?? 'https://unsplash.com/@veermickey';
@@ -24,7 +25,7 @@ const photos = await Promise.all(
 );
 
 // All photos come from Unsplash when UNSPLASH_ACCESS_KEY is set; the local five are the fallback.
-const shots = await getUnsplashPhotos();
+const shots = orderPhotos(await getUnsplashPhotos());
 const profileUrl = `${unsplash}?${UTM}`;
 const unsplashHome = `https://unsplash.com/?${UTM}`;
 
@@ -113,7 +114,7 @@ const structuredData = {
       <ul class="sheet" data-gallery>
         {shots.map((photo, i) => (
           <li class="frame" data-later={i >= PAGE ? '' : undefined} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}; aspect-ratio: ${photo.width} / ${photo.height}; background: ${photo.color};`}>
-            <a href={`${photo.page}?${UTM}`} data-full={sized(photo, 2000)} data-page={`${photo.page}?${UTM}`} aria-label={`View larger: ${photo.alt}`}>
+            <a href={`${photo.page}?${UTM}`} data-full={sized(photo, 2000)} data-photo-id={photo.id} data-page={`${photo.page}?${UTM}`} aria-label={`View larger: ${photo.alt}`}>
               <img
                 src={sized(photo, 600)}
                 srcset={[400, 600, 900, 1200, 1600].map((w) => `${sized(photo, w)} ${w}w`).join(', ')}
@@ -203,11 +204,26 @@ const structuredData = {
     const page = viewer.querySelector<HTMLAnchorElement>('[data-viewer-page]')!;
     const count = viewer.querySelector<HTMLElement>('[data-viewer-count]')!;
     let index = 0;
+    // Which photos people look at: when a photo leaves the viewer, record how long it was shown.
+    // The site's private tracker files it under the photo's ID; nothing is sent elsewhere.
+    let shownId: string | undefined;
+    let shownAlt = '';
+    let shownAt = 0;
+    const record = () => {
+      if (!shownId) return;
+      const ms = Math.round(performance.now() - shownAt);
+      if (ms >= 500) document.dispatchEvent(new CustomEvent('vm:track', { detail: { type: 'section', target: `photo:${shownId} ${shownAlt}`.slice(0, 120), value: Math.min(ms, 600000) } }));
+      shownId = undefined;
+    };
     const preload = (i: number) => { const l = links[(i + links.length) % links.length]; if (l) new Image().src = l.dataset.full!; };
     const show = (i: number) => {
+      record();
       index = (i + links.length) % links.length;
       const link = links[index];
       const thumb = link.querySelector('img')!;
+      shownId = link.dataset.photoId;
+      shownAlt = thumb.alt;
+      shownAt = performance.now();
       // Fade the old photo out, swap, and fade in once the new one has decoded, so the caption never
       // sits under the wrong photo. The neighbours load in the background.
       img.style.opacity = '0';
@@ -239,7 +255,17 @@ const structuredData = {
       if (e.key === 'ArrowLeft') show(index - 1);
       if (e.key === 'ArrowRight') show(index + 1);
     });
-    viewer.addEventListener('close', () => links[index]?.focus());
+    viewer.addEventListener('close', () => {
+      record();
+      links[index]?.focus();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && viewer.open) {
+        record();
+        shownId = links[index]?.dataset.photoId;
+        shownAt = performance.now();
+      }
+    });
     let startX = 0;
     viewer.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
     viewer.addEventListener('touchend', (e) => {

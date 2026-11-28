@@ -51,7 +51,7 @@ const links = ['GitHub', 'LinkedIn', 'Devpost', 'Resume']
 // The sheet holds everything not already shown in Selected work. Prototype sessions go last so
 // shipped work and award winners lead.
 const featuredSlugs = new Set(featured.map((f) => f.project.slug));
-const isPrototype = (p: (typeof projects)[number]) => /prototype session/i.test(p.context ?? '');
+const isPrototype = (p: (typeof projects)[number]) => Boolean(p.prototype);
 const sheetAll = projects.filter((p) => !featuredSlugs.has(p.slug)).sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
 // The home page shows a short sheet; the full, filterable list lives on /projects/.
 const sheet = sheetAll.slice(0, 8);
