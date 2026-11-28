@@ -6,7 +6,7 @@ import { profile } from '../../data/profile';
 import { breadcrumbs, jsonLd, personRef, schemaIds } from '../../lib/seo';
 
 // Shipped work and award winners first, prototype sessions last (same rule as the home page sheet).
-const isPrototype = (p: (typeof projects)[number]) => /prototype session/i.test(p.context ?? '');
+const isPrototype = (p: (typeof projects)[number]) => Boolean(p.prototype);
 const all = [...projects].sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
 
 const pageUrl = new URL('/projects/', Astro.site).href;

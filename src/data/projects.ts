@@ -32,6 +32,8 @@ export interface Project {
   award?: string;
   /** Hackathon, course or context, shown next to the role. */
   context?: string;
+  /** Short research prototypes; they sort after shipped work and award winners. */
+  prototype?: boolean;
   role: { kind: 'Solo' } | { kind: 'Team'; size?: number; mine?: string };
   stack: string[];
   live?: string;
@@ -114,7 +116,8 @@ export const projects: Project[] = [
     "Five tests pass, including provider evidence capture, attribution, scoring and HTML escaping. Earlier failed small-model and interrupted runtime attempts are retained. The comparison is textual; the live result is a sample demonstration, not an accuracy estimate on arbitrary specifications.",
     "The GitHub Pages exhibit displays the recorded model run with downloadable evidence; new model analyses remain a local CLI operation."
   ],
-  "context": "AI-assisted prototype session",
+  "context": "Spec ambiguity checker",
+  "prototype": true,
   "role": {
     "kind": "Solo"
   },
@@ -149,7 +152,8 @@ export const projects: Project[] = [
     "Local API fees are $0, excluding hardware and energy. All unsolved-task and invalid-plan tokens are charged. Ten tests pass. These tiny-model results, with different output budgets for the two datasets, do not reproduce the trained 27B paper’s headline accuracy.",
     "The GitHub Pages explorer exposes both saved datasets, measured tables, actual workflows and complete call traces. It runs no live model inference."
   ],
-  "context": "AI-assisted prototype session",
+  "context": "Agent orchestration benchmark",
+  "prototype": true,
   "role": {
     "kind": "Solo"
   },
@@ -186,7 +190,8 @@ export const projects: Project[] = [
     "The default five-stop health demo covers 96,805 of 269,985 synthetic residents. Population, need indicators and clinic flags are invented demo data, not Dallas demographic estimates.",
     "All 1,230 Python/JavaScript parity cases pass across services, stop counts and travel windows. Chromium checks cover fully offline browser controls, map links and a 390px mobile viewport. The GitHub Pages version computes locally in the browser and needs no Python server. Data remain synthetic; travel times are approximate and venues unverified."
   ],
-  "context": "AI-assisted prototype session",
+  "context": "Civic service placement map",
+  "prototype": true,
   "role": {
     "kind": "Solo"
   },
@@ -221,7 +226,8 @@ export const projects: Project[] = [
     "Tool delegation offloads tracking to a deterministic interpreter, then requires the model to read its output; it is not improved intrinsic memory. Twelve tests pass, including all four generators at 64K. The frontier 13% figure, official dataset, 64K live inference and recurrent hybrid were not reproduced.",
     "The GitHub Pages explorer provides model/difficulty filters, the actual failure curve, tables and recorded traces. New experiments still run through the local CLI."
   ],
-  "context": "AI-assisted prototype session",
+  "context": "LLM state-tracking benchmark",
+  "prototype": true,
   "role": {
     "kind": "Solo"
   },
