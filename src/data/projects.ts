@@ -92,7 +92,7 @@ export const projects: Project[] = [
       'Live in the browser with your own Anthropic API key.',
       '16 unit tests cover song normalization, MIDI output, music theory, locked tracks and lyric matching.',
     ],
-    images: [{ file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
+    images: [{ file: 'demo-loop.webp', alt: 'Riff with its Late Night Tape demo loop open at 84 BPM in A minor, with drum, bass, Rhodes and melody tracks and the Claude composer panel', caption: 'The demo loop, ready to remix' }, { file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
   },
   {
   "slug": "fog-map",
