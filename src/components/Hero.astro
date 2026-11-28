@@ -194,7 +194,7 @@ import RouteFlourish from './RouteFlourish.astro';
     bottom: clamp(0.9rem, 2vw, 1.4rem);
     padding: 0.3rem 0.75rem;
     border: 1px solid color-mix(in srgb, var(--hero-ink) 18%, transparent);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--hero-on-ink) 35%, transparent);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
     backdrop-filter: blur(12px) saturate(150%);
@@ -206,7 +206,8 @@ import RouteFlourish from './RouteFlourish.astro';
   @media (max-width: 40rem) {
     .hero-credit { left: 0; right: auto; bottom: 0.9rem; }
   }
-  .hero-credit a { color: inherit; }
+  /* A bigger hit area than the small tag shows. */
+  .hero-credit a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; color: inherit; }
   .hero-credit .sep { margin: 0 0.45em; }
   .hero-credit a:hover { color: var(--hero-ink); }
   .hero-credit a:focus-visible { outline-color: var(--hero-ink); }

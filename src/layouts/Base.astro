@@ -11,6 +11,7 @@ import bodyFont from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-
 import displayFont from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url';
 import { profile } from '../data/profile';
 import { BLOG_ORIGIN } from '../lib/blog/config';
+import { blogHasPosts } from '../lib/blog/has-posts';
 
 interface Props {
   title: string;
@@ -53,13 +54,14 @@ const ogWidth = Astro.props.ogImageWidth ?? (isSiteCard ? 1200 : undefined);
 const ogHeight = Astro.props.ogImageHeight ?? (isSiteCard ? 630 : undefined);
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
+const showBlog = path.startsWith('/blog') || (await blogHasPosts());
 const navItems = [
   { label: 'Projects', href: '/projects/', current: path.startsWith('/projects') },
   { label: 'Hackathons', href: '/hackathons/', current: path.startsWith('/hackathons') },
   { label: 'Experience', href: '/#experience' },
   { label: 'About', href: '/about/', current: path.startsWith('/about') },
   { label: 'Photos', href: '/photography/', current: path.startsWith('/photography') },
-  { label: 'Blog', href: 'https://blog.veermickey.com' },
+  ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermickey.com' }] : []),
   { label: 'Resume', href: '/resume.pdf' },
 ];
 // The footer adds HackUTD, which has its own page but no room in the menu.
@@ -139,7 +141,7 @@ const footerElsewhere = elsewhereOrder
       <div class="site-menu-inner">
         <div class="site-menu-bar">
           <a class="wordmark" href="/">{profile.name}</a>
-          <button class="menu-close" type="button">Close<span class="menu-lines" aria-hidden="true"></span></button>
+          <button class="menu-close" type="button" autofocus>Close<span class="menu-lines" aria-hidden="true"></span></button>
         </div>
         <nav aria-label="Site">
           <ol class="site-menu-list">

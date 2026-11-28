@@ -9,7 +9,7 @@ A neutral black and white interface with no accent colour. Photographs and proje
 - `--accent` is the ink colour. No image is desaturated.
 
 ## Type
-One face, Atkinson Hyperlegible Next. Display 800 weight, tracking no tighter than -0.04em, at most 6rem (`--step-display`). No monospace outside code.
+One face, Bricolage Grotesque. Display 800 weight, tracking no tighter than -0.04em, at most 6rem (`--step-display`). No monospace outside code.
 
 ## Shapes and parts
 - Square corners (`--radius: 2px`). Buttons are flat rectangles with a 1px ink border that invert on hover.
