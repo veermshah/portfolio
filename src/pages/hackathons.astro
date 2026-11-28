@@ -23,7 +23,7 @@ const years = [...new Set(wins.map((w) => w.year))].sort((a, b) => b - a);
 const pageUrl = new URL('/hackathons/', Astro.site).href;
 const ids = schemaIds(Astro.site);
 const title = `Hackathon wins by ${profile.shortName} (${profile.name})`;
-const description = `The ${wins.length} hackathon projects that won prizes for ${profile.shortName}, at HackTX, RowdyHacks, HackUTA, HackUPC, HackSMU, TAMUhack, PennApps and more, with each project’s write-up.`;
+const description = `The ${wins.length} hackathon projects that won prizes for ${profile.shortName}, from HackTX and RowdyHacks to HackUPC and PennApps, with photos and write-ups.`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [

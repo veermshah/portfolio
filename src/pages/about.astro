@@ -11,16 +11,16 @@ import { breadcrumbs, jsonLd, personRef, schemaIds } from '../lib/seo';
 
 const pageUrl = new URL('/about/', Astro.site).href;
 const photos = [
-  { src: beach, alt: 'Veer Shah smiling at the camera on a pebble beach, with the sea and a hillside town behind him' },
-  { src: cameraCat, alt: 'Veer Shah with a camera on his shoulder, petting a black cat on a mountain terrace' },
-  { src: slackline, alt: 'Veer Shah balancing on a slackline on a rooftop lawn, with the Dallas skyline behind him' },
+  { src: beach, alt: 'Veer Shah smiling at the camera on a pebble beach, with the sea and a hillside town in the background' },
+  { src: cameraCat, alt: 'Veer Shah with a camera on a shoulder strap, petting a black cat on a mountain terrace' },
+  { src: slackline, alt: 'Veer Shah balancing on a slackline on a rooftop lawn, with the Dallas skyline in the background' },
   { src: centralPark, alt: 'Veer Shah under the tiled ceiling of the Bethesda Terrace arcade in Central Park, New York' },
 ];
 const ids = schemaIds(Astro.site);
 const email = profile.links.find((l) => l.label === 'Email')?.href;
 const unsplash = profile.links.find((l) => l.label === 'Unsplash')?.href;
 const title = `About ${profile.shortName} (${profile.name})`;
-const description = `${profile.name} (${profile.shortName}) is a software engineer and UT Dallas master’s student in Richardson, Texas, who builds cloud and AI systems and directed HackUTD in 2026.`;
+const description = `${profile.name} (${profile.shortName}) is a software engineer and UT Dallas master’s student near Dallas who builds cloud and AI systems.`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -54,6 +54,21 @@ const structuredData = {
       and AI systems and compete in hackathons, and in 2026 I directed HackUTD.
     </p>
   </header>
+
+  <section class="quick-facts" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="visually-hidden">Quick facts</h2>
+    <p class="facts-summary">
+      {profile.name} ({profile.shortName}) is a software engineer and computer science master’s student at the University of Texas
+      at Dallas, based in Richardson, Texas. Veer has won prizes with {hackathonWins.length} hackathon projects and directed HackUTD
+      in 2026.
+    </p>
+    <dl class="fact-list">
+      <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
+      <div><dt>School</dt><dd>UT Dallas, MS CS ’27</dd></div>
+      <div><dt>Internships</dt><dd>Capital One, Fidelity</dd></div>
+      <div><dt>Hackathon wins</dt><dd>{hackathonWins.length}</dd></div>
+    </dl>
+  </section>
 
   <ul class="about-photos" aria-label="Photos of Veer">
     {photos.map((photo, i) => (
@@ -111,6 +126,8 @@ const structuredData = {
 </Base>
 
 <style>
+  .quick-facts { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .facts-summary { max-width: var(--measure); margin-bottom: 1.5rem; text-wrap: pretty; }
   .about-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
