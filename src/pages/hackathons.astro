@@ -76,7 +76,7 @@ const structuredData = {
       {wins.map((w) => (
         <li>
           <a href={`#${w.slug}`}>{w.project.title}</a>
-          <span class="win-index-meta">{w.event}, {w.year}: {w.prizes.join('; ')}</span>
+          <span class="win-index-meta">{w.event.includes(String(w.year)) ? w.event : `${w.event}, ${w.year}`}: {w.prizes.join('; ')}</span>
         </li>
       ))}
     </ol>
