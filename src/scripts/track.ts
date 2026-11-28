@@ -152,6 +152,15 @@ if (url && key && HOSTS.includes(location.hostname) && window === window.top && 
     { capture: true, passive: true },
   );
 
+  // Pages can record their own events, such as the Photography page's viewer reporting how long each
+  // photo was shown. Only the event shapes this tracker already stores are accepted.
+  document.addEventListener('vm:track', (e) => {
+    const d = (e as CustomEvent).detail as Event | undefined;
+    if (!d || d.type !== 'section' || typeof d.target !== 'string') return;
+    push({ type: 'section', target: d.target.slice(0, 300), value: typeof d.value === 'number' ? Math.max(0, Math.round(d.value)) : undefined });
+    flush();
+  });
+
   const report = () => {
     updateSections();
     const now = performance.now();

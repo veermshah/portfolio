@@ -138,7 +138,7 @@ function render() {
   table('pages', ['Page', 'Views', 'Sessions'], countBy(rows.filter((r) => r.type === 'pageview' && !r.target), page).map(([p, n]) => [p, n, new Set(rows.filter((r) => page(r) === p).map((r) => r.session_id)).size]));
 
   const sections = new Map<string, { ms: number[]; sessions: Set<string> }>();
-  for (const r of scoped.filter((r) => r.type === 'section' && r.target)) {
+  for (const r of scoped.filter((r) => r.type === 'section' && r.target && !r.target.startsWith('photo:'))) {
     const key = selected ? r.target! : `${r.path} #${r.target}`;
     const s = sections.get(key) ?? { ms: [], sessions: new Set() };
     s.ms.push(r.value ?? 0);
@@ -146,6 +146,17 @@ function render() {
     sections.set(key, s);
   }
   table('sections', ['Section', 'Sessions', 'Median time'], [...sections].sort((a, b) => b[1].sessions.size - a[1].sessions.size).map(([k, s]) => [k, s.sessions.size, secs(median(s.ms))]));
+  // Photos opened in the Photography page's viewer: how many visits looked at each, and for how long.
+  const photos = new Map<string, { ms: number[]; sessions: Set<string> }>();
+  for (const r of rows.filter((r) => r.type === 'section' && r.target?.startsWith('photo:'))) {
+    const [id, ...words] = r.target!.slice(6).split(' ');
+    const name = words.length ? `${words.join(' ')} (${id})` : id;
+    const p = photos.get(name) ?? { ms: [], sessions: new Set() };
+    p.ms.push(r.value ?? 0);
+    p.sessions.add(r.session_id);
+    photos.set(name, p);
+  }
+  table('photos', ['Photo', 'Visits', 'Opens', 'Median time'], [...photos].sort((a, b) => b[1].sessions.size - a[1].sessions.size || b[1].ms.length - a[1].ms.length).map(([k, p]) => [k, p.sessions.size, p.ms.length, secs(median(p.ms))]));
   table('clicks', ['Target', 'Clicks'], countBy(scoped.filter((r) => r.type === 'click'), (r) => r.target));
   table('outbound', ['Link', 'Clicks'], countBy(scoped.filter((r) => r.type === 'outbound'), (r) => r.target));
   table('referrers', ['Referrer', 'Views'], countBy(views, (r) => r.referrer ?? 'Direct / none'));
