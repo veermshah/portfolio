@@ -17,7 +17,7 @@ const local = process.argv.includes('--local');
 const dryRun = process.argv.includes('--dry-run');
 
 const publicDir = new URL('../public/', import.meta.url).pathname;
-const keyFile = (await readdir(publicDir)).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+const keyFile = (await readdir(publicDir)).find((name) => /^[0-9a-f]{32}\.txt$/.test(name) && name !== '104a2a10e8cf49a0a7c3041e4ce5088f.txt'); // the other key file is OpenSEO's
 if (!keyFile) throw new Error('No IndexNow key file (public/<32 hex characters>.txt) found.');
 const key = keyFile.replace(/\.txt$/, '');
 if ((await readFile(join(publicDir, keyFile), 'utf8')).trim() !== key) throw new Error(`${keyFile} must contain exactly its own name.`);
