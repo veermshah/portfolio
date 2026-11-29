@@ -16,12 +16,12 @@ export const experience = [
   {
     company: 'HackUTD · ACM',
     logo: 'hackutd.png',
-    role: 'Director, 2026 (previously Experience Organizer, January 2024 – January 2026)',
-    period: 'January – December 2026',
-    location: 'Richardson, TX',
+    role: 'Director (previously Experience Organizer, January 2024 – November 2025)',
+    period: 'December 2025 – December 2026',
+    location: 'Dallas, TX',
     highlights: [
       'Led a 45-member team organizing HackUTD, the largest 24-hour collegiate hackathon in North America, with 1,200+ participants, 15+ sponsors and more than $50,000 in prizes.',
-      'Competed in hackathons across the country, with wins at HackTX, PennApps, TAMUhack, HackSMU, HackUTA, HackFin, HackUPC and RowdyHacks.',
+      'Competed in hackathons across the country, with wins at HackTX, PennApps, TAMUhack, HackSMU, HackUTA, HackFin, HackUPC, RowdyHacks and HackTheChains.',
     ],
   },
   {
@@ -37,7 +37,7 @@ export const experience = [
   {
     company: 'Fidelity Investments',
     logo: 'fidelity.jpg',
-    role: 'Full Stack Software Engineering Intern',
+    role: 'Software Engineering Intern',
     period: 'June – December 2025',
     location: 'Westlake, TX',
     highlights: [

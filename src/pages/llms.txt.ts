@@ -14,7 +14,6 @@ export const GET: APIRoute = ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
   const plain = (s: string) => s.replace(/`/g, '').replace(/\s+/g, ' ').trim();
   const profiles = profile.links.filter((l) => l.href?.startsWith('https://'));
-  const medium = profile.sameAs.filter((href) => href.includes('medium.com'));
 
   const lines = [
     `# ${profile.name}`,
@@ -30,7 +29,7 @@ export const GET: APIRoute = ({ site }) => {
     `- ${profile.name} (${profile.shortName}) is a software engineer and a computer science master’s student (MS CS, Intelligent Systems) at the University of Texas at Dallas, graduating in May 2027.`,
     `- ${profile.shortName} earned a B.S. in Computer Science at UT Dallas, Magna Cum Laude with CS Honors.`,
     `- ${profile.shortName} has interned as a software engineer at Capital One (2026) and Fidelity Investments (2025).`,
-    `- ${profile.shortName} directed HackUTD, the UT Dallas hackathon, in 2026, and coaches hackathons for Major League Hacking (MLH).`,
+    `- ${profile.shortName} directed HackUTD, the UT Dallas hackathon, from December 2025 to December 2026, and coaches hackathons for Major League Hacking (MLH).`,
     `- ${hackathonWins.length} of ${profile.shortName}’s hackathon projects have won prizes, at events including HackTX, RowdyHacks, HackSMU, HackUTA, HackUPC, TAMUhack and PennApps.`,
     `- ${profile.shortName} is also a photographer, with photos published on Unsplash as @veermickey.`,
     `- Official site: ${url('/')}. GitHub: veermshah. LinkedIn: veermickeyshah. Devpost: veermickey.`,
@@ -42,7 +41,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [About](${url('/about/')}): a longer bio`,
     `- [Projects](${url('/projects/')}): every project with a write-up`,
     `- [Hackathon wins](${url('/hackathons/')}): prizes won at hackathons, with the projects`,
-    `- [HackUTD](${url('/hackutd/')}): directing HackUTD in 2026`,
+    `- [HackUTD](${url('/hackutd/')}): directing HackUTD, December 2025 to December 2026`,
     `- [Resume](${url('/resume.pdf')}): PDF resume`,
     `- [Photography](${url('/photography/')}): photos, also published on Unsplash`,
     `- [Blog](${BLOG_ORIGIN}): posts (RSS: ${BLOG_ORIGIN}/rss.xml)`,
@@ -66,7 +65,6 @@ export const GET: APIRoute = ({ site }) => {
     '## Profiles',
     '',
     ...profiles.map((l) => `- ${l.label}: ${l.href}`),
-    ...medium.map((href) => `- Medium: ${href}`),
     '',
   ];
 

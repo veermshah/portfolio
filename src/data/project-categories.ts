@@ -17,7 +17,7 @@ export const categoriesByProject: Record<string, readonly Category[]> = {
   'dynaflow-orchestrator': ['ai-ml', 'systems'],
   'popup-optimizer': ['web-apps'],
   'statebench-harness': ['ai-ml', 'systems'],
-  veer: ['systems', 'ai-ml'],
+  lumvar: ['systems', 'ai-ml'],
   wander: ['ai-ml', 'web-apps', 'hackathons'],
   cambrian: ['ai-ml', 'systems', 'blockchain'],
   'kaggle-agent': ['ai-ml'],

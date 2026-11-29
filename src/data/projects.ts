@@ -252,31 +252,33 @@ export const projects: Project[] = [
 
 
   {
-    slug: 'veer',
-    title: 'Veer',
+    slug: 'lumvar',
+    title: 'Lumvar',
     pitch:
-      'A programming language for LLM programs whose compiler proves KV-cache memory, prefill cost and numeric error bounds before anything runs.',
+      'A programming language for AI agents whose compiler rejects prompt-injection flows to privileged tools and proves KV-cache memory and token cost before anything runs.',
     role: { kind: 'Solo' },
     stack: ['Rust', 'Type systems', 'Abstract interpretation', 'LLM inference'],
-    live: 'https://veer-lang.vercel.app',
+    live: 'https://lumvar.veermickey.com',
     code: 'https://github.com/veermshah/veer',
     extra: [
       { label: 'Docs site source', href: 'https://github.com/veermshah/veer-site' },
+      { label: 'PyPI package', href: 'https://pypi.org/project/lumvar/' },
       { label: 'Release binaries', href: 'https://github.com/veermshah/veer-site/releases' },
     ],
     problem:
-      'Agents, RAG pipelines and tree search are limited by KV-cache memory and prefill time. Serving engines guess at cache reuse, editing an agent’s history quietly re-prefills thousands of tokens, and the only way to know whether a quantized model is still accurate enough is to run evals. I wanted those costs to be visible in the program and checked by a compiler.',
+      'Agents, RAG pipelines and tree search are limited by KV-cache memory and prefill time. Serving engines guess at cache reuse, editing an agent’s history quietly re-prefills thousands of tokens, and the only way to know whether a quantized model is still accurate enough is to run evals. Agents also act on text an attacker can write, like an email, with nothing but the model’s judgment between that text and a privileged tool. I wanted both the costs and those flows to be visible in the program and checked by a compiler.',
     built: [
+      'Information-flow labels mark every value trusted or untrusted, public or secret. A `@privileged` tool (send, pay, merge) only accepts trusted data and an `@egress` tool never receives secret data, so a prompt injection that could pick a tool’s arguments is a compile error.',
       'Contexts are linear values. Every operation (append, generate, fork, splice, speculate, drop) consumes its context, so leaks, use-after-free and ambiguous edits are compile errors.',
       'A static planner, written as an abstract interpreter over paged KV segments, proves upper bounds on peak KV bytes, prefill and decode tokens, context length and splice re-prefill cost. `@budget(kv = 2GiB, prefill = 12000)` is a compile-time contract.',
       'Precision types carry a proven error bound through quantization, matmul and activations across FP8, INT8, MXFP4 and NVFP4, so `@accuracy(rel <= 0.25)` is also checked at compile time.',
-      'A six-crate Rust workspace: parser and diagnostics, bit-exact quantization simulators, type checker, planner, a runtime with a simulated engine and an OpenAI-compatible HTTP engine, and the `veer` CLI (`check`, `plan`, `run`, `types`, `explain`).',
+      'A six-crate Rust workspace: parser and diagnostics, bit-exact quantization simulators, type checker, planner, a runtime with a simulated engine and an OpenAI-compatible HTTP engine, and the `lumvar` CLI (`check`, `plan`, `run`, `audit`, `explain`).',
     ],
     results: [
       'v0.1.0 released with binaries for macOS (arm64, x64), Windows (x64, MSI) and Linux (x64, arm64), plus shell and PowerShell installers.',
       'The test suite includes soundness property tests for the planner and error-bound algebra, and every program in the docs is compiled in CI.',
     ],
-    images: [{ file: 'site.webp', alt: 'The Veer documentation site home page', caption: 'Docs and downloads at veer-lang.vercel.app' }],
+    images: [{ file: 'site.webp', alt: 'The Lumvar documentation site home page', caption: 'Docs and downloads at lumvar.veermickey.com' }],
   },
   {
     slug: 'wander',
