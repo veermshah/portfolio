@@ -1,0 +1,191 @@
+%-------------------------------------------------------------------------
+% Veer Mickey Shah, one-page resume
+% Based on Jake Gutierrez's resume template (MIT license):
+% https://github.com/jakegut/resume
+%
+% Build (one pass is enough; run twice only if you add cross-references):
+%   pdflatex -interaction=nonstopmode resume.tex
+%   cp resume.pdf ../public/resume.pdf
+%
+% Edit this file and recompile. Don't patch the PDF afterwards (MuPDF,
+% PyMuPDF, redaction tools): patched pages scramble the text order that
+% resume parsers read.
+%-------------------------------------------------------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[letterpaper,left=0.4in,right=0.4in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% Real Unicode text for every glyph (ligatures, dashes, bullets), so copy
+% and paste and resume parsers read the same words a person sees.
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle={Veer Mickey Shah Resume},
+  pdfauthor={Veer Mickey Shah},
+  pdfsubject={Resume},
+  pdfkeywords={Veer Mickey Shah, software engineer, resume},
+}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+% Section headings: small caps with a rule underneath. The 8pt of space
+% above each heading (Jake's template uses -4pt) keeps a date column from
+% one section from being read together with the next section's dates by
+% layout-grouping parsers such as pdfminer. Check with
+% `python -c "from pdfminer.high_level import extract_text; print(extract_text('resume.pdf'))"`
+% after layout changes.
+\titleformat{\section}{
+  \vspace{8pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\sep}{\unskip\ $|$\ \ignorespaces}
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+% Contact line: the 8pt Computer Modern design scaled to 7.6pt so all
+% seven items fit on one line.
+\font\contactfont=cmr8 at 7.6pt
+% Dollar sign from the Computer Modern font itself (slot 36 in OT1), so
+% LaTeX doesn't fall back to a bitmap TS1 font for \$.
+\newcommand{\usd}{{\fontencoding{OT1}\selectfont\char36}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+% The 12pt gap under the name keeps pdfminer from reading the contact line
+% before the name.
+\begin{center}
+  \textbf{\Huge Veer Mickey Shah} \\ \vspace{12pt}
+  \footnotesize\contactfont Dallas, TX \sep U.S. Citizen \sep 214-677-5525 \sep
+  \link{mailto:veermickey@gmail.com}{veermickey@gmail.com} \sep
+  \link{https://linkedin.com/in/veermickeyshah}{linkedin.com/in/veermickeyshah} \sep
+  \link{https://github.com/veermshah}{github.com/veermshah} \sep
+  \link{https://www.veermickey.com}{veermickey.com}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {M.S. in Computer Science, Intelligent Systems}{Aug 2026 -- May 2027}
+      {University of Texas at Dallas}{GPA: 4.00}
+      \resumeItemListStart
+        \resumeItem{\textbf{Coursework:} Machine Learning, Deep Learning, Artificial Intelligence, Database Design, Compiler Construction}
+      \resumeItemListEnd
+    \resumeSubheading
+      {B.S. in Computer Science, Magna Cum Laude, CS Honors}{Aug 2023 -- May 2026}
+      {University of Texas at Dallas \sep National Merit Finalist Scholarship}{GPA: 3.89}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Engineering Intern}{Jun 2026 -- Aug 2026}
+      {Capital One}{Plano, TX}
+      \resumeItemListStart
+        \resumeItem{Built an AWS automation platform (ECS Fargate, SQS, DynamoDB) that runs Ansible drift checks on \textbf{3,400+ devices}.}
+        \resumeItem{Prevented duplicate playbook runs across \textbf{2 regions} with a scheduler that locks via DynamoDB conditional writes.}
+        \resumeItem{Led the multi-region launch with AWS CDK, KMS encryption, global tables and least-privilege IAM, backed by \textbf{280+ tests}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineering Intern}{Jun 2025 -- Dec 2025}
+      {Fidelity Investments}{Westlake, TX}
+      \resumeItemListStart
+        \resumeItem{Built hybrid semantic and keyword search (OpenSearch, FAISS, GPT-4o) for 500+ developers, raising design speed \textbf{60\%}.}
+        \resumeItem{Cut manual search time \textbf{80\%} with 3 Python Lambda ETL jobs that embed RDS data with OpenAI and score hybrid matches.}
+        \resumeItem{Shipped a React test console for \textbf{1,000+ architects} and cut CloudFormation deploys from days to \textbf{under 1 hour}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Director}{Dec 2025 -- Dec 2026}
+      {HackUTD, Association for Computing Machinery}{Richardson, TX}
+      \resumeItemListStart
+        \resumeItem{Led a 45-person team running HackUTD 2026, one of the largest student-run hackathons in the US, for \textbf{1,200+ participants}.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Lumvar} \sep \emph{Rust, LLM inference, compilers}}{\link{https://lumvar.veermickey.com}{lumvar.veermickey.com}}
+      \resumeItemListStart
+        \resumeItem{Designed a Rust language where LLM contexts are linear types, so the compiler proves \textbf{KV-cache and token bounds}.}
+        \resumeItem{Added trusted/untrusted flow labels that reject any program where untrusted text reaches a privileged tool; published on \textbf{PyPI}.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{kaggle-agent} \sep \emph{Python, LightGBM, XGBoost, Optuna, LLM agents}}{\link{https://github.com/veermshah/kaggle-agent}{github.com/veermshah/kaggle-agent}}
+      \resumeItemListStart
+        \resumeItem{Built an autonomous Kaggle agent where an LLM proposes experiments and a GPU scheduler trains and ranks them by CV.}
+        \resumeItem{Froze validation folds and a hidden holdout so LLM agents can't overfit model selection, covered by \textbf{80+ tests}.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Midpoint} \sep \emph{Gemini, MongoDB, Next.js} \sep \textbf{MLH Best Use of MongoDB, HackUPC 2025}}{\link{https://github.com/veermshah/HackUPC}{github.com/veermshah/HackUPC}}
+      \resumeItemListStart
+        \resumeItem{Co-built an AI group trip planner that merges friends' interests, budgets and dates into trip options with Gemini.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{\textbf{10 hackathon wins} (\link{https://devpost.com/veermickey}{devpost.com/veermickey}), including HackFin 2024 (1st), RowdyHacks XII (3rd overall) and TAMUhack X (3rd)}}
+  \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{AI/ML}{: PyTorch, scikit-learn, XGBoost, LightGBM, Optuna, Hugging Face, FAISS, vector search, RAG, vLLM, SGLang} \\
+     \textbf{Languages}{: Python, Rust, Go, C++, TypeScript, Java, SQL} \\
+     \textbf{Cloud \& Infra}{: AWS (ECS Fargate, Lambda, DynamoDB, SQS, S3, OpenSearch, CDK, CloudFormation, IAM), Docker, Git} \\
+     \textbf{Backend \& Data}{: PostgreSQL, Redis, Flask, Node.js, React, REST, WebSockets} \\
+     \textbf{Certifications}{: AWS Certified Cloud Practitioner}
+    }}
+ \end{itemize}
+
+\end{document}
