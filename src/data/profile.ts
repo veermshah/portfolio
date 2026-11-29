@@ -32,9 +32,8 @@ export const profile = {
     'https://www.linkedin.com/in/veermickeyshah/',
     'https://devpost.com/veermickey',
     'https://unsplash.com/@veermickey',
-    'https://medium.com/@veermickey',
     'https://blog.veermickey.com',
   ],
-  /** City and region only, as stated by the UT Dallas and HackUTD experience entries. */
-  locality: { city: 'Richardson', region: 'TX', country: 'US' },
+  /** City and region only, kept the same as the resume, LinkedIn and GitHub. */
+  locality: { city: 'Dallas', region: 'TX', country: 'US' },
 };

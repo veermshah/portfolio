@@ -118,6 +118,16 @@
       "source": "/jev-calibration-lab/:path+",
       "destination": "https://veermshah.github.io/jev-calibration-lab/:path+",
       "permanent": false
+    },
+    {
+      "source": "/projects/veer",
+      "destination": "/projects/lumvar/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/veer/",
+      "destination": "/projects/lumvar/",
+      "permanent": true
     }
   ],
   "headers": [
