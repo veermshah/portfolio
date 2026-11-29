@@ -1,109 +1,103 @@
-%-------------------------------------------------------------------------
-% Veer Mickey Shah, one-page resume
-% Based on Jake Gutierrez's resume template (MIT license):
-% https://github.com/jakegut/resume
-%
-% Build (one pass is enough; run twice only if you add cross-references):
-%   pdflatex -interaction=nonstopmode resume.tex
-%   cp resume.pdf ../public/resume.pdf
-%
-% Edit this file and recompile. Don't patch the PDF afterwards (MuPDF,
-% PyMuPDF, redaction tools): patched pages scramble the text order that
-% resume parsers read.
-%-------------------------------------------------------------------------
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
 
 \documentclass[letterpaper,10pt]{article}
 
 \usepackage{latexsym}
-\usepackage[letterpaper,left=0.4in,right=0.4in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage[empty]{fullpage}
 \usepackage{titlesec}
+\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
 \usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage[hidelinks]{hyperref}
-
-% Real Unicode text for every glyph (ligatures, dashes, bullets), so copy
-% and paste and resume parsers read the same words a person sees.
 \input{glyphtounicode}
-\pdfgentounicode=1
 
-\hypersetup{
-  pdftitle={Veer Mickey Shah Resume},
-  pdfauthor={Veer Mickey Shah},
-  pdfsubject={Resume},
-  pdfkeywords={Veer Mickey Shah, software engineer, resume},
-}
+\hypersetup{pdftitle={Veer Mickey Shah Resume}, pdfauthor={Veer Mickey Shah}}
 
-\pagestyle{empty}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.65in}
+\addtolength{\textheight}{1.40in}
+
 \urlstyle{same}
+
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-\setlength{\parindent}{0pt}
 
-% Section headings: small caps with a rule underneath. The 8pt of space
-% above each heading (Jake's template uses -4pt) keeps a date column from
-% one section from being read together with the next section's dates by
-% layout-grouping parsers such as pdfminer. Check with
-% `python -c "from pdfminer.high_level import extract_text; print(extract_text('resume.pdf'))"`
-% after layout changes.
+% Sections formatting
 \titleformat{\section}{
-  \vspace{8pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-9pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
 
 %-------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+  \item\small{#1}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-1pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \small#2 \\
-    \end{tabular*}\vspace{-7pt}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-1pt}
 }
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=1pt, partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt, parsep=0pt, topsep=2pt, partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-\newcommand{\sep}{\unskip\ $|$\ \ignorespaces}
-\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
-% Contact line: the 8pt Computer Modern design scaled to 7.6pt so all
-% seven items fit on one line.
-\font\contactfont=cmr8 at 7.6pt
-% Dollar sign from the Computer Modern font itself (slot 36 in OT1), so
-% LaTeX doesn't fall back to a bitmap TS1 font for \$.
-\newcommand{\usd}{{\fontencoding{OT1}\selectfont\char36}}
-
 %-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{document}
 
-%----------HEADING----------
-% The 12pt gap under the name keeps pdfminer from reading the contact line
-% before the name.
 \begin{center}
-  \textbf{\Huge Veer Mickey Shah} \\ \vspace{12pt}
-  \footnotesize\contactfont Dallas, TX \sep U.S. Citizen \sep 214-677-5525 \sep
-  \link{mailto:veermickey@gmail.com}{veermickey@gmail.com} \sep
-  \link{https://linkedin.com/in/veermickeyshah}{linkedin.com/in/veermickeyshah} \sep
-  \link{https://github.com/veermshah}{github.com/veermshah} \sep
-  \link{https://www.veermickey.com}{veermickey.com}
+    \textbf{\Huge \scshape Veer Mickey Shah} \\ \vspace{6pt}
+    \footnotesize Dallas, TX $|$ U.S. Citizen $|$ 214-677-5525 $|$
+    \href{mailto:veermickey@gmail.com}{\underline{veermickey@gmail.com}} $|$
+    \href{https://veermickey.com}{\underline{veermickey.com}} $|$
+    \href{https://linkedin.com/in/veermickeyshah}{\underline{linkedin.com/in/veermickeyshah}} $|$
+    \href{https://github.com/veermshah}{\underline{github.com/veermshah}}
 \end{center}
 
 %-----------EDUCATION-----------
@@ -112,80 +106,83 @@
     \resumeSubheading
       {M.S. in Computer Science, Intelligent Systems}{Aug 2026 -- May 2027}
       {University of Texas at Dallas}{GPA: 4.00}
-      \resumeItemListStart
-        \resumeItem{\textbf{Coursework:} Machine Learning, Deep Learning, Artificial Intelligence, Database Design, Compiler Construction}
-      \resumeItemListEnd
+        \resumeItemListStart
+            \resumeItem{\textbf{Coursework:} Machine Learning, Deep Learning, Artificial Intelligence, Database Design, Compiler Construction}
+        \resumeItemListEnd
     \resumeSubheading
-      {B.S. in Computer Science, Magna Cum Laude, CS Honors}{Aug 2023 -- May 2026}
-      {University of Texas at Dallas \sep National Merit Finalist Scholarship}{GPA: 3.89}
+      {B.S. in Computer Science}{Aug 2023 -- May 2026}
+      {University of Texas at Dallas}{GPA: 3.89}
+        \resumeItemListStart
+            \resumeItem{\textbf{Honors:} CS Honors, National Merit Finalist Scholarship, Magna Cum Laude. \textbf{Coursework:} Data Structures and Algorithms, Statistics/Probability, Linear Algebra, Operating Systems, Computer Architecture, Software Engineering}
+        \resumeItemListEnd
   \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
-
     \resumeSubheading
       {Software Engineering Intern}{Jun 2026 -- Aug 2026}
       {Capital One}{Plano, TX}
       \resumeItemListStart
-        \resumeItem{Built an AWS automation platform (ECS Fargate, SQS, DynamoDB) that runs Ansible drift checks on \textbf{3,400+ devices}.}
-        \resumeItem{Prevented duplicate playbook runs across \textbf{2 regions} with a scheduler that locks via DynamoDB conditional writes.}
-        \resumeItem{Led the multi-region launch with AWS CDK, KMS encryption, global tables and least-privilege IAM, backed by \textbf{280+ tests}.}
+        \resumeItem{Engineered a network-automation platform on \textbf{AWS ECS Fargate} running \textbf{Ansible} playbooks on \textbf{3,400+ devices} across 50+ sites to detect config drift: a \textbf{Python/Flask} service and \textbf{SQS} worker on \textbf{DynamoDB}, deployed to 2 regions via \textbf{CDK}.}
+        \resumeItem{Built a \textbf{distributed scheduler} using \textbf{DynamoDB conditional writes} as an atomic lock, preventing duplicate playbook runs across concurrent workers in both regions, and added runtime versioning serving \textbf{127 playbooks} on demand from \textbf{Artifactory}.}
+        \resumeItem{Led the \textbf{multi-region production launch}, implementing \textbf{KMS CMK encryption}, \textbf{DynamoDB global tables}, cross-region replication, and \textbf{least-privilege IAM}, while hardening endpoints against \textbf{SSRF}, path traversal, and log injection.}
+        \resumeItem{Delivered observability and compliance hardening with structured \textbf{CloudWatch} logging using per-run correlation IDs, an immutable audit trail, point-in-time recovery, and an \textbf{SQS dead-letter queue}; contributed to a \textbf{280+ test suite}.}
       \resumeItemListEnd
-
     \resumeSubheading
       {Software Engineering Intern}{Jun 2025 -- Dec 2025}
       {Fidelity Investments}{Westlake, TX}
       \resumeItemListStart
-        \resumeItem{Built hybrid semantic and keyword search (OpenSearch, FAISS, GPT-4o) for 500+ developers, raising design speed \textbf{60\%}.}
-        \resumeItem{Cut manual search time \textbf{80\%} with 3 Python Lambda ETL jobs that embed RDS data with OpenAI and score hybrid matches.}
-        \resumeItem{Shipped a React test console for \textbf{1,000+ architects} and cut CloudFormation deploys from days to \textbf{under 1 hour}.}
+        \resumeItem{Built a hybrid \textbf{semantic-lexical information retrieval} system using \textbf{AWS OpenSearch Serverless}, GPT-4o, FAISS, HNSW, and a Hugging Face reranker, boosting design speed for 500+ internal developers by 60\%.}
+        \resumeItem{Developed \textbf{3 AWS Lambda functions} in \textbf{Python}, automating data \textbf{ETL from RDS to S3} with complex \textbf{PostgreSQL} queries, embeddings with OpenAI, and hybrid search scoring, reducing manual search time by 80\%.}
+        \resumeItem{\textbf{Automated AWS infrastructure} with \textbf{CloudFormation} and \textbf{Jenkins}, cutting deployment from days to under 1 hour.}
       \resumeItemListEnd
-
     \resumeSubheading
       {Director}{Dec 2025 -- Dec 2026}
       {HackUTD, Association for Computing Machinery}{Richardson, TX}
       \resumeItemListStart
-        \resumeItem{Led a 45-person team running HackUTD 2026, one of the largest student-run hackathons in the US, for \textbf{1,200+ participants}.}
+        \resumeItem{Led a \textbf{45-member team} running HackUTD, a top US student hackathon: \textbf{1,200+ hackers}, \textbf{15+ sponsors}, \textbf{$\mathbf{\$}$50K+ prizes}.}
+        \resumeItem{Won \textbf{10 hackathons} (\href{https://devpost.com/veermickey}{devpost.com/veermickey}), including HackTX, PennApps, TAMUhack, HackSMU, HackUTA, HackFin, HackUPC, and RowdyHacks, shipping robotics, AI, and blockchain projects at weekend hackathons.}
       \resumeItemListEnd
-
   \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
 \section{Projects}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {\textbf{Lumvar} \sep \emph{Rust, LLM inference, compilers}}{\link{https://lumvar.veermickey.com}{lumvar.veermickey.com}}
-      \resumeItemListStart
-        \resumeItem{Designed a Rust language where LLM contexts are linear types, so the compiler proves \textbf{KV-cache and token bounds}.}
-        \resumeItem{Added trusted/untrusted flow labels that reject any program where untrusted text reaches a privileged tool; published on \textbf{PyPI}.}
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{kaggle-agent} \sep \emph{Python, LightGBM, XGBoost, Optuna, LLM agents}}{\link{https://github.com/veermshah/kaggle-agent}{github.com/veermshah/kaggle-agent}}
-      \resumeItemListStart
-        \resumeItem{Built an autonomous Kaggle agent where an LLM proposes experiments and a GPU scheduler trains and ranks them by CV.}
-        \resumeItem{Froze validation folds and a hidden holdout so LLM agents can't overfit model selection, covered by \textbf{80+ tests}.}
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{Midpoint} \sep \emph{Gemini, MongoDB, Next.js} \sep \textbf{MLH Best Use of MongoDB, HackUPC 2025}}{\link{https://github.com/veermshah/HackUPC}{github.com/veermshah/HackUPC}}
-      \resumeItemListStart
-        \resumeItem{Co-built an AI group trip planner that merges friends' interests, budgets and dates into trip options with Gemini.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-  \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{\textbf{10 hackathon wins} (\link{https://devpost.com/veermickey}{devpost.com/veermickey}), including HackFin 2024 (1st), RowdyHacks XII (3rd overall) and TAMUhack X (3rd)}}
-  \end{itemize}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Lumvar: Programming Language for LLM Agents} $|$ \emph{Rust, Compilers, Static Analysis, MCP, vLLM}}{}
+          \resumeItemListStart
+            \resumeItem{Built a \textbf{compiler in Rust} (16K lines, 7 crates) for a language where LLM contexts are \textbf{linear types}, so KV-cache leaks, use-after-free, and ambiguous context edits become compile errors.}
+            \resumeItem{Implemented \textbf{information-flow analysis} that labels every value trusted/untrusted and public/secret, rejecting any program where tool output could steer a privileged action or leak a secret, so \textbf{prompt injection} is caught before it runs.}
+            \resumeItem{Wrote an \textbf{abstract interpreter} that proves upper bounds on peak \textbf{KV-cache} bytes and prefill/decode tokens at compile time; runs on Claude, OpenAI, \textbf{vLLM}, SGLang, and llama.cpp, with an \textbf{MCP server} and npm/PyPI releases.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Cambrian: Self-Evolving DeFi Agent Swarm} $|$ \emph{Go, PostgreSQL, Redis, Solana, LLMs, Docker}}{}
+          \resumeItemListStart
+            \resumeItem{Built a \textbf{33K-line Go} swarm where each trading agent is a genome (strategy, chain, LLM prompt, model) run by concurrent monitor and \textbf{LLM strategist} loops on Solana and Base testnets, with a \textbf{Thompson-sampling bandit} per tick.}
+            \resumeItem{Designed an epoch orchestrator that settles each agent's P\&L net of its own LLM and RPC costs, kills losers, and breeds winners through \textbf{mutation and crossover}, screening offspring with an LLM quality check, adversarial bull/bear review, and a \textbf{backtest}.}
+            \resumeItem{Runs on \textbf{PostgreSQL}, \textbf{Redis pub/sub}, a REST/WebSocket API, \textbf{AES-256-GCM} key encryption, and transaction allowlists.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{kaggle-agent: Autonomous ML Research Agent} $|$ \emph{Python, LightGBM, XGBoost, CatBoost, Optuna, PyTorch, SQLite}}{}
+          \resumeItemListStart
+            \resumeItem{Built an agent that downloads a \textbf{Kaggle} competition, profiles the data, picks a validation scheme, and has LLM or heuristic research agents propose experiments: \textbf{Optuna} tuning, feature engineering, and nested-CV \textbf{ensembles}.}
+            \resumeItem{Designed a crash-safe \textbf{SQLite} experiment queue and scheduler daemon running 1 GPU and N CPU workers that resume from per-fold checkpoints, choosing each next experiment by \textbf{UCB} over improvement rate minus compute cost.}
+            \resumeItem{Prevents \textbf{data leakage} with hashed frozen folds, out-of-fold target encoding, and a hidden holdout; submits only on approval.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
 
-%-----------TECHNICAL SKILLS-----------
+%-----------PROGRAMMING SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{AI/ML}{: PyTorch, scikit-learn, XGBoost, LightGBM, Optuna, Hugging Face, FAISS, vector search, RAG, vLLM, SGLang} \\
-     \textbf{Languages}{: Python, Rust, Go, C++, TypeScript, Java, SQL} \\
-     \textbf{Cloud \& Infra}{: AWS (ECS Fargate, Lambda, DynamoDB, SQS, S3, OpenSearch, CDK, CloudFormation, IAM), Docker, Git} \\
-     \textbf{Backend \& Data}{: PostgreSQL, Redis, Flask, Node.js, React, REST, WebSockets} \\
-     \textbf{Certifications}{: AWS Certified Cloud Practitioner}
-    }}
- \end{itemize}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Python, Java, Go, TypeScript, JavaScript, C++, C, SQL, Rust, Dart} \\
+    \textbf{Cloud \& Infrastructure}{: AWS (Lambda, ECS Fargate, DynamoDB, S3, RDS, SQS, EventBridge, API Gateway, OpenSearch, CDK, CloudFormation, KMS, IAM, CloudWatch), GCP, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD, Ansible, Git, Unix/Linux} \\
+    \textbf{Backend \& Data}{: PostgreSQL, MySQL, MongoDB, Redis, Apache Kafka, Flask, Node.js, REST, WebSockets, Distributed Systems} \\
+    \textbf{Frontend}{: React, Next.js, Svelte, React Native, Flutter} \\
+    \textbf{AI/ML}{: PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, Hugging Face, LangChain, RAG, FAISS, Vector Search, Fine-Tuning} \\
+    \textbf{Certifications}{: AWS Certified Cloud Practitioner; Stanford Advanced Learning Algorithms \& Unsupervised Learning}
+  }}
+\end{itemize}
 
 \end{document}
