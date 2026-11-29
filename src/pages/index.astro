@@ -185,7 +185,7 @@ const structuredData = {
             <p class="experience-lead">{item.highlights[0]}</p>
             {item.highlights.length > 1 && (
               <details class="more">
-                <summary><span class="more-closed">More</span><span class="more-open">Less</span></summary>
+                <summary><span class="more-closed">More</span></summary>
                 <ul>{item.highlights.slice(1).map((line) => <li>{line}</li>)}</ul>
               </details>
             )}
@@ -423,8 +423,8 @@ const structuredData = {
   .more summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none; font-size: var(--step--1); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   .more summary::-webkit-details-marker { display: none; }
   .more summary:hover { text-decoration-thickness: 2px; }
-  .more-open, .more[open] .more-closed { display: none; }
-  .more[open] .more-open { display: inline; }
+  .more[open] .more-closed { display: none; }
+  .more[open] summary::after { content: "Less"; }
   .experience-main ul { padding-left: 1.1rem; margin-top: 0.25rem; max-width: var(--measure); color: var(--muted); }
   .experience-main ul li + li { margin-top: 0.55rem; }
   .experience-main ul li::marker { color: var(--ink); }

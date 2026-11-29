@@ -18,6 +18,7 @@ export const personRef = (site: URL | string | undefined) => {
 export const breadcrumbs = (id: string, items: [name: string, url: string][]) => ({
   '@type': 'BreadcrumbList',
   '@id': id,
+  name: items.map(([name]) => name).join(' > '),
   itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
 });
 
