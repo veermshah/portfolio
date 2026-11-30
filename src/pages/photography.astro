@@ -294,6 +294,14 @@ const structuredData = {
   }
   .lede { order: 3; flex: 1 1 100%; max-width: 40rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; text-wrap: pretty; }
   .unsplash svg { flex: none; transition: transform 0.2s var(--ease); }
+  /* Phones: title, then the intro, then the button, with even steps between them, and the Flights
+     section starts one comfortable step below instead of a full section gap. */
+  @media (max-width: 47.99rem) {
+    .intro { gap: 1.25rem; padding-bottom: 0; }
+    .lede { font-size: 1.0625rem; line-height: 1.6; }
+    .unsplash { order: 4; }
+    .intro + :global(.flights) { margin-top: 3.5rem; }
+  }
   .unsplash:hover svg { transform: translateX(3px); }
 
   /* The contact sheet: frames in justified rows with one thin, even gutter. Each frame grows in
