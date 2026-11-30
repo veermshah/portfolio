@@ -61,29 +61,21 @@ const structuredData = {
       <p class="page-kicker">About</p>
       <h1>{profile.name}</h1>
       <p class="page-lede">
-        I’m Veer Shah, a software engineer and grad student at UT Dallas, based in Dallas, Texas. I build cloud
-        and AI systems and compete in hackathons, and from December 2025 to December 2026 I directed HackUTD.
+        I’m Veer Shah, a software engineer and computer science master’s student at UT Dallas, based in Dallas, Texas. I build
+        cloud and AI systems, have won prizes with {hackathonWins.length} hackathon projects, and directed HackUTD from December 2025
+        to December 2026.
       </p>
+      <dl class="fact-list about-facts" aria-label="Quick facts">
+        <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
+        <div><dt>School</dt><dd>UT Dallas, MS CS ’27</dd></div>
+        <div><dt>Internships</dt><dd>Capital One, Fidelity</dd></div>
+        <div><dt>Hackathon wins</dt><dd>{hackathonWins.length}</dd></div>
+      </dl>
     </div>
     <figure class="about-portrait">
       <Image src={portrait} alt={portraitAlt} widths={[360, 540, 720, 1080]} sizes="(max-width: 48rem) min(calc(100vw - 2.5rem), 22rem), 24rem" format="webp" quality={80} loading="eager" fetchpriority="high" />
     </figure>
   </header>
-
-  <section class="quick-facts" aria-labelledby="facts-title">
-    <h2 id="facts-title" class="visually-hidden">Quick facts</h2>
-    <dl class="fact-list">
-      <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
-      <div><dt>School</dt><dd>UT Dallas, MS CS ’27</dd></div>
-      <div><dt>Internships</dt><dd>Capital One, Fidelity</dd></div>
-      <div><dt>Hackathon wins</dt><dd>{hackathonWins.length}</dd></div>
-    </dl>
-    <p class="facts-summary">
-      {profile.name} ({profile.shortName}) is a software engineer and computer science master’s student at the University of Texas
-      at Dallas, based in Dallas, Texas. Veer has won prizes with {hackathonWins.length} hackathon projects and directed HackUTD
-      from December 2025 to December 2026.
-    </p>
-  </section>
 
   <ul class="about-photos" aria-label="Photos of Veer">
     {photos.map((photo, i) => (
@@ -147,8 +139,8 @@ const structuredData = {
     .about-head { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); }
     .about-portrait { order: 0; width: 100%; }
   }
-  .quick-facts { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .facts-summary { max-width: var(--measure); margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); text-wrap: pretty; }
+  /* The facts sit right under the intro, beside the portrait, so there is no gap between them. */
+  .about-facts { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
   .about-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
