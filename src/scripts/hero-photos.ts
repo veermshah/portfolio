@@ -4,7 +4,7 @@
 
 const HOLD_MS = 7000;
 
-type Frame = { src: string; srcset: string; page?: string; place?: string };
+type Frame = { src: string; srcset: string; mobileSrcset?: string; page?: string; place?: string };
 
 export function initHeroPhotos() {
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -53,7 +53,18 @@ export function initHeroPhotos() {
 
   const loadRest = () => {
     rest.forEach((frame, i) => {
+      // Same shape as the lead: a picture with the phone crop as its source.
+      const picture = document.createElement('picture');
+      if (frame.mobileSrcset && stage.dataset.media) {
+        const source = document.createElement('source');
+        source.media = stage.dataset.media;
+        source.sizes = '100vw';
+        source.srcset = frame.mobileSrcset;
+        picture.append(source);
+      }
+      // The img goes into the picture before it gets a src, so a phone fetches only the crop.
       const img = new Image();
+      picture.append(img);
       img.className = 'hero-photo';
       img.alt = '';
       img.decoding = 'async';
@@ -63,7 +74,7 @@ export function initHeroPhotos() {
       if (frame.page) img.dataset.page = frame.page;
       if (frame.place) img.dataset.place = frame.place;
       frames.push(img);
-      stage.append(img);
+      stage.append(picture);
       img.decode().then(() => {
         ready.add(i + 1);
         if (!timer) schedule();

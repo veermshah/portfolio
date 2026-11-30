@@ -17,7 +17,7 @@ import { categoriesByProject } from '../data/project-categories';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { awardStrings, hackathonWins } from '../data/hackathons';
 import { jsonLd } from '../lib/seo';
-import { getHeroFrames, HERO_SIZES } from '../lib/hero-photos';
+import { getHeroFrames, HERO_SIZES, HERO_MOBILE_MEDIA } from '../lib/hero-photos';
 
 const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*/*.{png,jpg,jpeg,webp}', { eager: true });
 /** The project's lead image and its alt text, or undefined when it has none. */
@@ -121,7 +121,8 @@ const structuredData = {
 <Base title={`${profile.name} (${profile.shortName}), software engineer`} description={profile.description} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   {profile.sameAs.map((href) => <link slot="head" rel="me" href={href} />)}
-  <link slot="head" rel="preload" as="image" href={heroLead.src} imagesrcset={heroLead.srcset} imagesizes={HERO_SIZES} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroLead.mobileSrc} imagesrcset={heroLead.mobileSrcset} imagesizes="100vw" media={HERO_MOBILE_MEDIA} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={heroLead.src} imagesrcset={heroLead.srcset} imagesizes={HERO_SIZES} media="(min-width: 48rem)" fetchpriority="high" />
   <Hero>
     <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1"><span>Veer</span> <span>Mickey Shah</span></h1>
     <p class="tagline" data-reveal style="--reveal-i: 2">{profile.tagline}</p>
