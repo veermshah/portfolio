@@ -16,6 +16,8 @@ export const experience = [
   {
     company: 'HackUTD · ACM',
     logo: 'hackutd.png',
+    /** Its own page on this site. */
+    page: { href: '/hackutd/', label: 'More on HackUTD' },
     role: 'Director (previously Experience Organizer, January 2024 – November 2025)',
     period: 'December 2025 – December 2026',
     location: 'Dallas, TX',

@@ -138,12 +138,16 @@ const structuredData = {
         <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
       ))}
     </dl>
+    <p class="about-more"><a class="section-link" href="/about/">More about me</a></p>
   </section>
 
   <section id="work" class="section" aria-labelledby="featured-heading">
     <header class="section-head" data-rise>
       <h2 id="featured-heading" class="section-title">Selected work</h2>
-      <a class="section-link" href="/hackathons/">{hackathonWins.length} hackathon wins</a>
+      <p class="section-links">
+        <a class="section-link" href="/projects/">All {projects.length} projects</a>
+        <a class="section-link" href="/hackathons/">{hackathonWins.length} hackathon wins</a>
+      </p>
     </header>
     <ol class="selects" aria-label="Featured projects">
       {featured.map(({ project, label, detail }, i) => {
@@ -188,6 +192,7 @@ const structuredData = {
             </h3>
             <p class="experience-role">{item.role}</p>
             <p class="experience-lead">{item.highlights[0]}</p>
+            {'page' in item && item.page && <p><a class="section-link experience-page" href={item.page.href}>{item.page.label}</a></p>}
             {item.highlights.length > 1 && (
               <details class="more">
                 <summary><span class="more-closed">More</span></summary>
@@ -320,13 +325,15 @@ const structuredData = {
     scroll-margin-top: 4.5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'label' 'photo' 'lead' 'facts';
+    grid-template-areas: 'label' 'photo' 'lead' 'facts' 'more';
     row-gap: 1.25rem;
   }
   .about-portrait { grid-area: photo; width: 100%; max-width: 28rem; }
   .about-label { grid-area: label; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
   .about-lead { grid-area: lead; margin-top: 0.25rem; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; text-wrap: pretty; }
   .about-facts { grid-area: facts; margin: 0.5rem 0 0; }
+  .about-more { grid-area: more; }
+  .section-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .about-facts > div { display: grid; gap: 0.2rem; padding: 0.85rem 0; border-top: 1px solid var(--rule); }
   .about-facts > div:last-child { border-bottom: 1px solid var(--rule); }
   .about-facts dt { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
@@ -337,8 +344,8 @@ const structuredData = {
   @media (min-width: 56rem) {
     .about {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-      grid-template-areas: 'photo .' 'photo label' 'photo lead' 'photo facts' 'photo .';
-      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-areas: 'photo .' 'photo label' 'photo lead' 'photo facts' 'photo more' 'photo .';
+      grid-template-rows: 1fr auto auto auto auto 1fr;
       column-gap: clamp(3rem, 6vw, 5.5rem);
       row-gap: 1rem;
     }

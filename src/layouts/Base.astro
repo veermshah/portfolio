@@ -59,7 +59,7 @@ const showBlog = path.startsWith('/blog') || (await blogHasPosts());
 // or crawlers resolve them against the blog host and find 404s (blog.veermickey.com/photography/ etc.).
 const mainOrigin = path.startsWith('/blog') ? new URL('/', Astro.site).origin : '';
 const site = (href: string) => (href.startsWith('/') ? mainOrigin + href : href);
-// Same order as the bar on wider screens (About first), with Projects and Hackathons added.
+// One list for the bar on wide screens and the menu on phones, so both offer the same places.
 const navItems = [
   { label: 'About', href: site('/about/'), current: path.startsWith('/about') },
   { label: 'Projects', href: site('/projects/'), current: path.startsWith('/projects') },
@@ -69,16 +69,8 @@ const navItems = [
   ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermickey.com' }] : []),
   { label: 'Resume', href: site('/resume.pdf') },
 ];
-// The bar on wider screens: the five places most visitors want. Everything else is in the menu
-// (phones) and the footer.
-const barItems = [
-  { label: 'About', href: site('/about/'), current: path.startsWith('/about') },
-  { label: 'Work', href: site('/#work') },
-  { label: 'Experience', href: site('/#experience') },
-  { label: 'Photos', href: site('/photography/'), current: path.startsWith('/photography') },
-  { label: 'Resume', href: site('/resume.pdf') },
-];
-// The footer adds HackUTD, which has its own page but no room in the menu.
+const barItems = navItems;
+// The footer adds HackUTD, which has its own page (also linked from Experience and Hackathons).
 const footerSite = [
   ...navItems.filter((item) => ['Projects', 'Hackathons', 'About'].includes(item.label)),
   { label: 'HackUTD', href: site('/hackutd/') },
