@@ -18,7 +18,7 @@ export const profile = {
     facts: [
       { label: 'Now', value: 'MS Computer Science, Intelligent Systems, UT Dallas' },
       { label: 'Before', value: 'Software engineering intern at Capital One and Fidelity' },
-      { label: 'Also', value: 'Coach for Major League Hacking, HackUTD Director (Dec 2025 to Dec 2026)' },
+      { label: 'Also', value: 'Coach for Major League Hacking, HackUTD Director (2026)' },
       { label: 'Based in', value: 'Dallas, Texas' },
     ],
   },
