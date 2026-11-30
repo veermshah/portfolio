@@ -55,26 +55,31 @@ const ogHeight = Astro.props.ogImageHeight ?? (isSiteCard ? 630 : undefined);
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const showBlog = path.startsWith('/blog') || (await blogHasPosts());
+// Blog pages (served at the root of blog.veermickey.com) can't use root-relative links to the portfolio,
+// or crawlers resolve them against the blog host and find 404s (blog.veermickey.com/photography/ etc.).
+const mainOrigin = path.startsWith('/blog') ? new URL('/', Astro.site).origin : '';
+const site = (href: string) => (href.startsWith('/') ? mainOrigin + href : href);
 const navItems = [
-  { label: 'Projects', href: '/projects/', current: path.startsWith('/projects') },
-  { label: 'Hackathons', href: '/hackathons/', current: path.startsWith('/hackathons') },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'About', href: '/about/', current: path.startsWith('/about') },
-  { label: 'Photos', href: '/photography/', current: path.startsWith('/photography') },
+  { label: 'Projects', href: site('/projects/'), current: path.startsWith('/projects') },
+  { label: 'Hackathons', href: site('/hackathons/'), current: path.startsWith('/hackathons') },
+  { label: 'Experience', href: site('/#experience') },
+  { label: 'About', href: site('/about/'), current: path.startsWith('/about') },
+  { label: 'Photos', href: site('/photography/'), current: path.startsWith('/photography') },
   ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermickey.com' }] : []),
-  { label: 'Resume', href: '/resume.pdf' },
+  { label: 'Resume', href: site('/resume.pdf') },
 ];
 // The footer adds HackUTD, which has its own page but no room in the menu.
 const footerSite = [
   ...navItems.filter((item) => ['Projects', 'Hackathons', 'About'].includes(item.label)),
-  { label: 'HackUTD', href: '/hackutd/' },
+  { label: 'HackUTD', href: site('/hackutd/') },
   ...navItems.filter((item) => ['Photos', 'Blog'].includes(item.label)),
 ];
 // One list of places to reach Veer, in one order, everywhere it appears.
 const elsewhereOrder = ['Email', 'GitHub', 'LinkedIn', 'Devpost', 'Resume'];
 const footerElsewhere = elsewhereOrder
   .map((label) => profile.links.find((link) => link.label === label))
-  .filter((link): link is { label: string; href: string } => Boolean(link?.href));
+  .filter((link): link is { label: string; href: string } => Boolean(link?.href))
+  .map((link) => ({ ...link, href: site(link.href) }));
 ---
 
 <!doctype html>
@@ -127,11 +132,11 @@ const footerElsewhere = elsewhereOrder
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="site-header-inner">
-        <a class="wordmark" href="/">{profile.name}</a>
+        <a class="wordmark" href={site('/')}>{profile.name}</a>
         <nav class="site-nav" aria-label="Site">
           {navItems.map((item) => <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>)}
         </nav>
-        <a class="header-resume" href="/resume.pdf">Resume</a>
+        <a class="header-resume" href={site('/resume.pdf')}>Resume</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
           Menu<span class="menu-lines" aria-hidden="true"></span>
         </button>
@@ -140,7 +145,7 @@ const footerElsewhere = elsewhereOrder
     <dialog class="site-menu" id="site-menu" aria-label="Menu">
       <div class="site-menu-inner">
         <div class="site-menu-bar">
-          <a class="wordmark" href="/">{profile.name}</a>
+          <a class="wordmark" href={site('/')}>{profile.name}</a>
           <button class="menu-close" type="button" autofocus>Close<span class="menu-lines" aria-hidden="true"></span></button>
         </div>
         <nav aria-label="Site">
@@ -170,7 +175,7 @@ const footerElsewhere = elsewhereOrder
       </main>
       <footer class="site-footer">
         <div class="footer-inner">
-          <p class="footer-mark"><a href="/">{profile.name}</a></p>
+          <p class="footer-mark"><a href={site('/')}>{profile.name}</a></p>
           <nav class="footer-left" aria-label="Footer">
             <ul class="footer-col">
               {footerSite.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
@@ -185,10 +190,6 @@ const footerElsewhere = elsewhereOrder
       </footer>
     </div>
     <script is:inline>
-      // The blog subdomain serves only blog pages, so portfolio links in the header go to the main site.
-      if (location.hostname === 'blog.veermickey.com') {
-        for (const a of document.querySelectorAll('.site-header a[href^="/"], .site-menu a[href^="/"], .site-footer a[href^="/"]')) a.href = 'https://www.veermickey.com' + a.getAttribute('href');
-      }
       const root = document.documentElement;
       const themeSwitch = document.querySelector('.menu-switch');
       const syncSwitch = () => themeSwitch?.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));

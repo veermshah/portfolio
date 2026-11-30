@@ -19,7 +19,7 @@ const title = tag ? `Posts tagged “${tag}” | Veer Mickey Shah` : 'Blog | Vee
 const canonical = canonicalFor(tag ? `/tags/${encodeURIComponent(tag)}` : '/');
 ---
 <Base title={title} description={BLOG_DESCRIPTION} canonical={canonical} sitemap="/sitemap.xml" ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
-  <BackLink href="https://veermickey.com/" label="Veer Mickey Shah" />
+  <BackLink href="https://www.veermickey.com/" label="Veer Mickey Shah" />
   <h1 class="blog-title">Blog</h1>
   {tag && <p class="blog-filter">Posts tagged <strong>{tag}</strong> · <a href={`${base}/`}>All posts</a></p>}
   <PostList posts={posts} base={base} />
