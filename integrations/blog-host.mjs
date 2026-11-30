@@ -23,9 +23,9 @@ export default function blogHost({ host, mainHosts = [], aliasHosts = [], canoni
             status: 308,
             headers: { Location: `${canonicalOrigin}/$1` },
           })),
-          // Already-prefixed paths and shared build assets pass through unchanged.
-          { src: '^/(blog(?:/.*)?|_astro/.*|_vercel/.*|favicon\\.(?:svg|ico)|apple-touch-icon\\.png|og\\.png)$', has: onBlog, continue: true },
-          { src: '^/(?!blog(?:/|$)|_astro/|_vercel/|favicon\\.(?:svg|ico)$|apple-touch-icon\\.png$|og\\.png$)(.*)$', has: onBlog, dest: '/blog/$1', continue: true },
+          // Already-prefixed paths, shared build assets and the IndexNow key files pass through unchanged.
+          { src: '^/(blog(?:/.*)?|_astro/.*|_vercel/.*|favicon\\.(?:svg|ico)|apple-touch-icon\\.png|og\\.png|[0-9a-f]{32}\\.txt)$', has: onBlog, continue: true },
+          { src: '^/(?!blog(?:/|$)|_astro/|_vercel/|favicon\\.(?:svg|ico)$|apple-touch-icon\\.png$|og\\.png$|[0-9a-f]{32}\\.txt$)(.*)$', has: onBlog, dest: '/blog/$1', continue: true },
           // The main domains send /blog/* to the subdomain; previews keep /blog/* for testing.
           ...mainHosts.map((main) => ({
             src: '^/blog(?:/(.*))?$',
