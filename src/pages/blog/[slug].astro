@@ -79,6 +79,22 @@ const jsonLd = {
   <aside class="post-aside"><p>Have a question or a related idea?</p><ContactButton /></aside>
 </Base>
 )}
+<script>
+  // Swap a video's thumbnail for the YouTube player when it's pressed, and start it playing.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.yt-facade')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.className = 'yt-player';
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1`;
+      player.title = link.getAttribute('aria-label')?.replace(/^Play: /, '') ?? 'Video';
+      player.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+</script>
 <style>
   .post-aside { margin-top: clamp(3rem, 2rem + 4vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
   .post-aside p { margin-bottom: 1rem; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; }

@@ -100,3 +100,11 @@
 .hljs-strong { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) { .blog-back svg { transition: none; } }
+
+/* YouTube thumbnail that turns into the player when pressed (see renderMarkdown). */
+.prose .yt-facade { position: absolute; inset: 0; display: block; background: #000; border-radius: var(--radius); overflow: hidden; }
+.prose .yt-facade img { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.prose .yt-play { position: absolute; top: 50%; left: 50%; width: 4.25rem; height: 3rem; translate: -50% -50%; border-radius: 0.75rem; background: rgb(0 0 0 / 0.75); transition: background-color 0.2s var(--ease); }
+.prose .yt-play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-style: solid; border-width: 0.6rem 0 0.6rem 1rem; border-color: transparent transparent transparent #fff; }
+.prose .yt-facade:hover .yt-play, .prose .yt-facade:focus-visible .yt-play { background: #f00; }
+.prose .yt-player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -46,5 +46,16 @@ const markdown = new Marked({
   },
 });
 
+// A YouTube player loads about 1 MB of script, so posts show the video's thumbnail as a link and
+// swap in the player only when it is pressed (see the post page's script).
+const YOUTUBE_IFRAME = /<iframe\b[^>]*\bsrc="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})[^"]*"[^>]*>\s*<\/iframe>/g;
+const youtubeFacade = (iframe: string, id: string) => {
+  const title = iframe.match(/\btitle="([^"]*)"/)?.[1] ?? 'Video';
+  return `<a class="yt-facade" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" aria-label="Play: ${title}">`
+    + `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">`
+    + `<span class="yt-play" aria-hidden="true"></span></a>`;
+};
+
 /** Posts are written only by the admin, so raw HTML in Markdown is allowed through. */
-export const renderMarkdown = (source: string) => markdown.parse(source, { async: false }) as string;
+export const renderMarkdown = (source: string) =>
+  (markdown.parse(source, { async: false }) as string).replace(YOUTUBE_IFRAME, youtubeFacade);
