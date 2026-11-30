@@ -10,6 +10,18 @@ export const profile = {
   shortName: 'Veer Shah',
   /** One line under the name on the home page. */
   bio: 'I’m a master’s student at UT Dallas studying intelligent systems. I’ve built cloud and AI systems as an intern at Capital One and Fidelity. I love competing in and organizing hackathons, and I coach events for MLH.',
+  /** The line under the name in the home hero. */
+  tagline: 'Software engineer. MS CS at UT Dallas. Builds at hackathons, runs them too.',
+  /** The big sentence and the short facts in the home About block. */
+  about: {
+    lead: 'I build software, mostly at the edges of AI, systems and hardware, and I help run the hackathons where a lot of it starts.',
+    facts: [
+      { label: 'Now', value: 'MS Computer Science, Intelligent Systems, UT Dallas' },
+      { label: 'Before', value: 'Software engineering intern at Capital One and Fidelity' },
+      { label: 'Also', value: 'Coach for Major League Hacking, HackUTD Director (Dec 2025 to Dec 2026)' },
+      { label: 'Based in', value: 'Dallas, Texas' },
+    ],
+  },
   /** Other names people search for; used in structured data and the home page title. */
   alternateNames: ['Veer Shah', 'Veer M. Shah', 'Veer Mickey'],
   /** Used for <meta name="description"> on the home page. */

@@ -4,7 +4,7 @@
 
 const HOLD_MS = 7000;
 
-type Frame = { src: string; srcset: string; page?: string };
+type Frame = { src: string; srcset: string; page?: string; place?: string };
 
 export function initHeroPhotos() {
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -21,7 +21,8 @@ export function initHeroPhotos() {
   if (!rest.length) return;
 
   const first = stage.querySelector<HTMLImageElement>('.hero-photo')!;
-  const credit = hero.querySelector<HTMLAnchorElement>('[data-photo-link]');
+  // The credit names the place in the photo on screen and links to it on Unsplash.
+  const credit = hero.querySelector<HTMLElement>('[data-photo-link]');
   const frames: HTMLImageElement[] = [first];
   const ready = new Set([0]);
   let current = 0;
@@ -32,8 +33,11 @@ export function initHeroPhotos() {
     frames[current].classList.remove('is-active');
     frames[i].classList.add('is-active');
     current = i;
-    const page = frames[i].dataset.page;
-    if (credit && page) credit.href = page;
+    const { page, place } = frames[i].dataset;
+    if (credit) {
+      credit.textContent = place ? `Photo by me, ${place}` : 'Photo by me';
+      if (page && credit instanceof HTMLAnchorElement) credit.href = page;
+    }
   };
   const advance = () => {
     for (let step = 1; step < frames.length; step++) {
@@ -57,6 +61,7 @@ export function initHeroPhotos() {
       img.srcset = frame.srcset;
       img.src = frame.src;
       if (frame.page) img.dataset.page = frame.page;
+      if (frame.place) img.dataset.place = frame.place;
       frames.push(img);
       stage.append(img);
       img.decode().then(() => {

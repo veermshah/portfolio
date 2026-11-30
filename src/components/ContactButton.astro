@@ -1,6 +1,7 @@
 ---
 import LinkIcon from './LinkIcon.astro';
 import { profile } from '../data/profile';
+const { icon = true } = Astro.props as { icon?: boolean };
 const email = profile.links.find((link) => link.label === 'Email')?.href;
 ---
-{email && <a class="button is-primary" href={email}><LinkIcon name="Email" />Email me</a>}
+{email && <a class="button is-primary" href={email}>{icon && <LinkIcon name="Email" />}Email me</a>}

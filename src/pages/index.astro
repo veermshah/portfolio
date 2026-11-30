@@ -17,6 +17,7 @@ import { categoriesByProject } from '../data/project-categories';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { awardStrings, hackathonWins } from '../data/hackathons';
 import { jsonLd } from '../lib/seo';
+import { getHeroFrames, HERO_SIZES } from '../lib/hero-photos';
 
 const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*/*.{png,jpg,jpeg,webp}', { eager: true });
 /** The project's lead image and its alt text, or undefined when it has none. */
@@ -56,6 +57,8 @@ const sheetAll = projects.filter((p) => !featuredSlugs.has(p.slug)).sort((a, b) 
 // The home page shows a short sheet; the full, filterable list lives on /projects/.
 const sheet = sheetAll.slice(0, 8);
 const siteUrl = new URL('/', Astro.site).href;
+// The lead hero photo is the page's largest paint, so the head preloads it.
+const [heroLead] = await getHeroFrames();
 const portrait = await getImage({ src: portraitSrc, width: 640, format: 'jpg' });
 const portraitUrl = new URL(portrait.src, Astro.site).href;
 const structuredData = {
@@ -118,22 +121,23 @@ const structuredData = {
 <Base title={`${profile.name} (${profile.shortName}), software engineer`} description={profile.description} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   {profile.sameAs.map((href) => <link slot="head" rel="me" href={href} />)}
+  <link slot="head" rel="preload" as="image" href={heroLead.src} imagesrcset={heroLead.srcset} imagesizes={HERO_SIZES} fetchpriority="high" />
   <Hero>
-    <div class="hero-layout">
-      <div class="hero-portrait"><HeroPortrait /></div>
-      <div class="hero-text">
-        <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1">{profile.name}</h1>
-        <div class="name-slot" aria-hidden="true" hidden></div>
-        <p class="bio" data-reveal style="--reveal-i: 2">{profile.bio}</p>
-        <div class="hero-actions" data-reveal style="--reveal-i: 3">
-          <ContactButton />
-          <ul class="contact" aria-label="Elsewhere">
-            {links.map((l) => <li><a class="icon-link" href={l.href} rel={profile.sameAs.includes(l.href!) ? 'me' : undefined}><LinkIcon name={l.label} />{l.label}</a></li>)}
-          </ul>
-        </div>
-      </div>
-    </div>
+    <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1"><span>Veer</span> <span>Mickey Shah</span></h1>
+    <p class="tagline" data-reveal style="--reveal-i: 2">{profile.tagline}</p>
+    <div slot="actions" class="hero-actions"><ContactButton icon={false} /></div>
   </Hero>
+
+  <section id="about" class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="about-label">About</h2>
+    <div class="about-portrait"><HeroPortrait /></div>
+    <p class="about-lead">{profile.about.lead}</p>
+    <dl class="about-facts">
+      {profile.about.facts.map((fact) => (
+        <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+      ))}
+    </dl>
+  </section>
 
   <section id="work" class="section" aria-labelledby="featured-heading">
     <header class="section-head" data-rise>
@@ -258,38 +262,6 @@ const structuredData = {
 </script>
 
 <style>
-  /* Hero (background and dots live in components/Hero.astro). The portrait is the big element:
-     full width on phones with the name under it, a tall column beside the text on desktop. */
-  .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .hero-portrait { width: 100%; }
-  /* Phones: name and bio first, so the first screen says who this is; the portrait follows. */
-  @media (max-width: 39.99rem) { .hero-portrait { order: 2; width: min(100%, 20rem); margin-top: 2rem; } }
-  @media (min-width: 40rem) { .hero-portrait { width: min(100%, 24rem); } }
-  @media (min-width: 64rem) {
-    .hero-layout { grid-template-columns: minmax(0, 1fr) min(clamp(22rem, 34vw, 32rem), calc((100svh - 9.5rem) * 0.8)); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
-    .hero-portrait { grid-column: 2; grid-row: 1; width: 100%; }
-    .hero-text { grid-column: 1; grid-row: 1; }
-    .hero-text .display, .hero-text .name-slot { margin-top: 0; }
-  }
-  /* Parallax, CSS only (see Hero.astro): the portrait rises a little faster than the page, and the
-     big Selected work images slide gently inside their frames. */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-portrait {
-        animation-name: portrait-rise; animation-timing-function: linear; animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100vh;
-      }
-      @keyframes portrait-rise { to { transform: translate3d(0, -18vh, 0); } }
-      /* The text lags behind and fades; the dot name in Hero.astro uses the same keyframes. */
-      .hero-text {
-        animation-name: hero-text-drift; animation-timing-function: linear; animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 0 90vh;
-      }
-      @keyframes hero-text-drift { to { transform: translate3d(0, -7vh, 0); } }
-    }
-  }
   @supports (animation-timeline: view()) and (overflow-clip-margin: content-box) {
     @media (prefers-reduced-motion: no-preference) {
       .frame-media { overflow: clip; overflow-clip-margin: content-box; }
@@ -330,33 +302,49 @@ const structuredData = {
     [data-reveal] { animation: settle 0.9s var(--ease) both; animation-delay: calc(var(--reveal-i, 0) * 90ms); }
     @keyframes settle { from { translate: 0 1.5rem; } }
   }
-  /* .name-slot reserves the h1's space while the dot name is drawn there, so it shares the h1's type. */
-  .display, .name-slot {
-    margin-top: clamp(1.25rem, 3vw, 2rem);
-    font-size: var(--step-display);
+  /* The name, huge, on two lines over the photo. */
+  .display {
+    font-size: clamp(3.25rem, 1.6rem + 7.5vw, 8.5rem);
     font-weight: 800;
-    line-height: 0.9;
+    line-height: 0.86;
     letter-spacing: -0.04em;
+    text-shadow: 0 2px 30px rgb(0 0 0 / 0.3);
   }
-  .bio { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); font-size: var(--step-1); line-height: 1.55; color: var(--muted); max-width: 38rem; text-wrap: pretty; }
-  @media (max-width: 40rem) { .bio { font-size: 1.0625rem; line-height: 1.6; } }
-  .hero-actions { margin-top: clamp(1.75rem, 3vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-  .contact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-size: 0.9375rem; }
-  .contact a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
-  .contact a:hover { color: var(--ink); }
+  .display span { display: block; }
+  .tagline { margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem); max-width: 40rem; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3125rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 12px rgb(0 0 0 / 0.4); text-wrap: pretty; }
 
-  /* Hero over a photo: light text on the dark scrim in both themes. */
-  :global(:root[data-theme='dark'] .hero) :is(.display, .bio, .contact) { text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
-  :global(.hero) .display { color: var(--hero-ink); }
-  :global(.hero) .bio { color: color-mix(in srgb, var(--hero-ink) 88%, transparent); }
-  :global(.hero) .contact a { color: color-mix(in srgb, var(--hero-ink) 82%, transparent); }
-  :global(.hero) .contact a:hover { color: var(--hero-ink); }
-  :global(.hero) a:focus-visible { outline-color: var(--hero-ink); }
-  :global(.hero .button.is-primary) { background: var(--hero-ink); border-color: var(--hero-ink); color: var(--hero-on-ink); }
-  :global(.hero .button.is-primary::before) { background: var(--hero-on-ink); }
-  :global(.hero .button.is-primary:hover) { color: var(--hero-ink); }
-  /* Comes last to win over the colours above. Until the dots take over, the h1 is transparent but still in the accessibility tree. */
-  :global(.hero.dot-pending) .display { color: transparent; text-shadow: none; }
+  /* About: the portrait beside a big sentence and four short facts. Phones stack them. */
+  .about {
+    margin-top: var(--space-section);
+    scroll-margin-top: 4.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'label' 'photo' 'lead' 'facts';
+    row-gap: 1.25rem;
+  }
+  .about-portrait { grid-area: photo; width: 100%; max-width: 28rem; }
+  .about-label { grid-area: label; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
+  .about-lead { grid-area: lead; margin-top: 0.25rem; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; text-wrap: pretty; }
+  .about-facts { grid-area: facts; margin: 0.5rem 0 0; }
+  .about-facts > div { display: grid; gap: 0.2rem; padding: 0.85rem 0; border-top: 1px solid var(--rule); }
+  .about-facts > div:last-child { border-bottom: 1px solid var(--rule); }
+  .about-facts dt { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .about-facts dd { margin: 0; font-size: 0.9375rem; }
+  @media (min-width: 30rem) {
+    .about-facts > div { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 1rem 0; }
+  }
+  @media (min-width: 56rem) {
+    .about {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      grid-template-areas: 'photo .' 'photo label' 'photo lead' 'photo facts' 'photo .';
+      grid-template-rows: 1fr auto auto auto 1fr;
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+      row-gap: 1rem;
+    }
+    .about-portrait { max-width: none; }
+    .about-lead { margin-bottom: 1rem; }
+    .about-facts > div:last-child { border-bottom: 0; }
+  }
 
   /* Sections */
   .section { margin-top: var(--space-section); scroll-margin-top: 4.5rem; }
