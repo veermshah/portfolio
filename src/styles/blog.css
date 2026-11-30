@@ -108,3 +108,8 @@
 .prose .yt-play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-style: solid; border-width: 0.6rem 0 0.6rem 1rem; border-color: transparent transparent transparent #fff; }
 .prose .yt-facade:hover .yt-play, .prose .yt-facade:focus-visible .yt-play { background: #f00; }
 .prose .yt-player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Diagrams drawn inline in currentColor, so they follow the light and dark themes. */
+.prose .diagram { margin: 2rem 0; }
+.prose .diagram svg text { font-family: var(--sans); }
+.prose .diagram figcaption { text-align: center; max-width: 34rem; margin: 0.75rem auto 0; }
