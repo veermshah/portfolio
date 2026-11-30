@@ -18,7 +18,7 @@ Astro.response.headers.set('Cache-Control', CDN_CACHE);
 const title = tag ? `Posts tagged “${tag}” | Veer Mickey Shah` : 'Blog | Veer Mickey Shah';
 const canonical = canonicalFor(tag ? `/tags/${encodeURIComponent(tag)}` : '/');
 ---
-<Base title={title} description={BLOG_DESCRIPTION} canonical={canonical} sitemap="/sitemap.xml" ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
+<Base title={title} description={tag ? `Posts by Veer Mickey Shah tagged “${tag}”.` : BLOG_DESCRIPTION} canonical={canonical} sitemap="/sitemap.xml" noindex={Boolean(tag)} ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
   <BackLink href="https://www.veermickey.com/" label="Veer Mickey Shah" />
   <h1 class="blog-title">Blog</h1>
   {tag && <p class="blog-filter">Posts tagged <strong>{tag}</strong> · <a href={`${base}/`}>All posts</a></p>}

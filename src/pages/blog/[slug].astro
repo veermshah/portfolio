@@ -20,6 +20,11 @@ if (!found) {
 const post = found ?? ({ title: '', slug, excerpt: '', content: '', tags: [], cover_image_url: null, published_at: null, updated_at: '' } as unknown as Post);
 const html = found ? renderMarkdown(post.content) : '';
 const description = post.excerpt || `${post.title}, by Veer Mickey Shah.`;
+// Share cards and Article data use the cover, else the post's first image, else the site card.
+const firstImage = post.content.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)/)?.[1] ?? null;
+const shareImage = post.cover_image_url ?? firstImage ?? `${BLOG_ORIGIN}/og.png`;
+// Long titles already run past what search results show, so they drop the name suffix.
+const pageTitle = post.title.length > 60 ? post.title : `${post.title} | Veer Mickey Shah`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -29,7 +34,8 @@ const jsonLd = {
   dateModified: post.updated_at,
   author: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: 'Veer Mickey Shah', url: new URL('/', Astro.site).href },
   mainEntityOfPage: canonicalFor(`/${post.slug}`),
-  ...(post.cover_image_url ? { image: post.cover_image_url } : {}),
+  image: shareImage,
+  publisher: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: 'Veer Mickey Shah' },
   keywords: post.tags.join(', '),
 };
 ---
@@ -41,12 +47,12 @@ const jsonLd = {
 </Base>
 ) : (
 <Base
-  title={`${post.title} | Veer Mickey Shah`}
+  title={pageTitle}
   description={description}
   canonical={canonicalFor(`/${post.slug}`)}
   ogType="article"
-  ogImage={post.cover_image_url ?? `${BLOG_ORIGIN}/og.png`}
-  ogImageAlt={post.cover_image_url ? post.title : 'Veer Mickey Shah'}
+  ogImage={shareImage}
+  ogImageAlt={shareImage.endsWith('/og.png') ? 'Veer Mickey Shah' : post.title}
   sitemap="/sitemap.xml"
 >
   <Fragment slot="head">
