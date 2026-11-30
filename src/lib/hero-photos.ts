@@ -21,6 +21,8 @@ export type HeroFrame = {
   page?: string;
   color: string;
   place?: string;
+  /** Describes the photo (Unsplash's description), so search engines can index it. */
+  alt: string;
 };
 
 export const HERO_WIDTHS = [640, 960, 1280, 1920, 2560];
@@ -48,11 +50,11 @@ const PICKS: { id: string; place: string; fx: number }[] = [
   { id: 'XBIoPstW5mY', place: 'Rome', fx: 0.38 },
 ];
 // Without Unsplash (no key or the API is down), the local copies. Only the places we know are named.
-const LOCAL: { src: ImageMetadata; place?: string }[] = [
-  { src: marinaBay, place: 'Marina Bay' },
-  { src: bridge, place: 'Singapore' },
-  { src: skylineNight },
-  { src: netSculpture },
+const LOCAL: { src: ImageMetadata; place?: string; alt: string }[] = [
+  { src: marinaBay, place: 'Marina Bay', alt: 'Marina Bay Sands and the ArtScience Museum in Singapore' },
+  { src: bridge, place: 'Singapore', alt: 'A footbridge over the water in Singapore' },
+  { src: skylineNight, alt: 'A city skyline at night' },
+  { src: netSculpture, alt: 'A lit net sculpture over a park at night' },
 ];
 
 let pending: Promise<HeroFrame[]> | undefined;
@@ -84,11 +86,12 @@ async function load(): Promise<HeroFrame[]> {
         page: `${p.page}?${UTM}`,
         color: p.color,
         place,
+        alt: p.alt,
       };
     });
   }
   return Promise.all(
-    LOCAL.map(async ({ src, place }) => {
+    LOCAL.map(async ({ src, place, alt }) => {
       const image = await getImage({ src, widths: HERO_WIDTHS.filter((w) => w <= src.width), format: 'webp', quality: 60 });
       const mobileWidths = MOBILE_WIDTHS.filter((w) => w * MOBILE_RATIO <= src.height);
       const crop = await getImage({
@@ -110,6 +113,7 @@ async function load(): Promise<HeroFrame[]> {
         height: src.height,
         color: '#1b1d21',
         place,
+        alt,
       };
     }),
   );

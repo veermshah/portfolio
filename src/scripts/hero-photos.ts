@@ -4,7 +4,7 @@
 
 const HOLD_MS = 7000;
 
-type Frame = { src: string; srcset: string; mobileSrcset?: string; page?: string; place?: string };
+type Frame = { src: string; srcset: string; mobileSrcset?: string; page?: string; place?: string; alt?: string };
 
 export function initHeroPhotos() {
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -66,7 +66,7 @@ export function initHeroPhotos() {
       const img = new Image();
       picture.append(img);
       img.className = 'hero-photo';
-      img.alt = '';
+      img.alt = frame.alt ?? '';
       img.decoding = 'async';
       img.sizes = first.sizes;
       img.srcset = frame.srcset;

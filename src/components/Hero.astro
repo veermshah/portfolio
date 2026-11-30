@@ -10,7 +10,7 @@ const [lead, ...rest] = frames;
 
 <section class="hero" aria-labelledby="hero-name">
   <div class="hero-bg" aria-hidden="true">
-    <div class="hero-photos" style={`background-color: ${lead.color}`} data-media={HERO_MOBILE_MEDIA} data-frames={JSON.stringify(rest.map(({ src, srcset, mobileSrcset, page, place }) => ({ src, srcset, mobileSrcset, page, place })))}>
+    <div class="hero-photos" style={`background-color: ${lead.color}`} data-media={HERO_MOBILE_MEDIA} data-frames={JSON.stringify(rest.map(({ src, srcset, mobileSrcset, page, place, alt }) => ({ src, srcset, mobileSrcset, page, place, alt })))}>
       <picture>
         <source media={HERO_MOBILE_MEDIA} srcset={lead.mobileSrcset} sizes="100vw" />
         <img
@@ -20,7 +20,7 @@ const [lead, ...rest] = frames;
         sizes={HERO_SIZES}
         width={lead.width}
         height={lead.height}
-        alt=""
+        alt={lead.alt}
         loading="eager"
         fetchpriority="high"
         decoding="async"

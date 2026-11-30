@@ -16,7 +16,7 @@ One face, Bricolage Grotesque. Display 800 weight, tracking no tighter than -0.0
 - Selected work is marked by size alone. Hover and focus underline a frame's title; the pager outlines the current project in ink.
 - Home hero: Veer's own photos full bleed, crossfading, with the name huge at the bottom left, a one-line tagline, an Email me button and a credit that names the place in the photo ("Photo by me, Marina Bay").
 - The portrait sits in the About block under the hero: head and shoulders at 4:5, beside a big sentence and a Now / Before / Also / Based in list; stacked on phones.
-- Header: the name in small tracked capitals (the short name on phones). Clear over the home hero at the top of the page, solid as soon as you scroll. From 48rem five links sit in the bar (About, Work, Experience, Photos, Resume) and draw an underline on hover and on the current page. Below 48rem every link lives in a full-screen menu (a modal dialog). The dark mode switch is in the menu and the footer.
+- Header: the name in small tracked capitals (the short name on phones). The phone menu lists the links from the top in the hero's 800 weight, with the dark mode switch and an even grid of contact links at the bottom, and fades in and out. Clear over the home hero at the top of the page, solid as soon as you scroll. From 48rem five links sit in the bar (About, Work, Experience, Photos, Resume) and draw an underline on hover and on the current page. Below 48rem every link lives in a full-screen menu (a modal dialog). The dark mode switch is in the menu and the footer.
 - Frames sit edge to edge with 3px gutters on film black.
 
 ## Motion

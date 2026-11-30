@@ -322,15 +322,17 @@ html:not(.js) .site-nav a { color: inherit; text-decoration: none; white-space: 
 .menu-lines::after { bottom: 0; }
 .menu-button:hover .menu-lines::before { top: 2px; }
 .menu-button:hover .menu-lines::after { bottom: 2px; }
-.menu-close .menu-lines::before { top: calc(50% - 0.625px); rotate: 16deg; }
-.menu-close .menu-lines::after { bottom: calc(50% - 0.625px); rotate: -16deg; }
-.menu-close:hover .menu-lines::before { rotate: 24deg; }
-.menu-close:hover .menu-lines::after { rotate: -24deg; }
+/* Close: a light text label and a thin X, no box. */
+.menu-close .menu-lines { width: 1.1rem; height: 1.1rem; }
+.menu-close .menu-lines::before { top: calc(50% - 0.625px); rotate: 45deg; }
+.menu-close .menu-lines::after { bottom: calc(50% - 0.625px); rotate: -45deg; }
+.menu-close:hover .menu-lines::before { rotate: 135deg; }
+.menu-close:hover .menu-lines::after { rotate: 45deg; }
 body:has(.hero) .site-header:not(.is-scrolled) :focus-visible { outline-color: var(--hero-ink); }
 
 /* ===== Menu =====
-   Full screen, paper and ink. Numbered sections in large uppercase between hairlines, a dark mode
-   switch, and outline pills for the places to reach me. */
+   Full screen, paper and ink. Numbered links at the top in the hero's heavy face between hairlines,
+   then the dark mode switch and an even grid of places to reach me at the bottom. */
 .site-menu {
   width: 100%;
   max-width: none;
@@ -356,66 +358,77 @@ html:has(.site-menu[open]) { overflow: hidden; }
   min-height: 0;
   overflow-y: auto;
 }
+.site-menu:focus { outline: none; }
 .site-menu-bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
-.site-menu nav { margin-top: auto; padding-top: 2rem; }
+/* The links start right under the bar; the switch and the places to reach me sit at the bottom. */
+.site-menu nav { padding-top: clamp(1rem, 3dvh, 2rem); }
 .site-menu-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
 .site-menu-list li { border-bottom: 1px solid var(--rule); overflow: clip; }
 .site-menu-list a {
   display: grid;
-  grid-template-columns: clamp(2.5rem, 8vw, 5.5rem) 1fr auto;
-  align-items: baseline;
-  padding: clamp(0.45rem, 1.2dvh, 0.85rem) 0;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: clamp(0.55rem, 1.4dvh, 0.9rem) 0;
   color: var(--ink);
   text-decoration: none;
 }
-.menu-no { font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.menu-no { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .menu-label {
-  /* Sized by height too, so all the rows fit on a short laptop screen. */
-  font-size: clamp(2rem, min(1.1rem + 4.2vw, 7.5dvh), 4.75rem);
-  font-weight: 400;
+  /* Sized by height too, so all the rows fit on a short screen. Same face and weight as the hero name. */
+  font-size: clamp(1.75rem, min(1rem + 4vw, 6dvh), 3.75rem);
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
   transition: translate 0.45s var(--ease), color 0.3s var(--ease);
 }
-.menu-arrow { font-size: 1.25rem; color: var(--muted); opacity: 0; translate: -0.5rem 0; transition: opacity 0.3s var(--ease), translate 0.3s var(--ease); }
+/* The arrow shows on touch screens (no hover to reveal it) and slides in on hover elsewhere. */
+.menu-arrow { font-size: 1.125rem; color: var(--muted); transition: opacity 0.3s var(--ease), translate 0.3s var(--ease); }
 @media (hover: hover) {
+  .menu-arrow { opacity: 0; translate: -0.5rem 0; }
   .site-menu-list:hover .menu-label { color: var(--muted); }
-  .site-menu-list a:hover .menu-label, .site-menu-list a:focus-visible .menu-label { color: var(--ink); translate: 0.6rem 0; }
+  .site-menu-list a:hover .menu-label, .site-menu-list a:focus-visible .menu-label { color: var(--ink); translate: 0.4rem 0; }
   .site-menu-list a:is(:hover, :focus-visible) .menu-arrow { opacity: 1; translate: 0 0; }
 }
 .site-menu-list a[aria-current='page'] .menu-no { color: var(--ink); }
-.site-menu-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(1.5rem, 4vw, 2.5rem); }
-.menu-switch { display: inline-flex; align-items: center; gap: 0.85rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.site-menu-list a[aria-current='page'] .menu-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.site-menu-foot { margin-top: auto; padding-top: 2rem; display: grid; gap: 1.25rem; }
+.menu-switch { display: inline-flex; align-items: center; gap: 0.85rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; cursor: pointer; justify-self: start; }
 .menu-switch-track { position: relative; width: 3rem; height: 1.6rem; border: 1px solid var(--ink); border-radius: 999px; }
 .menu-switch-track::after { content: ''; position: absolute; top: 50%; left: 0.25rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ink); translate: 0 -50%; transition: left 0.3s var(--ease); }
 .menu-switch[aria-checked='true'] .menu-switch-track::after { left: calc(100% - 1.25rem); }
 .menu-switch:hover { color: var(--ink); }
-.menu-pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+/* Equal cells, two to a row on phones and all in one row from 30rem, so none is left on its own. */
+.menu-pills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 30rem) { .menu-pills { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); } }
 .menu-pills a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border: 1px solid var(--ink);
-  border-radius: 0;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
   color: var(--ink);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
-.menu-pills a:hover { background: var(--ink); color: var(--bg); }
+.menu-pills a:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 @media (prefers-reduced-motion: no-preference) {
-  .site-menu[open] { animation: menu-in 0.35s var(--ease); }
+  .site-menu[open] { animation: menu-in 0.3s var(--ease); }
   @keyframes menu-in { from { opacity: 0; } }
+  .site-menu.is-closing { animation: menu-out 0.2s var(--ease) forwards; }
+  @keyframes menu-out { to { opacity: 0; } }
   /* Each label rises out of its row, one after another. */
-  .site-menu[open] .menu-label, .site-menu[open] .menu-no { animation: menu-item 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms + 80ms); }
+  .site-menu[open] .menu-label, .site-menu[open] .menu-no { animation: menu-item 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 60ms); }
   @keyframes menu-item { from { translate: 0 110%; opacity: 0; } }
-  .site-menu[open] .site-menu-list { animation: menu-rule 0.8s var(--ease) both; }
+  .site-menu[open] .site-menu-list { animation: menu-rule 0.7s var(--ease) both; }
   @keyframes menu-rule { from { clip-path: inset(0 100% 0 0); } }
+  .site-menu[open] .site-menu-foot { animation: menu-foot 0.5s var(--ease) 0.25s both; }
+  @keyframes menu-foot { from { opacity: 0; translate: 0 0.75rem; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu-lines::before, .menu-lines::after, .menu-label { transition-duration: 0.01s; }
