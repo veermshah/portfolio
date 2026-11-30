@@ -259,8 +259,9 @@ export const projects: Project[] = [
     role: { kind: 'Solo' },
     stack: ['Rust', 'Type systems', 'Abstract interpretation', 'LLM inference'],
     live: 'https://lumvar.veermickey.com',
-    code: 'https://github.com/veermshah/veer',
+    code: 'https://github.com/veermshah/lumvar',
     extra: [
+      { label: 'Blog post', href: 'https://blog.veermickey.com/lumvar-language' },
       { label: 'Docs site source', href: 'https://github.com/veermshah/veer-site' },
       { label: 'PyPI package', href: 'https://pypi.org/project/lumvar/' },
       { label: 'Release binaries', href: 'https://github.com/veermshah/veer-site/releases' },
@@ -294,7 +295,7 @@ export const projects: Project[] = [
     stack: ['Swift', 'ARKit', 'Python', 'FastAPI', 'Modal', 'Next.js', 'OpenAI', 'Elasticsearch'],
     live: 'https://wander-htn.vercel.app',
     code: 'https://github.com/veermshah/hackthenorth',
-    extra: [{ label: 'Devpost', href: 'https://devpost.com/software/wander-hlqxz2' }],
+    extra: [{ label: 'Blog post', href: 'https://blog.veermickey.com/wander-hack-the-north' }, { label: 'Devpost', href: 'https://devpost.com/software/wander-hlqxz2' }],
     problem:
       'GPS stops at the door. A white cane finds the ground in front of you, but it can’t say which hallway leads to room 3B. We wanted to add the layer the cane was never meant to cover, and let someone you trust help from anywhere.',
     built: [
@@ -320,7 +321,9 @@ export const projects: Project[] = [
       'A self-evolving swarm of DeFi trading agents on Solana and Base, written in Go: losing agents are killed, profitable ones reproduce with mutated strategies.',
     role: { kind: 'Solo' },
     stack: ['Go', 'Solana', 'Base', 'PostgreSQL', 'Redis', 'Gin', 'LLM APIs', 'Docker'],
+    live: 'https://cambrian-phi.vercel.app',
     code: 'https://github.com/veermshah/Cambrian',
+    extra: [{ label: 'Blog post', href: 'https://blog.veermickey.com/cambrian-agent-swarm' }],
     problem:
       'Yield strategies go stale and are tedious to babysit. I wanted to test whether an evolutionary setup could manage itself: many small agents, capital flowing to the ones that make money after their own LLM and infrastructure costs, and mutated copies of the winners, with hard guardrails and devnet only until it proves stable.',
     built: [
@@ -343,6 +346,7 @@ export const projects: Project[] = [
     role: { kind: 'Solo' },
     stack: ['Python', 'LightGBM', 'XGBoost', 'CatBoost', 'Optuna', 'PyTorch', 'SQLite', 'Streamlit'],
     code: 'https://github.com/veermshah/kaggle-agent',
+    extra: [{ label: 'Blog post', href: 'https://blog.veermickey.com/kaggle-agent' }],
     problem:
       'Most of the work in a tabular competition is careful bookkeeping: a validation scheme you don’t quietly break, experiments you can compare, and submissions you don’t waste. I wanted an agent to do the grinding while keeping the decisions that can go wrong (rules, submissions) with me.',
     built: [
@@ -494,6 +498,7 @@ export const projects: Project[] = [
     stack: ['Solana', 'Anchor', 'Rust', 'C++', 'ESP32', 'Raspberry Pi', 'WebSockets', 'React'],
     code: 'https://github.com/veermshah/hacktx_26',
     extra: [
+      { label: 'Blog post', href: 'https://blog.veermickey.com/destina-hacktx' },
       { label: 'Devpost', href: 'https://devpost.com/software/destina' },
       { label: 'My pull requests', href: 'https://github.com/Dhivyeshp/hacktx_26/pulls?q=is%3Apr+author%3Aveermshah' },
     ],
@@ -518,6 +523,7 @@ export const projects: Project[] = [
     live: 'https://quantumloans.vercel.app/dashboard',
     code: 'https://github.com/veermshah/QuantumLoans',
     extra: [
+      { label: 'Blog post', href: 'https://blog.veermickey.com/quantumloans-hackfin' },
       { label: 'Devpost', href: 'https://devpost.com/software/quantumloans' },
       { label: 'Demo video', href: 'https://www.youtube.com/watch?v=nQ28joUHcSc' },
     ],
@@ -597,6 +603,7 @@ export const projects: Project[] = [
     live: 'https://sa-night-drive.vercel.app',
     code: 'https://github.com/veermshah/rowdyhacks',
     extra: [
+      { label: 'Blog post', href: 'https://blog.veermickey.com/hack-stash-rowdyhacks' },
       { label: 'Devpost', href: 'https://devpost.com/software/hackstash' },
       { label: 'Demo video', href: 'https://youtu.be/Odbm37fi118' },
     ],
@@ -627,6 +634,7 @@ export const projects: Project[] = [
     live: 'https://hackodds.vercel.app',
     code: 'https://github.com/veermshah/hacksmu26',
     extra: [
+      { label: 'Blog post', href: 'https://blog.veermickey.com/hack-odds-hacksmu' },
       { label: 'Devpost', href: 'https://devpost.com/software/hackodds' },
       { label: 'Program on Solana Explorer', href: 'https://explorer.solana.com/address/5L1zpnbgDyqcWeqKXp3cBmxhZ3kkX9GmsuZuajSxwme5?cluster=devnet' },
     ],
