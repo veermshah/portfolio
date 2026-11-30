@@ -140,7 +140,8 @@ const structuredData = {
     .about-portrait { order: 0; width: 100%; }
   }
   /* The facts sit right under the intro, beside the portrait, so there is no gap between them. */
-  .about-facts { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  /* Four facts in a 2 by 2 grid at every width, so none is left alone on a row. */
+  .about-facts { margin-top: clamp(1.75rem, 3vw, 2.5rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
