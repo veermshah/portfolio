@@ -1,0 +1,189 @@
+---
+/**
+ * A pool of contour-line goo along the bottom of whatever block this is placed in. Draw on the
+ * block with a mouse, pen or finger: the line becomes more goo, slides down into the pool and
+ * is slowly taken in.
+ *
+ * Put it first inside a block with the class `goo-host`. The canvas fills the block behind its
+ * content, takes the block's text colour for its lines, and never changes the block's size, so
+ * nothing shifts when it starts. It is decoration: hidden from assistive technology, no text.
+ * Frames only run while the block is on screen. The model is in src/lib/goo.ts.
+ */
+---
+
+<canvas class="goo-canvas" data-goo aria-hidden="true"></canvas>
+
+<style>
+  .goo-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  :global(.goo-host) {
+    position: relative;
+    overflow: clip;
+    /* a finger moving up or down still scrolls the page; one moving sideways draws */
+    touch-action: pan-y;
+  }
+
+  /* the block's own content sits above the goo */
+  :global(.goo-host > :not(.goo-canvas)) {
+    position: relative;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global(.goo-host.is-live) {
+      cursor: crosshair;
+    }
+    :global(.goo-host.is-live :is(h2, p)) {
+      cursor: auto;
+    }
+  }
+
+  @media print {
+    .goo-canvas {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { createGoo, makeRings, sliceRings, stepGoo, strokeEnd, strokeMove, strokeStart, type Goo } from '../lib/goo';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-goo]');
+  const host = canvas?.parentElement;
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && host && ctx) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const rings = makeRings();
+    let goo: Goo | null = null;
+    let dpr = 1;
+    let ink = '#000';
+    let frame = 0;
+    let last = 0;
+    let tick = 0;
+    let visible = false;
+    let drawing = false;
+
+    const measure = () => {
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      if (!w || !h) return;
+      ink = getComputedStyle(host).color;
+      if (goo && goo.w === w && goo.h === h) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      goo = createGoo(w, h);
+      drawing = false;
+    };
+
+    const draw = () => {
+      if (!goo) return;
+      const { view } = goo;
+      const under = view.slab * view.kz;
+      sliceRings(goo.balls, view, { x0: 0, x1: goo.w, y0: -20, y1: goo.h + under }, rings, goo.time, calm.matches ? 0 : 2.2);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineJoin = ctx.lineCap = 'round';
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = ink;
+
+      const pts = rings.pts;
+      for (let n = 0; n < rings.count; n++) {
+        const at = rings.start[n];
+        const len = rings.size[n];
+        // each ring twice: its underside a little lower, then its top, so a cut has an edge
+        for (let pass = 0; pass < 2; pass++) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, pass ? 0 : under * dpr);
+          ctx.beginPath();
+          ctx.moveTo((pts[at + len * 2 - 2] + pts[at]) / 2, (pts[at + len * 2 - 1] + pts[at + 1]) / 2);
+          for (let i = 0; i < len; i++) {
+            const c = at + i * 2;
+            const nx = at + ((i + 1) % len) * 2;
+            ctx.quadraticCurveTo(pts[c], pts[c + 1], (pts[c] + pts[nx]) / 2, (pts[c + 1] + pts[nx + 1]) / 2);
+          }
+          ctx.closePath();
+          // rub out whatever this ring covers, then draw its line: lower cuts hide behind it
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.stroke();
+        }
+      }
+    };
+
+    const loop = (now: number) => {
+      frame = 0;
+      if (!goo || !visible || calm.matches) return;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      const busy = stepGoo(goo, dt);
+      // with nothing drawn the pool only breathes, and half the frames are plenty for that
+      if (busy || tick++ % 2 === 0) draw();
+      frame = window.requestAnimationFrame(loop);
+    };
+
+    const run = () => {
+      measure();
+      if (!goo) return;
+      host.classList.toggle('is-live', !calm.matches);
+      if (calm.matches) {
+        draw();
+      } else if (visible && !frame) {
+        last = 0;
+        frame = window.requestAnimationFrame(loop);
+      }
+    };
+
+    const at = (event: PointerEvent) => {
+      const box = host.getBoundingClientRect();
+      return [event.clientX - box.left, event.clientY - box.top] as const;
+    };
+    const stop = () => {
+      if (drawing && goo) strokeEnd(goo);
+      drawing = false;
+    };
+
+    host.addEventListener('pointerdown', (event) => {
+      if (!goo || calm.matches || event.button !== 0) return;
+      // links and buttons keep working, and the text can still be selected
+      if ((event.target as Element).closest('a, button, h2, p')) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
+      // keep the stroke when the pointer leaves the block; drawing works without it too
+      try {
+        host.setPointerCapture(event.pointerId);
+      } catch {}
+      drawing = true;
+      strokeStart(goo, ...at(event));
+    });
+    host.addEventListener('pointermove', (event) => {
+      if (drawing && goo) strokeMove(goo, ...at(event));
+    });
+    // pointercancel is what a finger sends when its drag turns into a scroll
+    host.addEventListener('pointerup', stop);
+    host.addEventListener('pointercancel', stop);
+    host.addEventListener('lostpointercapture', stop);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) run();
+      },
+      { rootMargin: '200px' },
+    ).observe(host);
+    new ResizeObserver(run).observe(host);
+    calm.addEventListener('change', run);
+    // the block's colours follow the theme switch
+    new MutationObserver(() => {
+      ink = getComputedStyle(host).color;
+      draw();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>

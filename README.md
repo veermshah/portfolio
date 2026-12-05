@@ -11,6 +11,7 @@ Requires Node 22 or newer.
 ```sh
 npm install
 npm run dev            # http://localhost:4321
+npm test               # unit tests for the goo model (src/lib/goo.ts)
 npm run build          # static site in dist/
 npm run preview        # serve dist/ locally
 npm run check:links    # internal links in dist/ (run after build)
@@ -89,6 +90,10 @@ The `featured` list in `src/pages/index.astro` selects the home-page highlights 
 ## Home hero
 
 The hero (`src/components/Hero.astro`) shows up to five of my most popular landscape photos from Unsplash full-bleed behind my name, crossfading every 7 seconds, with the dot field (`src/scripts/hero-field.ts`) gathering into the name on top. It uses the same build-time fetch as the photography page; without `UNSPLASH_ACCESS_KEY` it uses the landscape photos in `src/assets/photos/`. Only the first photo loads with the page; the rest load after it, and not at all with Save-Data or on 2G/3G. Dots scatter from the mouse or a finger and spring back. With reduced motion, no JavaScript or no canvas, the hero is the first photo with the plain `<h1>`. The real `<h1>` is always in the HTML.
+
+### Goo pool
+
+The "Let’s talk" block that closes the home page has a pool of blobs along its bottom edge, drawn as stacked contour lines (`src/components/GooPool.astro`). Drag on the block with a mouse or pen, or sideways with a finger, and the line becomes more goo, slides down into the pool and is slowly taken in. The model (smooth-union balls cut into rings with marching squares, plus the paint simulation) is in `src/lib/goo.ts`, with tests in `tests/`. It is decoration: the canvas is hidden from assistive technology, takes no space of its own and only runs frames while the block is on screen. With reduced motion the pool is drawn once and stays still.
 
 ### Portrait
 

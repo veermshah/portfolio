@@ -11,8 +11,10 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../dist/', import.meta.url).pathname;
+// fileURLToPath, not URL.pathname: on Windows the pathname is /C:/..., which is not a path.
+const ROOT = fileURLToPath(new URL('../dist/', import.meta.url));
 // With the Vercel adapter, static pages are written to dist/client/.
 const DIST = existsSync(join(ROOT, 'client')) ? join(ROOT, 'client') : ROOT;
 const external = process.argv.includes('--external');

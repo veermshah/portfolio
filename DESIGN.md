@@ -20,7 +20,7 @@ One face, Bricolage Grotesque. Display 800 weight, tracking no tighter than -0.0
 - Frames sit edge to edge with 3px gutters on film black.
 
 ## Motion
-One authored moment: the hero photos crossfading behind the name. Parallax is CSS scroll-driven animation on transform only (background photos, portrait, Selected work images), with no JavaScript. No generic scroll reveals. Reduced motion turns off the crossfade and the parallax.
+Two authored moments. The hero photos crossfading behind the name, and the pool of contour-line goo along the bottom of the home page’s closing "Let’s talk" block: drawn in the block’s ink with no fill, it breathes slowly, and a line drawn on the block (mouse, pen or a sideways finger) becomes goo that runs down into the pool and merges away. Parallax is CSS scroll-driven animation on transform only (background photos, portrait, Selected work images), with no JavaScript. No generic scroll reveals. Reduced motion turns off the crossfade and the parallax, and leaves the pool still.
 
 ## Bans kept
 No eyebrow or kicker labels, no section numbers, no pills or status dots, no glass, no gradient text, no hard offset shadows, no emoji or glyph icons.
