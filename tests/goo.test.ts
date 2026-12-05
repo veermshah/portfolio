@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {
   GOO,
   createGoo,
+  gooCeiling,
   makeRings,
   makeView,
   sliceRings,
+  pointGoo,
   stepGoo,
   strokeEnd,
   strokeMove,
@@ -92,9 +94,31 @@ test('a drawn stroke slides down into the pool and is gone', () => {
   assert.equal(g.paint.length, 0, 'all paint taken in');
   assert.ok(swollen > 1, 'the pool grew as it took the paint in');
 
-  for (let i = 0; i < 60 * 40; i++) stepGoo(g, 1 / 60);
-  const now = g.pool.reduce((s, p) => s + p.r0 + p.swell, 0);
-  assert.ok(now - rest < 0.5, 'and settled back');
+  for (let i = 0; i < 60 * 90; i++) stepGoo(g, 1 / 60);
+  assert.ok(g.pool.every((p) => p.swell < 0.5), 'the swell settles');
+  const kept = g.pool.reduce((s, p) => s + p.r0, 0) - rest;
+  assert.ok(kept > 0.5, `the pool keeps a little of what it was given (${kept})`);
+  assert.ok(g.pool.every((p) => p.r0 <= p.rMax), 'but no ball outgrows its limit');
+});
+
+test('the goo stays low under the text and stands tall where a wide block has room', () => {
+  const g = createGoo(1440, 600, 7);
+  const top = (from: number, to: number) =>
+    Math.max(...g.pool.filter((p) => p.x >= from && p.x < to).map((p) => (p.z + p.r0) * g.view.kz));
+  assert.ok(top(0, 600) <= gooCeiling(1440, 600, 600) + 1, 'left half under its ceiling');
+  assert.ok(top(900, 1440) > top(0, 600) * 1.5, 'right half clearly taller');
+  const phone = createGoo(390, 560, 7);
+  for (const p of phone.pool) assert.ok((p.z + p.r0) * phone.view.kz <= gooCeiling(390, 560, 195) + 1);
+  assert.ok(phone.pool.length >= 4);
+});
+
+test('goo under the pointer swells towards it', () => {
+  const g = createGoo(900, 340, 7);
+  const still = createGoo(900, 340, 7);
+  const ball = g.pool[2];
+  pointGoo(g, ball.x, ball.y * g.view.ky - ball.z * g.view.kz);
+  for (let i = 0; i < 120; i++) (stepGoo(g, 1 / 60), stepGoo(still, 1 / 60));
+  assert.ok(g.pool[2].r > still.pool[2].r * 1.05, 'the ball under the pointer is bigger');
 });
 
 test('paint is capped', () => {

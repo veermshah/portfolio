@@ -447,8 +447,8 @@ const structuredData = {
   .contact-section { --c-bg: #0a0a0a; --c-ink: #f5f5f5; margin-top: var(--space-section); margin-inline: calc(50% - 50vw); background: var(--c-bg); color: var(--c-ink); }
   /* Film black in both themes; on the dark page a rule marks where it starts. */
   :global(:root[data-theme='dark']) .contact-section { --c-bg: #f5f5f5; --c-ink: #0a0a0a; }
-  /* Extra room at the bottom for the pool of goo (GooPool) that rests along the block's edge. */
-  .contact-inner { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(4rem, 3rem + 7vw, 8rem) var(--gutter) clamp(9rem, 7rem + 8vw, 13rem); }
+  /* Extra room at the bottom for the goo (GooPool) that rises from the block's edge. */
+  .contact-inner { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(4rem, 3rem + 7vw, 8rem) var(--gutter) clamp(10.5rem, 8rem + 8vw, 14rem); }
   .contact-section h2 { font-size: var(--step-display); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; }
   .contact-section p { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); max-width: 34rem; font-size: var(--step-1); line-height: 1.5; color: color-mix(in srgb, var(--c-ink) 78%, var(--c-bg)); text-wrap: pretty; }
   .contact-actions { margin-top: clamp(1.75rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }

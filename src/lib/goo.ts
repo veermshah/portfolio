@@ -51,7 +51,7 @@ export interface Rings {
   used: number;
 }
 
-export function makeView(degrees = 24, dz = 8, cell = 6): View {
+export function makeView(degrees = 24, dz = 6, cell = 6): View {
   const a = (degrees * Math.PI) / 180;
   return { ky: Math.sin(a), kz: Math.cos(a), dz, slab: dz * 0.32, cell };
 }
@@ -303,12 +303,15 @@ export function sliceRings(balls: Ball[], view: View, clip: Clip, out: Rings, ti
 }
 
 /* Simulation ------------------------------------------------------------------------------
-   A pool of big balls rests along the bottom edge. Drawing drops a trail of small balls. Once
-   a stroke is let go, its balls slide down into the nearest pool ball, shrink into it, and
-   hand it their size as a swell that the pool slowly lets out again. */
+   A landscape of goo rises from the bottom edge: lumpy bodies of several balls, low under the
+   block's text and tall where there is room. Drawing drops a trail of balls. Once a stroke is
+   let go it sags down the screen as one piece, runs into the goo below, and is taken in: the
+   goo swells with it, lets most of that out again, and keeps a little for good. */
 
 export interface PoolBall extends Ball {
   r0: number;
+  /** r0 never grows past this, however much is drawn. */
+  rMax: number;
   x0: number;
   swell: number;
   phase: number;
@@ -337,24 +340,29 @@ export interface Goo {
   paint: PaintBall[];
   /** The stroke being drawn, if any: where its last ball went, and where the stroke began. */
   stroke: { x: number; y: number; r: number; first: number } | null;
+  /** Where the pointer is, and how much the goo is paying attention to it (0 to 1). */
+  pointer: { x: number; y: number; on: boolean; heat: number };
   /** Everything to draw this frame. */
   balls: Ball[];
 }
 
 export const GOO = {
   blend: 0.72, // k as a share of r
-  brush: 22,
-  brushLeast: 13,
-  spacing: 0.6, // distance between a stroke's balls, as a share of their two radii
+  brush: 30,
+  brushLeast: 17,
+  spacing: 0.55, // distance between a stroke's balls, as a share of their two radii
   maxPaint: 90,
-  hold: 0.8, // seconds a finished stroke stays put
-  stagger: 0.04, // seconds between one ball of a stroke letting go and the next
-  linger: 3, // a ball lets go by itself after this long, even mid-stroke
-  slow: 18, // slide speed just after letting go, px/s
-  fast: 70, // slide speed once it is moving, px/s
-  absorb: 0.9, // seconds to be taken in
-  give: 0.35, // share of a painted ball's radius the pool gains
-  settle: 5, // seconds for the pool's swell to fall to about a third
+  hold: 0.9, // seconds a finished stroke stays put
+  stagger: 0.012, // seconds between one ball of a stroke letting go and the next
+  linger: 4, // a ball lets go by itself after this long, even mid-stroke
+  slow: 14, // slide speed just after letting go, px/s
+  fast: 95, // slide speed once it is moving, px/s
+  absorb: 1.1, // seconds to be taken in
+  give: 0.5, // share of a painted ball's radius the pool gains as swell
+  keep: 0.06, // share it keeps for good
+  settle: 9, // seconds for the pool's swell to fall to about a third
+  reach: 230, // how far from the pointer the goo notices it, px
+  lean: 0.11, // how much a ball under the pointer swells
 };
 
 /** Small seeded generator (mulberry32), so the pool looks the same on every visit. */
@@ -368,36 +376,73 @@ export function rng(seed: number): () => number {
   };
 }
 
+/**
+ * How tall the goo may stand at x, in screen pixels. Low everywhere, and on a wide block it
+ * climbs over the right half, which the block's text leaves empty.
+ */
+export function gooCeiling(w: number, h: number, x: number): number {
+  const scale = clamp(w / 1100, 0.55, 1);
+  const low = Math.min(125 * scale + 25, h * 0.24);
+  return w >= 800 ? low + h * 0.5 * smooth((x / w - 0.45) / 0.33) : low;
+}
+
 export function createGoo(w: number, h: number, seed = 7, view = makeView()): Goo {
   const r = rng(seed);
-  const scale = clamp(w / 900, 0.6, 1);
-  const count = Math.max(4, Math.round(w / (92 * scale)));
+  const { ky, kz } = view;
+  const scale = clamp(w / 1100, 0.55, 1);
   const poolBalls: PoolBall[] = [];
-  const add = (x: number, screenY: number, r0: number) => {
-    poolBalls.push({
-      x,
-      y: screenY / view.ky,
-      z: r0 * 0.15,
-      r: r0,
-      k: r0 * GOO.blend,
-      r0,
-      x0: x,
-      swell: 0,
+  const add = (x: number, y: number, z: number, r0: number) => {
+    const ball: PoolBall = {
+      x, y, z, r: r0, k: r0 * GOO.blend,
+      r0, rMax: r0 * 1.3, x0: x, swell: 0,
       phase: r() * Math.PI * 2,
-      rate: 0.35 + r() * 0.4,
-    });
+      rate: 0.3 + r() * 0.4,
+    };
+    poolBalls.push(ball);
+    return ball;
   };
-  for (let i = 0; i < count; i++) {
-    const x = ((i + 0.5 + (r() - 0.5) * 0.7) / count) * w;
-    const big = r() < 0.3;
-    const r0 = (big ? 62 + r() * 24 : 30 + r() * 30) * scale;
-    add(x, h - 14 - r() * 22 * scale, r0);
-    // now and then a smaller lump behind, so the skyline is uneven
-    if (r() < 0.35) add(x + (r() - 0.5) * 90 * scale, h - 44 - r() * 34 * scale, (20 + r() * 20) * scale);
+
+  // Bodies, left to right and a little past both edges so the edges cut through goo.
+  for (let x = -30 * scale; x < w + 60 * scale; ) {
+    const cap = gooCeiling(w, h, clamp(x, 0, w));
+    const tall = cap * (0.45 + 0.55 * r());
+    const root = add(x, (h - 8 - r() * 20 * scale) / ky, 0, tall / 1.75);
+    root.z = root.r0 * 0.15;
+    const body = [root];
+    // Smaller balls budded off the body, mostly upward: this is what makes it lumpy and tall.
+    const buds = 1 + Math.floor(r() * 3) + (tall > 190 ? 2 : 0);
+    for (let i = 0; i < buds; i++) {
+      const from = body[Math.floor(r() * body.length)];
+      const rad = from.r0 * (0.5 + 0.33 * r());
+      const turn = r() * Math.PI * 2;
+      const lift = 0.15 + r() * 0.95;
+      const reach = (from.r0 + rad) * 0.6;
+      const bx = from.x + Math.cos(turn) * Math.cos(lift) * reach;
+      const bz = from.z + Math.sin(lift) * reach;
+      if (rad < 9 || (bz + rad) * kz > gooCeiling(w, h, clamp(bx, 0, w))) continue;
+      body.push(add(bx, from.y + Math.sin(turn) * Math.cos(lift) * reach, bz, rad));
+    }
+    x += (root.r0 * 1.45 + 26 * scale) * (0.8 + 0.55 * r());
   }
-  const goo: Goo = { w, h, scale, view, time: 0, pool: poolBalls, paint: [], stroke: null, balls: [] };
+
+  const goo: Goo = {
+    w, h, scale, view, time: 0,
+    pool: poolBalls, paint: [], stroke: null,
+    pointer: { x: 0, y: 0, on: false, heat: 0 },
+    balls: [],
+  };
   stepGoo(goo, 0);
   return goo;
+}
+
+/** Tell the goo where the pointer is (screen coordinates), or that it has gone. */
+export function pointGoo(g: Goo, x: number, y: number) {
+  g.pointer.x = x;
+  g.pointer.y = y;
+  g.pointer.on = true;
+}
+export function unpointGoo(g: Goo) {
+  g.pointer.on = false;
 }
 
 function addPaint(g: Goo, x: number, y: number, r0: number) {
@@ -405,7 +450,7 @@ function addPaint(g: Goo, x: number, y: number, r0: number) {
   // the ball sits on the ground under the pointer, so its dome is what the pointer touches
   g.paint.push({
     x,
-    y: (y + 0.6 * r0 * kz) / ky,
+    y: (y + 0.75 * r0 * kz) / ky,
     z: 0,
     r: 0,
     k: 1,
@@ -439,7 +484,7 @@ export function strokeMove(g: Goo, x: number, y: number) {
     const dx = x - s.x;
     const dy = y - s.y;
     const dist = Math.hypot(dx, dy);
-    const r0 = clamp(GOO.brush - dist * 0.12, GOO.brushLeast, GOO.brush) * g.scale;
+    const r0 = clamp(GOO.brush - dist * 0.1, GOO.brushLeast, GOO.brush) * g.scale;
     const gap = (s.r + r0) * GOO.spacing;
     if (dist < gap) return;
     addPaint(g, s.x + (dx / dist) * gap, s.y + (dy / dist) * gap, r0);
@@ -450,26 +495,36 @@ export function strokeEnd(g: Goo) {
   const s = g.stroke;
   if (!s) return;
   g.stroke = null;
-  // let go in the order drawn, so the line slumps from its start like something poured
+  // let go almost together, first end first, so the line sags like something poured
   for (let i = s.first; i < g.paint.length; i++) {
     const p = g.paint[i];
     p.freeAt = Math.min(p.freeAt, g.time + GOO.hold + (i - s.first) * GOO.stagger);
   }
 }
 
-/** Advance by dt seconds and rebuild `g.balls`. Returns true while there is paint left. */
+/** Advance by dt seconds and rebuild `g.balls`. Returns true while anything but breathing is going on. */
 export function stepGoo(g: Goo, dt: number): boolean {
-  const { ky } = g.view;
+  const { ky, kz } = g.view;
   g.time += dt;
   const t = g.time;
   const balls = g.balls;
   balls.length = 0;
 
+  const ptr = g.pointer;
+  ptr.heat += ((ptr.on ? 1 : 0) - ptr.heat) * (1 - Math.exp(-dt / 0.3));
+  if (!ptr.on && ptr.heat < 0.003) ptr.heat = 0;
+
   for (const p of g.pool) {
     p.swell *= Math.exp(-dt / GOO.settle);
-    p.r = (p.r0 + p.swell) * (1 + 0.035 * Math.sin(t * p.rate + p.phase));
-    p.x = p.x0 + 5 * g.scale * Math.sin(t * p.rate * 0.6 + p.phase * 1.7);
-    p.z = p.r * 0.15;
+    // goo near the pointer swells towards it
+    let lean = 0;
+    if (ptr.heat > 0) {
+      const dx = p.x - ptr.x;
+      const dy = p.y * ky - p.z * kz - ptr.y;
+      lean = GOO.lean * ptr.heat * Math.exp(-(dx * dx + dy * dy) / (GOO.reach * GOO.reach));
+    }
+    p.r = (p.r0 + p.swell) * (1 + 0.045 * Math.sin(t * p.rate + p.phase) + lean);
+    p.x = p.x0 + 7 * g.scale * Math.sin(t * p.rate * 0.6 + p.phase * 1.7);
     p.k = p.r * GOO.blend;
     balls.push(p);
   }
@@ -479,31 +534,34 @@ export function stepGoo(g: Goo, dt: number): boolean {
     let size = smooth((t - p.born) / 0.3);
 
     if (t >= p.freeAt || p.absorb >= 0) {
-      if (!p.target && p.absorb < 0) {
-        let best = Infinity;
-        for (const q of g.pool) {
-          const d = Math.hypot(q.x - p.x, (q.y - p.y) * ky);
-          if (d < best) ((best = d), (p.target = q));
+      // the nearest goo, by how far its surface is along the ground
+      let q: PoolBall | null = p.target;
+      let gap = Infinity;
+      if (!q && p.absorb < 0) {
+        for (const c of g.pool) {
+          const d = Math.hypot(c.x - p.x, c.y - p.y) - c.r * 0.8;
+          if (d < gap) ((gap = d), (q = c));
         }
       }
-      const q = p.target;
+      // slide down the screen, picking up speed, and drift sideways to goo that is off to one side
+      const speed = (GOO.slow + (GOO.fast - GOO.slow) * smooth((t - p.freeAt) / 1.3)) * (p.absorb >= 0 ? 0.4 : 1);
+      p.y += (speed * dt) / ky;
       if (q) {
-        // slide in a straight line on screen, picking up speed
         const dx = q.x - p.x;
-        const dy = (q.y - p.y) * ky;
-        const dist = Math.hypot(dx, dy);
-        const speed = GOO.slow + (GOO.fast - GOO.slow) * smooth((t - p.freeAt) / 1.6);
-        const move = Math.min(dist, speed * dt);
-        if (dist > 1e-6) {
-          p.x += (dx / dist) * move;
-          p.y += ((dy / dist) * move) / ky;
-        }
-        if (p.absorb < 0 && Math.hypot(q.x - p.x, q.y - p.y) < q.r * 0.75) p.absorb = 0;
+        if (Math.abs(dx) > q.r * 0.5) p.x += Math.sign(dx) * Math.min(Math.abs(dx), speed * 0.4 * dt);
+      }
+      if (p.absorb < 0 && (gap < 0 || p.y * ky > g.h + p.r0)) {
+        p.absorb = 0;
+        p.target = q;
       }
       if (p.absorb >= 0) {
         p.absorb += dt / (q ? GOO.absorb : GOO.absorb * 0.4); // paint dropped for room goes faster
         size *= 1 - smooth(p.absorb);
-        if (q) q.swell = Math.min(q.r0 * 0.45, q.swell + Math.max(0, p.size - size) * p.r0 * GOO.give);
+        if (q) {
+          const lost = Math.max(0, p.size - size) * p.r0;
+          q.swell = Math.min(q.r0 * 0.5, q.swell + lost * GOO.give);
+          q.r0 = Math.min(q.rMax, q.r0 + lost * GOO.keep);
+        }
       }
     }
 
@@ -514,9 +572,9 @@ export function stepGoo(g: Goo, dt: number): boolean {
     }
     p.size = size;
     p.r = p.r0 * size;
-    p.z = p.r * 0.3;
+    p.z = p.r * 0.45;
     p.k = Math.max(3, p.r * GOO.blend);
     if (p.r >= 1.5) balls.push(p);
   }
-  return g.paint.length > 0;
+  return g.paint.length > 0 || ptr.heat > 0.003;
 }

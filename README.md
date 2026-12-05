@@ -93,7 +93,7 @@ The hero (`src/components/Hero.astro`) shows up to five of my most popular lands
 
 ### Goo pool
 
-The "Let’s talk" block that closes the home page has a pool of blobs along its bottom edge, drawn as stacked contour lines (`src/components/GooPool.astro`). Drag on the block with a mouse or pen, or sideways with a finger, and the line becomes more goo, slides down into the pool and is slowly taken in. The model (smooth-union balls cut into rings with marching squares, plus the paint simulation) is in `src/lib/goo.ts`, with tests in `tests/`. It is decoration: the canvas is hidden from assistive technology, takes no space of its own and only runs frames while the block is on screen. With reduced motion the pool is drawn once and stays still.
+The "Let’s talk" block that closes the home page has a landscape of goo rising from its bottom edge, drawn as stacked contour lines (`src/components/GooPool.astro`): low under the text, tall on the right where a wide screen leaves room. It leans towards the pointer and its lines darken there. Drag on the block with a mouse or pen, or sideways with a finger, and the line becomes more goo, sags down into the rest and is slowly taken in; the goo keeps a little of it until the page is reloaded. The first time the block comes into view it draws one line by itself, which is the only hint that it can be drawn on. The model (smooth-union balls cut into rings with marching squares, plus the paint simulation) is in `src/lib/goo.ts`, with tests in `tests/`. It is decoration: the canvas is hidden from assistive technology, takes no space of its own and only runs frames while the block is on screen. With reduced motion the pool is drawn once and stays still.
 
 ### Portrait
 

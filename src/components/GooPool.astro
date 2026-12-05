@@ -1,8 +1,10 @@
 ---
 /**
- * A pool of contour-line goo along the bottom of whatever block this is placed in. Draw on the
- * block with a mouse, pen or finger: the line becomes more goo, slides down into the pool and
- * is slowly taken in.
+ * A landscape of contour-line goo rising from the bottom of whatever block this is placed in.
+ * It leans towards the pointer and its lines darken there. Draw on the block with a mouse, pen
+ * or finger: the line becomes more goo, sags down into the rest and is slowly taken in, and the
+ * goo keeps a little of it. The first time the block is seen it draws one line by itself, which
+ * is the only hint that it can be drawn on.
  *
  * Put it first inside a block with the class `goo-host`. The canvas fills the block behind its
  * content, takes the block's text colour for its lines, and never changes the block's size, so
@@ -51,7 +53,7 @@
 </style>
 
 <script>
-  import { createGoo, makeRings, sliceRings, stepGoo, strokeEnd, strokeMove, strokeStart, type Goo } from '../lib/goo';
+  import { createGoo, gooCeiling, makeRings, pointGoo, sliceRings, stepGoo, strokeEnd, strokeMove, strokeStart, unpointGoo, type Goo } from '../lib/goo';
 
   const canvas = document.querySelector<HTMLCanvasElement>('[data-goo]');
   const host = canvas?.parentElement;
@@ -68,6 +70,8 @@
     let tick = 0;
     let visible = false;
     let drawing = false;
+    let userDrew = false;
+    let demoDone = false;
 
     const measure = () => {
       const w = host.clientWidth;
@@ -92,13 +96,27 @@
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.lineJoin = ctx.lineCap = 'round';
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.1;
       ctx.strokeStyle = ink;
 
       const pts = rings.pts;
+      const { pointer } = goo;
+      const glow = 260 * 260;
       for (let n = 0; n < rings.count; n++) {
         const at = rings.start[n];
         const len = rings.size[n];
+        // lines are at rest a little soft; with a pointer about, those near it go to full ink
+        // and the rest fall back, so the goo seems lit from where you are
+        let light = 0.8;
+        if (pointer.heat > 0.003) {
+          let cx = 0;
+          let cy = 0;
+          let taken = 0;
+          for (let i = 0; i < len; i += 4, taken++) ((cx += pts[at + i * 2]), (cy += pts[at + i * 2 + 1]));
+          const dx = cx / taken - pointer.x;
+          const dy = cy / taken - pointer.y;
+          light += (0.42 + 0.58 * Math.exp(-(dx * dx + dy * dy) / glow) - light) * pointer.heat;
+        }
         // each ring twice: its underside a little lower, then its top, so a cut has an edge
         for (let pass = 0; pass < 2; pass++) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, pass ? 0 : under * dpr);
@@ -112,11 +130,14 @@
           ctx.closePath();
           // rub out whatever this ring covers, then draw its line: lower cuts hide behind it
           ctx.globalCompositeOperation = 'destination-out';
+          ctx.globalAlpha = 1;
           ctx.fill();
           ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = light;
           ctx.stroke();
         }
       }
+      ctx.globalAlpha = 1;
     };
 
     const loop = (now: number) => {
@@ -125,7 +146,7 @@
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       const busy = stepGoo(goo, dt);
-      // with nothing drawn the pool only breathes, and half the frames are plenty for that
+      // with nothing drawn and no pointer about, the goo only breathes, and half the frames are plenty for that
       if (busy || tick++ % 2 === 0) draw();
       frame = window.requestAnimationFrame(loop);
     };
@@ -151,6 +172,35 @@
       drawing = false;
     };
 
+    // The hint: one wavy line draws itself in the clear part of the block, then goes the way of
+    // any other. Once per page view, and never after the visitor has drawn.
+    const playDemo = () => {
+      const g = goo;
+      if (!g || demoDone || userDrew || calm.matches) return;
+      demoDone = true;
+      const wide = g.w >= 800;
+      const x0 = g.w * (wide ? 0.47 : 0.14);
+      const x1 = g.w * (wide ? 0.68 : 0.74);
+      const y0 = wide ? g.h * 0.27 : g.h - gooCeiling(g.w, g.h, g.w / 2) - 46;
+      const begun = performance.now();
+      let started = false;
+      const step = (now: number) => {
+        if (userDrew || goo !== g) return; // the visitor took over, or the block was resized
+        const u = Math.min(1, (now - begun) / 1000);
+        const e = u * u * (3 - 2 * u);
+        const x = x0 + (x1 - x0) * e;
+        const y = y0 - Math.sin(e * Math.PI * 2) * 18 * g.scale;
+        if (started) strokeMove(g, x, y);
+        else strokeStart(g, x, y);
+        started = true;
+        pointGoo(g, x, y);
+        if (u < 1) return void window.requestAnimationFrame(step);
+        strokeEnd(g);
+        unpointGoo(g);
+      };
+      window.requestAnimationFrame(step);
+    };
+
     host.addEventListener('pointerdown', (event) => {
       if (!goo || calm.matches || event.button !== 0) return;
       // links and buttons keep working, and the text can still be selected
@@ -160,12 +210,21 @@
       try {
         host.setPointerCapture(event.pointerId);
       } catch {}
+      if (!userDrew && goo.stroke) strokeEnd(goo); // the hint was mid-line: let it go
+      userDrew = true;
       drawing = true;
+      pointGoo(goo, ...at(event));
       strokeStart(goo, ...at(event));
     });
     host.addEventListener('pointermove', (event) => {
-      if (drawing && goo) strokeMove(goo, ...at(event));
+      if (!goo || calm.matches) return;
+      pointGoo(goo, ...at(event));
+      if (drawing) strokeMove(goo, ...at(event));
     });
+    host.addEventListener('pointerleave', () => goo && unpointGoo(goo));
+    // a finger has no hover: the goo attends to it while it is down, then lets go
+    host.addEventListener('pointerup', (event) => event.pointerType !== 'mouse' && goo && unpointGoo(goo));
+    host.addEventListener('pointercancel', () => goo && unpointGoo(goo));
     // pointercancel is what a finger sends when its drag turns into a scroll
     host.addEventListener('pointerup', stop);
     host.addEventListener('pointercancel', stop);
@@ -179,6 +238,16 @@
       { rootMargin: '200px' },
     ).observe(host);
     new ResizeObserver(run).observe(host);
+    // the hint waits until a good part of the block is actually in view
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        window.setTimeout(playDemo, 500);
+      },
+      { threshold: 0.5 },
+    );
+    seen.observe(host);
     calm.addEventListener('change', run);
     // the block's colours follow the theme switch
     new MutationObserver(() => {
