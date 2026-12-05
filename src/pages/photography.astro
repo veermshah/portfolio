@@ -60,6 +60,8 @@ const images = top
       height: photo.height,
       creator: personRef(Astro.site),
       creditText: `${profile.name} on Unsplash`,
+      // Google's Image metadata report flags an image with no copyright holder named.
+      copyrightNotice: profile.name,
       license: 'https://unsplash.com/license',
       acquireLicensePage: photo.page,
     }))
@@ -69,6 +71,7 @@ const images = top
       caption: photo.alt,
       creator: personRef(Astro.site),
       creditText: profile.name,
+      copyrightNotice: profile.name,
     }));
 const structuredData = {
   '@context': 'https://schema.org',
