@@ -1,0 +1,224 @@
+---
+/**
+ * A strip of contour-line goo along the bottom of a page. With a mouse or pen you can draw on
+ * it: the line becomes more goo, slides down into the pool and is slowly taken in.
+ *
+ * It is decoration, so the whole strip is hidden from assistive technology and holds no
+ * content. Its height is fixed in CSS, so mounting the canvas never shifts the page, and the
+ * script only runs frames while the strip is on screen. The model is in src/lib/goo.ts.
+ */
+---
+
+<div class="goo" data-goo aria-hidden="true">
+  <p class="goo__hint">Draw here. It all runs down into the pool.</p>
+  <canvas class="goo__canvas"></canvas>
+</div>
+
+<style>
+  .goo {
+    position: relative;
+    height: 21rem;
+    margin-top: 4rem;
+    border-bottom: 1px solid var(--rule);
+    /* the canvas draws its lines in this colour */
+    color: var(--accent);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  @media (max-width: 30rem) {
+    .goo {
+      height: 15rem;
+    }
+  }
+
+  /* A finger cannot draw here (it scrolls the page), so the strip keeps only the room the
+     pool needs. */
+  @media (hover: none), (pointer: coarse) {
+    .goo {
+      height: 9.5rem;
+      margin-top: 2.5rem;
+    }
+  }
+
+  .goo__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Drawing needs a pointer that can hover and motion that is welcome; the script adds
+     .is-live once it is ready, and .has-drawn after the first stroke. */
+  .goo__hint {
+    display: none;
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    transition: opacity 0.6s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .goo.is-live {
+      cursor: crosshair;
+    }
+
+    .goo.is-live .goo__hint {
+      display: block;
+    }
+
+    .goo.has-drawn .goo__hint {
+      opacity: 0;
+    }
+  }
+
+  /* The pool sits on the strip's bottom rule, so the footer below drops its own. (~, not +:
+     the built page puts this component's script tag between the two.) */
+  .goo ~ :global(.page-end) :global(.site-footer) {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  @media print {
+    .goo {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { createGoo, makeRings, sliceRings, stepGoo, strokeEnd, strokeMove, strokeStart, type Goo } from '../lib/goo';
+
+  const host = document.querySelector<HTMLElement>('[data-goo]');
+  const canvas = host?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+
+  if (host && canvas && ctx) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const rings = makeRings();
+    let goo: Goo | null = null;
+    let dpr = 1;
+    let ink = '#000';
+    let frame = 0;
+    let last = 0;
+    let tick = 0;
+    let visible = false;
+    let drawing = false;
+
+    const measure = () => {
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      if (!w || !h) return;
+      if (goo && goo.w === w && goo.h === h) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      goo = createGoo(w, h);
+      drawing = false;
+      ink = getComputedStyle(host).color;
+    };
+
+    const draw = () => {
+      if (!goo) return;
+      const { view } = goo;
+      const under = view.slab * view.kz;
+      sliceRings(goo.balls, view, { x0: 0, x1: goo.w, y0: -20, y1: goo.h + under }, rings, goo.time, calm.matches ? 0 : 2.2);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineJoin = ctx.lineCap = 'round';
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = ink;
+
+      const pts = rings.pts;
+      for (let n = 0; n < rings.count; n++) {
+        const at = rings.start[n];
+        const len = rings.size[n];
+        // each ring twice: its underside a little lower, then its top, so a cut has an edge
+        for (let pass = 0; pass < 2; pass++) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, pass ? 0 : under * dpr);
+          ctx.beginPath();
+          ctx.moveTo((pts[at + len * 2 - 2] + pts[at]) / 2, (pts[at + len * 2 - 1] + pts[at + 1]) / 2);
+          for (let i = 0; i < len; i++) {
+            const c = at + i * 2;
+            const nx = at + ((i + 1) % len) * 2;
+            ctx.quadraticCurveTo(pts[c], pts[c + 1], (pts[c] + pts[nx]) / 2, (pts[c + 1] + pts[nx + 1]) / 2);
+          }
+          ctx.closePath();
+          // rub out whatever this ring covers, then draw its line: lower cuts hide behind it
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.stroke();
+        }
+      }
+    };
+
+    const loop = (now: number) => {
+      frame = 0;
+      if (!goo || !visible || calm.matches) return;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      const busy = stepGoo(goo, dt);
+      // with nothing drawn the pool only breathes, and half the frames are plenty for that
+      if (busy || tick++ % 2 === 0) draw();
+      frame = window.requestAnimationFrame(loop);
+    };
+
+    const run = () => {
+      measure();
+      if (!goo) return;
+      host.classList.toggle('is-live', !calm.matches);
+      if (calm.matches) {
+        draw();
+      } else if (visible && !frame) {
+        last = 0;
+        frame = window.requestAnimationFrame(loop);
+      }
+    };
+
+    const at = (event: PointerEvent) => {
+      const box = host.getBoundingClientRect();
+      return [event.clientX - box.left, event.clientY - box.top] as const;
+    };
+    const stop = () => {
+      if (drawing && goo) strokeEnd(goo);
+      drawing = false;
+    };
+
+    // Touch is left alone: a finger on the strip should scroll the page.
+    host.addEventListener('pointerdown', (event) => {
+      if (!goo || calm.matches || event.pointerType === 'touch' || event.button !== 0) return;
+      event.preventDefault();
+      host.setPointerCapture(event.pointerId);
+      drawing = true;
+      host.classList.add('has-drawn');
+      strokeStart(goo, ...at(event));
+    });
+    host.addEventListener('pointermove', (event) => {
+      if (drawing && goo) strokeMove(goo, ...at(event));
+    });
+    host.addEventListener('pointerup', stop);
+    host.addEventListener('pointercancel', stop);
+    host.addEventListener('lostpointercapture', stop);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) run();
+      },
+      { rootMargin: '200px' },
+    ).observe(host);
+    new ResizeObserver(run).observe(host);
+    calm.addEventListener('change', run);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      ink = getComputedStyle(host).color;
+      draw();
+    });
+  }
+</script>

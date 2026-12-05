@@ -10,8 +10,10 @@
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+// fileURLToPath, not URL.pathname: on Windows the pathname is /C:/..., which is not a path
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const external = process.argv.includes('--external');
 const BOT_BLOCKERS = ['linkedin.com'];
 

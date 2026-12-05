@@ -53,6 +53,10 @@ const year = new Date().getFullYear();
       <main id="main">
         <slot />
       </main>
+    </div>
+    <!-- full-width strip between the content and the footer, e.g. GooPad -->
+    <slot name="band" />
+    <div class="page page-end">
       <footer class="site-footer">
         <span>© {year} {profile.name}</span>
         <a href="https://github.com/veermshah/portfolio">Site source</a>

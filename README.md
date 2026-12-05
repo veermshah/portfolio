@@ -2,7 +2,7 @@
 
 My portfolio site: a short intro and eighteen projects, each with its own write-up page.
 
-Static [Astro](https://astro.build) with hand-written CSS. No client-side JavaScript, no trackers. Deployed on Vercel.
+Static [Astro](https://astro.build) with hand-written CSS. No trackers, and one small script: the strip of goo at the bottom of the home page, which you can draw on with a mouse ([`src/components/GooPad.astro`](src/components/GooPad.astro), model and notes in [`src/lib/goo.ts`](src/lib/goo.ts)). Deployed on Vercel.
 
 ## Run it
 
@@ -11,6 +11,7 @@ Requires Node 22 or newer.
 ```sh
 npm install
 npm run dev            # http://localhost:4321
+npm test               # unit tests for the goo model
 npm run build          # static site in dist/
 npm run preview        # serve dist/ locally
 npm run check:links    # internal links in dist/ (run after build)

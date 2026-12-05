@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectLinks from '../components/ProjectLinks.astro';
+import GooPad from '../components/GooPad.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { roleSummary, myPart } from '../lib/format';
@@ -38,6 +39,8 @@ const links = profile.links.filter((l) => l.href);
       }
     </ol>
   </section>
+
+  <GooPad slot="band" />
 </Base>
 
 <style>
