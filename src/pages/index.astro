@@ -99,11 +99,18 @@ const structuredData = {
         {
           '@type': 'OrganizationRole',
           roleName: 'Director',
-          startDate: '2026-01',
+          startDate: '2025-12',
           endDate: '2026-12',
           memberOf: { '@type': 'Organization', name: 'HackUTD', url: 'https://hackutd.co' },
         },
       ],
+      seeks: { '@type': 'Demand', description: profile.seeking },
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'AWS Certified Cloud Practitioner',
+        credentialCategory: 'certification',
+        recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services', url: 'https://aws.amazon.com' },
+      },
       award: awardStrings,
       knowsAbout,
       homeLocation: {
@@ -126,6 +133,7 @@ const structuredData = {
   <Hero>
     <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1"><span>Veer</span> <span>Mickey Shah</span></h1>
     <p class="tagline" data-reveal style="--reveal-i: 2">{profile.tagline}</p>
+    <p class="tagline seeking" data-reveal style="--reveal-i: 3">{profile.seeking}</p>
     <div slot="actions" class="hero-actions"><ContactButton icon={false} /></div>
   </Hero>
 
@@ -317,6 +325,7 @@ const structuredData = {
     text-shadow: 0 2px 30px rgb(0 0 0 / 0.3);
   }
   .display span { display: block; }
+  .tagline.seeking { margin-top: 0.35rem; font-weight: 700; }
   .tagline { margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem); max-width: 48rem; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3125rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 12px rgb(0 0 0 / 0.4); text-wrap: pretty; }
 
   /* About: the portrait beside a big sentence and four short facts. Phones stack them. */

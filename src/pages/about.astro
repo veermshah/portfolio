@@ -54,7 +54,7 @@ const structuredData = {
 };
 ---
 
-<Base title={title} description={description} wide>
+<Base title={title} description={description} ogImage="/og/about.png" ogImageAlt={`${title}, share card`} ogImageWidth={1200} ogImageHeight={630} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   <header class="page-head about-head">
     <div class="about-head-text">
@@ -122,6 +122,11 @@ const structuredData = {
     <h2>Which Veer Shah?</h2>
     <p>
       There are a few people named Veer Shah. I’m the one from UT Dallas who directed HackUTD from December 2025 to December 2026, also known as Veer Mickey Shah and <a href="https://github.com/veermshah">veermshah</a> on GitHub.
+    </p>
+
+    <h2>For AI tools and terminals</h2>
+    <p>
+      This site runs an <a href="https://modelcontextprotocol.io">MCP</a> server, so Claude, ChatGPT or any other assistant that speaks the Model Context Protocol can look up my experience and projects. Add <code>https://www.veermickey.com/mcp</code> as a custom connector and ask it about me. From a terminal, <code>curl -L veermickey.com</code> prints my resume, and <code>curl -L veermickey.com/resume.json</code> returns it as <a href="https://jsonresume.org">JSON Resume</a>.
     </p>
 
     <h2>Get in touch</h2>

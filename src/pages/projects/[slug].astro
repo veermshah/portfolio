@@ -8,7 +8,7 @@ import { projects, type Project } from '../../data/projects';
 import { roleSummary, myPart } from '../../lib/format';
 import { categoriesByProject } from '../../data/project-categories';
 import { winBySlug } from '../../data/hackathons';
-import { breadcrumbs, jsonLd, metaDescription, personRef, projectTitle, schemaIds } from '../../lib/seo';
+import { breadcrumbs, jsonLd, metaDescription, personRef, projectDescriptions, projectTitle, schemaIds } from '../../lib/seo';
 
 export const getStaticPaths = (() =>
   projects.map((project, i) => ({
@@ -69,7 +69,7 @@ const related = projects
 
 // SEO: a descriptive title, a 110 to 160 character description, the lead screenshot as the share card, and JSON-LD.
 const pageTitle = projectTitle(p.slug, p.title, p.pitch);
-const description = metaDescription([p.pitch, p.award && `${p.award}.`, p.problem]);
+const description = projectDescriptions[p.slug] ?? metaDescription([p.pitch, p.award && `${p.award}.`, p.problem]);
 const og = lead
   ? await getImage({ src: lead.src, width: Math.min(1200, lead.src.width), format: 'jpg', quality: 80 })
   : undefined;

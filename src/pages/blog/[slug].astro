@@ -6,6 +6,7 @@ import { publishedPost, type Post } from '../../lib/blog/posts';
 import { formatPostDate, readingMinutes, renderMarkdown, tagSlug } from '../../lib/blog/text';
 import { BLOG_ORIGIN, blogBase } from '../../lib/blog/config';
 import { CDN_CACHE, canonicalFor } from '../../lib/blog/http';
+import { projects } from '../../data/projects';
 import '../../styles/blog.css';
 
 export const prerender = false;
@@ -19,6 +20,11 @@ if (!found) {
 }
 const post = found ?? ({ title: '', slug, excerpt: '', content: '', tags: [], cover_image_url: null, published_at: null, updated_at: '' } as unknown as Post);
 const html = found ? renderMarkdown(post.content) : '';
+// The project this post writes up, when its slug starts with a project's slug (lumvar-language -> lumvar).
+const project = projects
+  .filter((x) => slug === x.slug || slug.startsWith(`${x.slug}-`))
+  .sort((a, b) => b.slug.length - a.slug.length)[0];
+const projectUrl = project ? new URL(`/projects/${project.slug}/`, Astro.site).href : undefined;
 const description = post.excerpt || `${post.title}, by Veer Mickey Shah.`;
 // Share cards and Article data use the cover, else the post's first image, else the site card.
 const firstImage = post.content.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)/)?.[1] ?? null;
@@ -37,6 +43,7 @@ const jsonLd = {
   image: shareImage,
   publisher: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: 'Veer Mickey Shah' },
   keywords: post.tags.join(', '),
+  ...(projectUrl ? { about: { '@id': `${projectUrl}#project` } } : {}),
 };
 ---
 {!found ? (
@@ -76,6 +83,7 @@ const jsonLd = {
     {post.cover_image_url && <img class="post-cover" src={post.cover_image_url} alt="" />}
     <div class="prose" set:html={html} />
   </article>
+  {project && <p class="post-project">Code, screenshots and results: <a href={projectUrl}>{project.title} project page</a></p>}
   <aside class="post-aside"><p>Have a question or a related idea?</p><ContactButton /></aside>
 </Base>
 )}
@@ -97,5 +105,6 @@ const jsonLd = {
 </script>
 <style>
   .post-aside { margin-top: clamp(3rem, 2rem + 4vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .post-project { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; }
   .post-aside p { margin-bottom: 1rem; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; }
 </style>

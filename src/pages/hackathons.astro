@@ -61,7 +61,7 @@ const structuredData = {
 };
 ---
 
-<Base title={title} description={description} wide>
+<Base title={title} description={description} ogImage="/og/hackathons.png" ogImageAlt={`${title}, share card`} ogImageWidth={1200} ogImageHeight={630} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   <header class="page-head">
     <p class="page-kicker">{wins.length} winning projects</p>
