@@ -14,7 +14,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // Inline the CSS so first paint needs no extra request (the render-blocking stylesheets cost ~400 ms on PageSpeed's mobile run).
   build: { format: 'directory', inlineStylesheets: 'always' },
-  adapter: vercel({ isr: { expiration: 60 } }),
+  // /mcp answers JSON-RPC POSTs, so it must never be served from the ISR cache.
+  adapter: vercel({ isr: { expiration: 60, exclude: ['/mcp'] } }),
   integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/blog') }), blogHost({ host: BLOG_HOST, mainHosts: ['veermickey.com', 'www.veermickey.com'], aliasHosts: ['portfolio-wheat-xi-reyo27zre0.vercel.app'], canonicalOrigin: SITE.replace(/\/$/, '') }), agentRoutes({ blogHost: BLOG_HOST })],
   image: {
     responsiveStyles: false,
