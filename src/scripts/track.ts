@@ -5,7 +5,7 @@
 // Signing in to the blog admin opts that browser out, and automated browsers (agents, Lighthouse,
 // crawlers) are never tracked, so the data is real visitors only.
 
-import { clearOptOut, isAutomated, setOptOut } from './notrack';
+import { optedOut } from './notrack';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL;
 const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -18,18 +18,6 @@ type Event = {
   y?: number;
   value?: number;
 };
-
-function optedOut() {
-  if (isAutomated()) return true;
-  const flag = new URLSearchParams(location.search).get('notrack');
-  if (flag === '1') setOptOut();
-  if (flag === '0') clearOptOut();
-  try {
-    if (localStorage.getItem('notrack') === '1' || /(?:^|;\s*)notrack=1/.test(document.cookie)) return true;
-  } catch {}
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return navigator.doNotTrack === '1' || nav.globalPrivacyControl === true;
-}
 
 function sessionId() {
   try {

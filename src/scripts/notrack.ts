@@ -29,3 +29,19 @@ export function isAutomated() {
   } catch {}
   return false;
 }
+
+/**
+ * True when this visit must not be counted by any tracker: automated browsers, a ?notrack=1 opt-out
+ * (applied here, so whichever tracker runs first honors it), a saved opt-out, or DNT/GPC.
+ */
+export function optedOut() {
+  if (isAutomated()) return true;
+  const flag = new URLSearchParams(location.search).get('notrack');
+  if (flag === '1') setOptOut();
+  if (flag === '0') clearOptOut();
+  try {
+    if (localStorage.getItem('notrack') === '1' || /(?:^|;\s*)notrack=1/.test(document.cookie)) return true;
+  } catch {}
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return navigator.doNotTrack === '1' || nav.globalPrivacyControl === true;
+}
