@@ -21,7 +21,7 @@ export default function agentRoutes({ blogHost }) {
         config.routes.unshift(
           {
             src: '^/?$',
-            has: [{ type: 'header', key: 'user-agent', value: '(?i)^(curl|wget|httpie|xh)/.*' }],
+            has: [{ type: 'header', key: 'user-agent', value: '^(curl|[Ww]get|HTTPie|httpie|xh)/.*' }],
             missing: notBlog,
             dest: '/resume.txt',
             headers: { 'Content-Type': 'text/plain; charset=utf-8', Vary: 'User-Agent, Accept' },
