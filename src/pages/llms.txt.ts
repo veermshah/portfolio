@@ -44,6 +44,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [Hackathon wins](${url('/hackathons/')}): prizes won at hackathons, with the projects`,
     `- [HackUTD](${url('/hackutd/')}): directing HackUTD, December 2025 to December 2026`,
     `- [Resume](${url('/resume.pdf')}): PDF resume`,
+    `- [Resume as JSON](${url('/resume.json')}): JSON Resume format; plain text at ${url('/resume.txt')}`,
+    `- [MCP server](${url('/mcp')}): read-only Model Context Protocol endpoint (Streamable HTTP) with tools get_profile, get_resume, list_projects, get_project, get_experience, get_hackathon_wins and search`,
     `- [Photography](${url('/photography/')}): photos, also published on Unsplash`,
     `- [Blog](${BLOG_ORIGIN}): posts (RSS: ${BLOG_ORIGIN}/rss.xml)`,
     '',
