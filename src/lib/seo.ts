@@ -62,7 +62,7 @@ export const projectTitlePhrases: Record<string, string> = {
   'fog-map': 'Ranking unclear spec decisions',
   'popup-optimizer': 'Civic stops in Dallas',
   'statebench-harness': 'State tracking',
-  veer: 'Language for LLM programs',
+  lumvar: 'Language for LLM programs',
   wander: 'Indoor navigation for the blind',
   cambrian: 'Self-evolving DeFi agent swarm',
   'kaggle-agent': 'Autonomous Kaggle agent',
@@ -86,6 +86,18 @@ export const projectTitlePhrases: Record<string, string> = {
   chainfund: 'Crowdfunding on Ethereum',
   utdlang: 'Java compiler front-end',
   'wetware-emulator': 'Virtual neuron culture',
+};
+
+/** Hand-written meta descriptions for projects whose built one would be cut off mid-sentence. */
+export const projectDescriptions: Record<string, string> = {
+  'dishbrain-playground': "A thousand simulated spiking neurons play Pong in the browser. The paper’s feedback teaches them nothing; feedback the network can switch off itself does.",
+  'firelens': "Building-level wildfire damage assessment: Gemini compares pre- and post-fire satellite crops of every building and puts the results on a map with a chatbot.",
+  'fog-map': "Compares interpretations of a spec and ranks the decisions that need clarification, before small ambiguities turn into incompatible data models and APIs.",
+  'lumvar': "Lumvar is a programming language for AI agents whose compiler rejects prompt-injection flows and proves KV-cache memory and token cost before code runs.",
+  'popup-optimizer': "Ranks civic-service stops on a Dallas map with need-weighted clustering, to help pop-up health vans, food banks and vaccine clinics pick locations.",
+  'riff': "A music studio where Claude writes a multitrack loop from a described vibe, builds a band around chords you play on your keyboard, and co-writes lyrics.",
+  'statebench-harness': "A benchmark harness with state-tracking chains, replay controls and exact memory tools that tests whether a model keeps state over long assignment chains.",
+  'wetware-emulator': "A simulated cortical culture on a virtual multi-electrode array, with an SDK, HTTP API and live dashboard for biocompute experiments without a wet lab.",
 };
 
 /**

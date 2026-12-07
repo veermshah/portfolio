@@ -12,6 +12,8 @@ export const profile = {
   bio: 'I’m a master’s student at UT Dallas studying intelligent systems. I’ve built cloud and AI systems as an intern at Capital One and Fidelity. I love competing in and organizing hackathons, and I coach events for MLH.',
   /** The line under the name in the home hero. */
   tagline: 'Software engineer. MS CS at UT Dallas. Builds at hackathons, runs them too.',
+  /** What roles I'm looking for, shown under the tagline and in structured data. */
+  seeking: 'Open to new grad software and ML engineering roles for 2027.',
   /** The big sentence and the short facts in the home About block. */
   about: {
     lead: 'I build software, mostly at the edges of AI, systems and hardware, and I help run the hackathons where a lot of it starts.',
@@ -20,6 +22,7 @@ export const profile = {
       { label: 'Before', value: 'Software engineering intern at Capital One and Fidelity' },
       { label: 'Also', value: 'Coach for Major League Hacking, HackUTD Director (2026)' },
       { label: 'Based in', value: 'Dallas, Texas' },
+      { label: 'Looking for', value: 'New grad software and ML engineering roles, 2027' },
     ],
   },
   /** Other names people search for; used in structured data and the home page title. */
@@ -44,6 +47,8 @@ export const profile = {
     'https://www.linkedin.com/in/veermickeyshah/',
     'https://devpost.com/veermickey',
     'https://unsplash.com/@veermickey',
+    'https://www.npmjs.com/~veermshah',
+    'https://pypi.org/user/veermshah/',
     'https://blog.veermickey.com',
   ],
   /** City and region only, kept the same as the resume, LinkedIn and GitHub. */

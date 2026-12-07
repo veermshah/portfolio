@@ -31,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
     `- ${profile.shortName} has interned as a software engineer at Capital One (2026) and Fidelity Investments (2025).`,
     `- ${profile.shortName} directed HackUTD, the UT Dallas hackathon, from December 2025 to December 2026, and coaches hackathons for Major League Hacking (MLH).`,
     `- ${hackathonWins.length} of ${profile.shortName}’s hackathon projects have won prizes, at events including HackTX, RowdyHacks, HackSMU, HackUTA, HackUPC, TAMUhack and PennApps.`,
+    `- ${profile.seeking.replace(/^Open/, `${profile.shortName} is open`)}`,
     `- ${profile.shortName} is also a photographer, with photos published on Unsplash as @veermickey.`,
     `- Official site: ${url('/')}. GitHub: veermshah. LinkedIn: veermickeyshah. Devpost: veermickey.`,
     `- Full write-ups of every project: ${url('/llms-full.txt')}`,

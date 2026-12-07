@@ -11,7 +11,7 @@ if (!entry) throw new Error('Missing HackUTD experience entry');
 const pageUrl = new URL('/hackutd/', Astro.site).href;
 const ids = schemaIds(Astro.site);
 const title = `${profile.shortName}, HackUTD director (2026)`;
-const description = `${profile.shortName} directed HackUTD from December 2025 to December 2026, leading a 45-member team for the 24-hour UT Dallas hackathon with 1,200+ hackers and $50,000+ in prizes.`;
+const description = `${profile.shortName} directed HackUTD from December 2025 to December 2026, leading a 45-member team for the UT Dallas hackathon with 1,200+ hackers.`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -43,7 +43,7 @@ const structuredData = {
 };
 ---
 
-<Base title={title} description={description} wide>
+<Base title={title} description={description} ogImage="/og/hackutd.png" ogImageAlt={`${title}, share card`} ogImageWidth={1200} ogImageHeight={630} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   <header class="page-head">
     <p class="page-kicker">Director, December 2025 to December 2026</p>
