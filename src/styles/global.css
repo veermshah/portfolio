@@ -550,6 +550,14 @@ main:has(> .contact-section:last-child) + .site-footer { margin-top: 0; border-t
 }
 .footer-col a:hover, .footer-meta a:hover { color: var(--ink); background-size: 100% 1px; }
 .footer-time { min-width: 11ch; font-variant-numeric: tabular-nums; }
+/* UTD ECS webring: a quiet prev / emblem / next row in the footer meta line. */
+.webring { display: inline-flex; align-items: center; }
+.footer-meta .webring a { justify-content: center; min-width: 2.25rem; letter-spacing: 0; background: none; }
+.webring-mark img { display: block; width: 24px; height: auto; opacity: 0.7; transition: opacity 0.2s var(--ease); }
+.webring-mark:hover img, .webring-mark:focus-visible img { opacity: 1; }
+.webring-light { display: none !important; }
+:root:not([data-theme='dark']) .webring-dark { display: none !important; }
+:root:not([data-theme='dark']) .webring-light { display: block !important; }
 .footer-meta { grid-area: meta; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.25rem; margin: 0; letter-spacing: 0.06em; }
 .footer-glow { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(130%, 60rem); height: 100%; translate: -50% 0; pointer-events: none; }
 .footer-glow span { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 50% 50% 0 0; }
