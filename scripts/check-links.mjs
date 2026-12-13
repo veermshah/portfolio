@@ -37,8 +37,16 @@ async function exists(p) {
   }
 }
 
+// Paths that vercel.json rewrites to another deployment (e.g. /textbook) never exist in dist/,
+// so a link to one counts as resolved when it matches a rewrite to an external URL.
+const vercelConfig = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+const externalRewrites = (vercelConfig.rewrites ?? [])
+  .filter((r) => /^https?:\/\//.test(r.destination))
+  .map((r) => new RegExp('^' + r.source.replace(/:path\*$/, '.*').replace(/[.]/g, '\\.') + '$'));
+
 async function resolveInternal(pathname) {
   const clean = decodeURIComponent(pathname.split('#')[0].split('?')[0]);
+  if (externalRewrites.some((re) => re.test(clean))) return true;
   const base = join(DIST, clean);
   const candidates = clean.endsWith('/')
     ? [join(base, 'index.html')]

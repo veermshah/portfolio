@@ -67,6 +67,8 @@ const navItems = [
   { label: 'Experience', href: site('/#experience') },
   { label: 'Photos', href: site('/photography/'), current: path.startsWith('/photography') },
   ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermickey.com' }] : []),
+  // The textbook is its own Vercel project, served here at /textbook through a rewrite.
+  { label: 'Textbook', href: site('/textbook') },
   { label: 'Resume', href: site('/resume.pdf') },
 ];
 const barItems = navItems;
@@ -74,7 +76,7 @@ const barItems = navItems;
 const footerSite = [
   ...navItems.filter((item) => ['Projects', 'Hackathons', 'About'].includes(item.label)),
   { label: 'HackUTD', href: site('/hackutd/') },
-  ...navItems.filter((item) => ['Photos', 'Blog'].includes(item.label)),
+  ...navItems.filter((item) => ['Photos', 'Blog', 'Textbook'].includes(item.label)),
 ];
 // One list of places to reach Veer, in one order, everywhere it appears.
 const elsewhereOrder = ['Email', 'GitHub', 'LinkedIn', 'Devpost', 'Resume'];
