@@ -76,14 +76,18 @@ const barItems = navItems;
 const footerSite = [
   ...navItems.filter((item) => ['Projects', 'Hackathons', 'About'].includes(item.label)),
   { label: 'HackUTD', href: site('/hackutd/') },
-  ...navItems.filter((item) => ['Photos', 'Blog', 'Textbook'].includes(item.label)),
+  ...navItems.filter((item) => ['Photos', 'Textbook'].includes(item.label)),
 ];
+// UTD ECS webring (github.com/ryanpolasky/utdring). The fragment must match this site's entry in the ring.
+const webring = 'https://ecs.utdring.com/#www.veermickey.com';
 // One list of places to reach Veer, in one order, everywhere it appears.
 const elsewhereOrder = ['Email', 'GitHub', 'LinkedIn', 'Devpost', 'Resume'];
 const footerElsewhere = elsewhereOrder
   .map((label) => profile.links.find((link) => link.label === label))
   .filter((link): link is { label: string; href: string } => Boolean(link?.href))
   .map((link) => ({ ...link, href: site(link.href) }));
+// The blog lives on its own host, so it sits with the other off-site places; this also keeps the two footer columns even.
+const footerRight = [...navItems.filter((item) => item.label === 'Blog'), ...footerElsewhere];
 ---
 
 <!doctype html>
@@ -188,9 +192,9 @@ const footerElsewhere = elsewhereOrder
             </ul>
           </nav>
           <ul class="footer-col footer-right" aria-label="Elsewhere">
-            {footerElsewhere.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            {footerRight.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           </ul>
-          <p class="footer-meta"><span>© {year} {profile.name}</span><span class="footer-time" data-local-time>Dallas, Texas</span><a href="mailto:veermickey@gmail.com">veermickey@gmail.com</a><a href="https://github.com/veermshah/portfolio">Site source</a><button class="menu-switch footer-switch" type="button" role="switch" aria-checked="false"><span class="menu-switch-track" aria-hidden="true"></span>Dark mode</button></p>
+          <p class="footer-meta"><span>© {year} {profile.name}</span><span class="footer-time" data-local-time>Dallas, Texas</span><a href="mailto:veermickey@gmail.com">veermickey@gmail.com</a><a href="https://github.com/veermshah/portfolio">Site source</a><span class="webring" role="group" aria-label="UTD ECS webring"><a href={`${webring}?nav=prev`} aria-label="Previous site in the UTD ECS webring">←</a><a class="webring-mark" href={webring} aria-label="UTD ECS webring"><img class="webring-dark" src={site('/webring/utd-white.svg')} alt="" width="24" height="18" loading="lazy" /><img class="webring-light" src={site('/webring/utd-black.svg')} alt="" width="24" height="18" loading="lazy" /></a><a href={`${webring}?nav=next`} aria-label="Next site in the UTD ECS webring">→</a></span><button class="menu-switch footer-switch" type="button" role="switch" aria-checked="false"><span class="menu-switch-track" aria-hidden="true"></span>Dark mode</button></p>
         </div>
         <div class="footer-glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </footer>

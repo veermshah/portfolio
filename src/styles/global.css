@@ -550,7 +550,18 @@ main:has(> .contact-section:last-child) + .site-footer { margin-top: 0; border-t
 }
 .footer-col a:hover, .footer-meta a:hover { color: var(--ink); background-size: 100% 1px; }
 .footer-time { min-width: 11ch; font-variant-numeric: tabular-nums; }
-.footer-meta { grid-area: meta; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.25rem; margin: 0; letter-spacing: 0.06em; }
+/* UTD ECS webring: a quiet prev / emblem / next row in the footer meta line. */
+.webring { display: inline-flex; align-items: center; }
+.footer-meta .webring a { justify-content: center; min-width: 2.25rem; letter-spacing: 0; background: none; }
+.webring-mark img { display: block; width: 24px; height: auto; opacity: 0.7; transition: opacity 0.2s var(--ease); }
+.webring-mark:hover img, .webring-mark:focus-visible img { opacity: 1; }
+.webring-light { display: none !important; }
+:root:not([data-theme='dark']) .webring-dark { display: none !important; }
+:root:not([data-theme='dark']) .webring-light { display: block !important; }
+.footer-meta { grid-area: meta; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; margin: 0; letter-spacing: 0.06em; }
+/* Plain text in the meta line gets the same height and type as its links, so every row has the same rhythm. */
+.footer-meta > span:not(.webring) { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; }
+.footer-meta .footer-switch { min-height: 2.75rem; font-size: 0.8125rem; letter-spacing: 0.08em; }
 .footer-glow { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(130%, 60rem); height: 100%; translate: -50% 0; pointer-events: none; }
 .footer-glow span { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 50% 50% 0 0; }
 .footer-glow span:nth-child(1) { height: 92%; background: radial-gradient(50% 100% at 50% 100%, color-mix(in srgb, var(--glow-3) 70%, transparent), transparent 72%); }
