@@ -128,6 +128,17 @@
       "source": "/projects/veer/",
       "destination": "/projects/lumvar/",
       "permanent": true
+    },
+    {
+      "source": "/textbook/",
+      "destination": "/textbook",
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermickey.com"
+        }
+      ]
     }
   ],
   "headers": [
@@ -176,6 +187,26 @@
     {
       "source": "/demos/moneyplant/:path*",
       "destination": "/demos/moneyplant/index.html"
+    },
+    {
+      "source": "/textbook",
+      "destination": "https://textbook-sandy.vercel.app/textbook",
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermickey.com"
+        }
+      ]
+    },
+    {
+      "source": "/textbook/:path*",
+      "destination": "https://textbook-sandy.vercel.app/textbook/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermickey.com"
+        }
+      ]
     }
   ]
 }

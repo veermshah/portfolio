@@ -26,6 +26,8 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...aiCrawlers.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /blog/admin/', '']),
     `Sitemap: ${new URL('sitemap-index.xml', site).href}`,
+    // The textbook is a separate Vercel project (repo veermshah/textbook) served under /textbook by a rewrite in vercel.json.
+    `Sitemap: ${new URL('textbook/sitemap.xml', site).href}`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
