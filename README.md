@@ -98,6 +98,23 @@ Drop a square photo at `src/assets/portrait.jpg` (or `.png`, `.webp`) and a smal
 
 `/photography/` lists every photo on [Unsplash @veermickey](https://unsplash.com/@veermickey), most popular first, fetched at build time by `src/lib/unsplash.ts`. Set `UNSPLASH_ACCESS_KEY` (an Unsplash app Access Key) in Vercel (Production and Preview). Without it, or if the API fails, the page falls back to the five photos in `src/assets/photos/`. New Unsplash uploads appear on the next deploy. Unsplash's API rules apply: images load from Unsplash's CDN, and links back carry the `UTM` params.
 
+## Blog sections: Books and Travel
+
+`blog.veermickey.com/books` and `/travel` list published posts tagged `books` and `travel`. They are defined in `SECTIONS` in `src/lib/blog/config.ts`. A section's link (on the blog index) and its sitemap entry appear once it has a published post. Both slugs are reserved; run `supabase/migrations/20261220000000_blog_sections.sql` once so the database enforces it too.
+
+### Book notes from Notion
+
+Book notes are written in the Notion database "Book Notes" (under "Books to Read by 2035"). `npm run sync:books` copies each page whose Status is Finished and whose "Published on blog" box is ticked into the blog as a **draft** tagged `books`. Only the Summary, Takeaways and Connections sections are copied; "While reading" and "Recall questions" stay private. Review and publish drafts in `/admin`. Published posts are never overwritten.
+
+```sh
+NOTION_TOKEN=... SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run sync:books -- --dry-run   # preview
+NOTION_TOKEN=... SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run sync:books               # create drafts
+npm run sync:books -- --update   # also refresh drafts made earlier
+npm test                         # converter tests
+```
+
+`NOTION_TOKEN` is an internal integration token with read access to the Book Notes database (share the database with the integration in Notion). Keep the service role key local; it never goes in Vercel or the repo.
+
 ## Engagement tracking (private)
 
 `src/scripts/track.ts` runs on every public page of veermickey.com and blog.veermickey.com. It sends page views, engaged time, max scroll depth, time each `section[id]` (or `[data-track]` element) is on screen, and clicks with their position into the Supabase table `analytics_events` (`supabase/migrations/20261124000000_analytics.sql`). It sets no tracking cookies (only a `notrack` opt-out cookie), stores no IP or user agent, and skips visitors with Do Not Track or Global Privacy Control, admin pages, iframes, and hosts other than the production ones.
