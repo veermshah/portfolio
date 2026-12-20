@@ -10,7 +10,9 @@
     "check:links": "node scripts/check-links.mjs",
     "check:external": "node scripts/check-links.mjs --external",
     "analytics": "node scripts/analytics.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "sync:books": "node scripts/sync-notion-books.mjs",
+    "test": "node --test scripts/lib/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

@@ -1,0 +1,7 @@
+---
+import BlogIndex from '../../components/blog/BlogIndex.astro';
+import { SECTIONS } from '../../lib/blog/config';
+export const prerender = false;
+const section = SECTIONS.find((s) => s.path === 'travel')!;
+---
+<BlogIndex section={section} />

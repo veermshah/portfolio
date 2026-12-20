@@ -3,25 +3,39 @@ import Base from '../../layouts/Base.astro';
 import PostList from './PostList.astro';
 import BackLink from './BackLink.astro';
 import { publishedPosts } from '../../lib/blog/posts';
-import { BLOG_DESCRIPTION, BLOG_ORIGIN, blogBase } from '../../lib/blog/config';
+import { BLOG_DESCRIPTION, BLOG_ORIGIN, SECTIONS, blogBase, type BlogSection } from '../../lib/blog/config';
 import { CDN_CACHE, canonicalFor } from '../../lib/blog/http';
 import '../../styles/blog.css';
 
-interface Props { tag?: string; }
-const { tag } = Astro.props;
+interface Props { tag?: string; section?: BlogSection; }
+const { tag, section } = Astro.props;
 const base = blogBase(Astro.url.hostname);
 
-const posts = await publishedPosts(tag);
+const filter = section?.tag ?? tag;
+const posts = await publishedPosts(filter);
 if (tag && posts.length === 0) Astro.response.status = 404;
 Astro.response.headers.set('Cache-Control', CDN_CACHE);
 
-const title = tag ? `Posts tagged “${tag}” | Veer Mickey Shah` : 'Blog | Veer Mickey Shah';
-const canonical = canonicalFor(tag ? `/tags/${encodeURIComponent(tag)}` : '/');
+// Section links show only once a section has a published post, so nobody lands on an empty page.
+const allPosts = section || tag ? [] : posts;
+const liveSections = SECTIONS.filter((s) => allPosts.some((p) => p.tags.includes(s.tag)));
+
+const title = section
+  ? `${section.heading} | Veer Mickey Shah`
+  : tag ? `Posts tagged “${tag}” | Veer Mickey Shah` : 'Blog | Veer Mickey Shah';
+const description = section?.description ?? (tag ? `Posts by Veer Mickey Shah tagged “${tag}”.` : BLOG_DESCRIPTION);
+const canonical = canonicalFor(section ? `/${section.path}` : tag ? `/tags/${encodeURIComponent(tag)}` : '/');
 ---
-<Base title={title} description={tag ? `Posts by Veer Mickey Shah tagged “${tag}”.` : BLOG_DESCRIPTION} canonical={canonical} sitemap="/sitemap.xml" noindex={Boolean(tag)} ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
-  <BackLink href="https://www.veermickey.com/" label="Veer Mickey Shah" />
-  <h1 class="blog-title">Blog</h1>
+<Base title={title} description={description} canonical={canonical} sitemap="/sitemap.xml" noindex={Boolean(tag)} ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
+  <BackLink href={section ? `${base}/` : 'https://www.veermickey.com/'} label={section ? 'All posts' : 'Veer Mickey Shah'} />
+  <h1 class="blog-title">{section?.heading ?? 'Blog'}</h1>
+  {section && <p class="blog-lede">{section.description}</p>}
   {tag && <p class="blog-filter">Posts tagged <strong>{tag}</strong> · <a href={`${base}/`}>All posts</a></p>}
+  {liveSections.length > 0 && (
+    <nav class="blog-filter" aria-label="Sections">
+      {liveSections.map((s, i) => <>{i > 0 && ' · '}<a href={`${base}/${s.path}`}>{s.heading}</a></>)}
+    </nav>
+  )}
   <PostList posts={posts} base={base} />
   <p class="blog-feed"><a href={`${base}/rss.xml`}>RSS feed</a></p>
 </Base>
