@@ -10,60 +10,18 @@
 // already published is never overwritten.
 import { createClient } from '@supabase/supabase-js';
 import { pageToPost } from './lib/notion-markdown.mjs';
-
-const NOTION_VERSION = '2025-09-03';
-// The "Book Notes" data source under "Books to Read by 2035" in Notion.
-const DATA_SOURCE = process.env.NOTION_BOOK_NOTES_DATA_SOURCE ?? '43cd5821-72cb-81d0-b32f-000bb79bb7b7';
+import { need, notionClient } from './lib/notion-api.mjs';
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run');
 const update = args.has('--update');
 
-const need = (name, ...alts) => {
-  for (const n of [name, ...alts]) if (process.env[n]) return process.env[n];
-  console.error(`Missing ${[name, ...alts].join(' or ')}.`);
-  process.exit(1);
-};
-const notionToken = need('NOTION_TOKEN');
-
-async function notion(path, init = {}) {
-  const res = await fetch(`https://api.notion.com/v1/${path}`, {
-    ...init,
-    headers: { Authorization: `Bearer ${notionToken}`, 'Notion-Version': NOTION_VERSION, 'Content-Type': 'application/json' },
-  });
-  if (!res.ok) throw new Error(`Notion ${path}: ${res.status} ${await res.text()}`);
-  return res.json();
-}
-
-async function finishedPages() {
-  const pages = [];
-  let cursor;
-  do {
-    const body = {
-      filter: { and: [
-        { property: 'Status', status: { equals: 'Finished' } },
-        { property: 'Published on blog', checkbox: { equals: true } },
-      ] },
-      ...(cursor ? { start_cursor: cursor } : {}),
-    };
-    const data = await notion(`data_sources/${DATA_SOURCE}/query`, { method: 'POST', body: JSON.stringify(body) });
-    pages.push(...data.results);
-    cursor = data.has_more ? data.next_cursor : undefined;
-  } while (cursor);
-  return pages;
-}
-
-async function blocksOf(id) {
-  const blocks = [];
-  let cursor;
-  do {
-    const data = await notion(`blocks/${id}/children?page_size=100${cursor ? `&start_cursor=${cursor}` : ''}`);
-    blocks.push(...data.results);
-    cursor = data.has_more ? data.next_cursor : undefined;
-  } while (cursor);
-  for (const b of blocks) if (b.has_children && b.type !== 'child_page') b.children = await blocksOf(b.id);
-  return blocks;
-}
+const notion = notionClient(need('NOTION_TOKEN'));
+const finishedPages = () => notion.query({ and: [
+  { property: 'Status', status: { equals: 'Finished' } },
+  { property: 'Published on blog', checkbox: { equals: true } },
+] });
+const blocksOf = (id) => notion.blocks(id);
 
 const pages = await finishedPages();
 console.log(`${pages.length} finished book${pages.length === 1 ? '' : 's'} marked for the blog.`);

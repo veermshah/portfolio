@@ -131,3 +131,21 @@ export function pageToPost(page, blocks) {
     notionPageId: page.id,
   };
 }
+
+/** Recall cards from a page's "Recall questions" section: a "Q: ..." item, its "A: ..." line nested under it or right after it. */
+export function recallQuestions(blocks) {
+  const cards = [];
+  const items = pickSections(blocks, ['Recall questions']).filter((b) => !b.type.startsWith('heading_'));
+  const text = (b) => plain(b[b.type]?.rich_text);
+  for (let i = 0; i < items.length; i++) {
+    const q = text(items[i]).match(/^Q:\s*(.+)/is);
+    if (!q) continue;
+    const nested = (items[i].children ?? []).map(text).find((t) => /^A:/i.test(t));
+    const next = items[i + 1] && /^A:/i.test(text(items[i + 1])) ? text(items[i + 1]) : undefined;
+    const answer = (nested ?? next ?? '').replace(/^A:\s*/i, '').trim();
+    cards.push({ front: q[1].trim(), back: answer, ref: items[i].id });
+  }
+  return cards;
+}
+
+export const pageMeta = (page) => ({ title: propText(page, 'Name'), author: propText(page, 'Author') });

@@ -1,0 +1,55 @@
+---
+import AdminShell from '../../../components/blog/AdminShell.astro';
+---
+<AdminShell title="Recall">
+  <p data-gate class="admin-status">Checking sign-in…</p>
+  <p data-signin hidden class="admin-status">Sign in on the <a data-admin-link href="../">blog admin</a> page first.</p>
+
+  <section data-view="recall" hidden>
+    <div class="admin-bar">
+      <h1 class="blog-title">Recall</h1>
+      <div class="actions"><a class="admin-button" data-admin-link href="../">Posts</a></div>
+    </div>
+    <p class="admin-status" data-status role="status"></p>
+
+    <article class="recall-card" data-card hidden>
+      <p class="admin-meta" data-card-book></p>
+      <p class="recall-kind" data-card-kind></p>
+      <div class="recall-front" data-card-front></div>
+      <div class="recall-back" data-card-back hidden></div>
+      <div class="actions recall-actions">
+        <button class="admin-button primary" type="button" data-reveal>Show answer</button>
+        <div class="recall-grades" data-grades hidden></div>
+      </div>
+    </article>
+
+    <details class="recall-add">
+      <summary>Add a card</summary>
+      <form class="admin-form" data-add>
+        <label>Book <input name="book" required list="recall-books" autocomplete="off" /></label>
+        <datalist id="recall-books" data-books></datalist>
+        <label>Question <textarea name="front" rows="2" required></textarea></label>
+        <label>Answer <textarea name="back" rows="3"></textarea></label>
+        <div class="actions"><button class="admin-button primary" type="submit">Add card</button></div>
+        <p class="admin-status" data-add-status role="status"></p>
+      </form>
+    </details>
+  </section>
+</AdminShell>
+
+<style is:global>
+  .recall-card { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--rule); border-radius: 4px; max-width: var(--measure); }
+  .recall-kind { margin-top: 0.25rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .recall-front { margin-top: 0.75rem; font-size: var(--step-1); font-weight: 700; line-height: 1.35; white-space: pre-wrap; }
+  .recall-back { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); white-space: pre-wrap; }
+  .recall-actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .recall-grades { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .recall-grades small { display: block; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+  .recall-add { margin-top: 2rem; max-width: var(--measure); }
+  .recall-add summary { cursor: pointer; font-weight: 700; }
+</style>
+
+<script>
+  import { initRecall } from '../../../scripts/blog/recall';
+  initRecall();
+</script>

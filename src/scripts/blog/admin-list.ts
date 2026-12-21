@@ -14,6 +14,7 @@ export async function initAdminList() {
   }
   $<HTMLAnchorElement>('[data-new]').href = adminUrl('edit');
   $<HTMLAnchorElement>('[data-analytics]').href = adminUrl('analytics');
+  $<HTMLAnchorElement>('[data-recall]').href = adminUrl('recall');
   $('[data-signout]').addEventListener('click', async () => {
     await supabase().auth.signOut();
     location.reload();

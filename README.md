@@ -115,6 +115,18 @@ npm test                         # converter tests
 
 `NOTION_TOKEN` is an internal integration token with read access to the Book Notes database (share the database with the integration in Notion). Keep the service role key local; it never goes in Vercel or the repo.
 
+### Recall (private spaced repetition)
+
+`blog.veermickey.com/admin/recall` (admin only) shows up to 10 cards due today: recall questions and Apple Books highlights. Reveal the answer, then grade Again, Hard, Good or Easy; each button shows when the card will come back (`src/lib/recall/schedule.ts`, a small SM-2 variant). Cards can also be added by hand on that page. Run `supabase/migrations/20261221000000_recall.sql` once to create the tables (admin-only by RLS).
+
+```sh
+npm run recall:import -- --notion --dry-run   # "Recall questions" (Q:/A: bullets) from every Notion book page
+npm run recall:import -- --notion
+npm run recall:import -- --apple-books        # highlights, run on the Mac that has the Apple Books library
+```
+
+Imports never reset a card's schedule, so rerun them whenever. Same env vars as `sync:books`.
+
 ## Engagement tracking (private)
 
 `src/scripts/track.ts` runs on every public page of veermickey.com and blog.veermickey.com. It sends page views, engaged time, max scroll depth, time each `section[id]` (or `[data-track]` element) is on screen, and clicks with their position into the Supabase table `analytics_events` (`supabase/migrations/20261124000000_analytics.sql`). It sets no tracking cookies (only a `notrack` opt-out cookie), stores no IP or user agent, and skips visitors with Do Not Track or Global Privacy Control, admin pages, iframes, and hosts other than the production ones.
