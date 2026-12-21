@@ -49,6 +49,7 @@ export const profile = {
     'https://unsplash.com/@veermickey',
     'https://www.npmjs.com/~veermshah',
     'https://pypi.org/user/veermshah/',
+    'https://huggingface.co/veermshah',
     'https://blog.veermshah.com',
   ],
   /** City and region only, kept the same as the resume, LinkedIn and GitHub. */
