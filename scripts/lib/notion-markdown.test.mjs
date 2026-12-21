@@ -64,3 +64,21 @@ test('pageToPost builds a draft book post', () => {
   assert.equal(post.excerpt, 'A boy survives the Pacific with a tiger.');
   assert.ok(post.content.startsWith('*by Yann Martel* · Rating: Loved it'));
 });
+
+import { recallQuestions } from './notion-markdown.mjs';
+
+test('recall questions with nested or following answers', () => {
+  const qa = [
+    block('heading_2', 'Recall questions'),
+    { ...block('bulleted_list_item', 'Q: Who is Richard Parker?'), id: 'b1', children: [block('bulleted_list_item', 'A: The tiger')] },
+    { ...block('bulleted_list_item', 'Q: Which story does Pi ask us to choose?'), id: 'b2' },
+    block('bulleted_list_item', 'A: The one with animals'),
+    { ...block('bulleted_list_item', 'Q: '), id: 'b3' },
+    block('heading_2', 'Other'),
+    { ...block('bulleted_list_item', 'Q: not this one'), id: 'b4' },
+  ];
+  assert.deepEqual(recallQuestions(qa), [
+    { front: 'Who is Richard Parker?', back: 'The tiger', ref: 'b1' },
+    { front: 'Which story does Pi ask us to choose?', back: 'The one with animals', ref: 'b2' },
+  ]);
+});
