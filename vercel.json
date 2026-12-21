@@ -5,6 +5,39 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "veermickey.com"
+        }
+      ],
+      "destination": "https://www.veermshah.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.veermickey.com"
+        }
+      ],
+      "destination": "https://www.veermshah.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.veermickey.com"
+        }
+      ],
+      "destination": "https://blog.veermshah.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/notes",
       "destination": "https://blog.veermshah.com/",
       "permanent": true,
