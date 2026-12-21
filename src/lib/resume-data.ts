@@ -1,6 +1,6 @@
 /**
  * One source of resume data, served three ways: /resume.json (JSON Resume), /resume.txt (what
- * `curl -L veermickey.com` prints) and the /mcp server that AI tools query. Built from src/data,
+ * `curl -L veermshah.com` prints) and the /mcp server that AI tools query. Built from src/data,
  * so it stays in step with the pages. No phone number or street address goes in here.
  */
 import { profile } from '../data/profile';
@@ -9,7 +9,7 @@ import { education, skills } from '../data/education';
 import { projects, type Project } from '../data/projects';
 import { hackathonWins } from '../data/hackathons';
 
-export const SITE_ORIGIN = 'https://www.veermickey.com';
+export const SITE_ORIGIN = 'https://www.veermshah.com';
 export const MCP_URL = `${SITE_ORIGIN}/mcp`;
 
 const abs = (path: string) => new URL(path, SITE_ORIGIN).href;
@@ -127,7 +127,7 @@ const wrap = (text: string, width = 76, indent = '') => {
 const bullet = (text: string) => wrap(text, 76, '    ').replace(/^ {4}/, '  - ');
 const heading = (title: string) => `\n${title.toUpperCase()}\n${'-'.repeat(title.length)}`;
 
-/** The plain-text resume `curl -L veermickey.com` prints. Fits an 80-column terminal. */
+/** The plain-text resume `curl -L veermshah.com` prints. Fits an 80-column terminal. */
 export const textResume = () => {
   const featured = projects.filter((p) => p.award || ['proofsnap', 'lumvar', 'cambrian', 'kaggle-agent', 'riff'].includes(p.slug)).slice(0, 8);
   return [
@@ -152,7 +152,7 @@ export const textResume = () => {
     ...skills.flatMap((s) => ['', `${s.label}`, wrap(s.items, 76, '  ')]),
     '',
     '-'.repeat(78),
-    '  Same data as JSON Resume:   curl -L veermickey.com/resume.json',
+    '  Same data as JSON Resume:   curl -L veermshah.com/resume.json',
     `  For AI tools (MCP server):  ${MCP_URL}`,
     `  Everything else:            ${abs('/')}`,
     '',

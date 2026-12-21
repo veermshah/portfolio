@@ -6,7 +6,7 @@ import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { optedOut } from './notrack';
 
-const HOSTS = ['www.veermickey.com', 'veermickey.com', 'blog.veermickey.com'];
+const HOSTS = ['www.veermshah.com', 'veermshah.com', 'blog.veermshah.com'];
 
 if (HOSTS.includes(location.hostname) && window === window.top && !location.pathname.includes('/admin') && !optedOut()) {
   inject({ mode: 'production' });

@@ -228,7 +228,7 @@ async function togglePublish() {
     if (await save('Unpublished', { status: 'draft' })) renderPreview();
     return;
   }
-  if (!confirm('Publish this post? It will be public on blog.veermickey.com.')) return;
+  if (!confirm('Publish this post? It will be public on blog.veermshah.com.')) return;
   await save('Published', { status: 'published', published_at: post?.published_at ?? new Date().toISOString() });
 }
 

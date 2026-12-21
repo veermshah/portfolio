@@ -1,5 +1,5 @@
 // Content negotiation for the home page, done in Vercel's routing table so it costs no function call:
-//   curl / wget / HTTPie / xh           -> /resume.txt   (try: curl -L veermickey.com)
+//   curl / wget / HTTPie / xh           -> /resume.txt   (try: curl -L veermshah.com)
 //   Accept: application/json (only)     -> /resume.json
 // Browsers and search engines never match, so they get the same HTML as before (no cloaking).
 // Like blog-host.mjs, this edits .vercel/output/config.json after the adapter writes it, because

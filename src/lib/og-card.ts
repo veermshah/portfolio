@@ -31,7 +31,7 @@ export async function renderOgCard(key: OgCard): Promise<Uint8Array> {
       ]),
       el('div', { display: 'flex', width: 1000, justifyContent: 'space-between', borderTopWidth: 2, borderTopStyle: 'solid', borderTopColor: '#262626', paddingTop: 30, fontSize: 28, color: '#f5f5f5' }, [
         el('div', { display: 'flex', color: '#a3a3a3' }, 'github.com/veermshah'),
-        el('div', { display: 'flex' }, 'veermickey.com'),
+        el('div', { display: 'flex' }, 'veermshah.com'),
       ]),
     ]),
     {

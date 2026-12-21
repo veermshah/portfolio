@@ -55,8 +55,8 @@ const ogHeight = Astro.props.ogImageHeight ?? (isSiteCard ? 630 : undefined);
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const showBlog = path.startsWith('/blog') || (await blogHasPosts());
-// Blog pages (served at the root of blog.veermickey.com) can't use root-relative links to the portfolio,
-// or crawlers resolve them against the blog host and find 404s (blog.veermickey.com/photography/ etc.).
+// Blog pages (served at the root of blog.veermshah.com) can't use root-relative links to the portfolio,
+// or crawlers resolve them against the blog host and find 404s (blog.veermshah.com/photography/ etc.).
 const mainOrigin = path.startsWith('/blog') ? new URL('/', Astro.site).origin : '';
 const site = (href: string) => (href.startsWith('/') ? mainOrigin + href : href);
 // One list for the bar on wide screens and the menu on phones, so both offer the same places.
@@ -66,7 +66,7 @@ const navItems = [
   { label: 'Hackathons', href: site('/hackathons/'), current: path.startsWith('/hackathons') },
   { label: 'Experience', href: site('/#experience') },
   { label: 'Photos', href: site('/photography/'), current: path.startsWith('/photography') },
-  ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermickey.com' }] : []),
+  ...(showBlog ? [{ label: 'Blog', href: 'https://blog.veermshah.com' }] : []),
   { label: 'Resume', href: site('/resume.pdf') },
 ];
 const barItems = navItems;

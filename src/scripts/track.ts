@@ -1,7 +1,7 @@
 // First-party engagement tracker. Private: events are insert-only for visitors and
 // readable only by the site owner. No tracking cookies, IPs or user agents; honors DNT/GPC.
 // Opt yourself out on a device by visiting any page with ?notrack=1 (?notrack=0 undoes it);
-// the opt-out is a localStorage flag plus a .veermickey.com cookie so it covers the blog too.
+// the opt-out is a localStorage flag plus a .veermshah.com cookie so it covers the blog too.
 // Signing in to the blog admin opts that browser out, and automated browsers (agents, Lighthouse,
 // crawlers) are never tracked, so the data is real visitors only.
 
@@ -9,7 +9,7 @@ import { optedOut } from './notrack';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL;
 const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-const HOSTS = ['www.veermickey.com', 'veermickey.com', 'blog.veermickey.com'];
+const HOSTS = ['www.veermshah.com', 'veermshah.com', 'blog.veermshah.com'];
 
 type Event = {
   type: 'pageview' | 'section' | 'scroll' | 'click' | 'outbound';
