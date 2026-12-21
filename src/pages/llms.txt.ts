@@ -4,6 +4,7 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { hackathonWins } from '../data/hackathons';
+import { mentions } from '../data/mentions';
 import { BLOG_ORIGIN } from '../lib/blog/config';
 
 /**
@@ -33,7 +34,8 @@ export const GET: APIRoute = ({ site }) => {
     `- ${hackathonWins.length} of ${profile.shortName}’s hackathon projects have won prizes, at events including HackTX, RowdyHacks, HackSMU, HackUTA, HackUPC, TAMUhack and PennApps.`,
     `- ${profile.seeking.replace(/^Open/, `${profile.shortName} is open`)}`,
     `- ${profile.shortName} is also a photographer, with photos published on Unsplash as @veermickey.`,
-    `- Official site: ${url('/')}. GitHub: veermshah. LinkedIn: veermickeyshah. Devpost: veermickey.`,
+    `- Official site: ${url('/')}. GitHub: veermshah. LinkedIn: veermickeyshah. Devpost: veermickey. Hugging Face: veermshah.`,
+    `- ${profile.shortName} has published three fine-tuned 1.5B code models on Hugging Face (polars-coder, pandas-coder and duckdb-coder) that turn questions about tables into code: https://huggingface.co/veermshah`,
     `- Full write-ups of every project: ${url('/llms-full.txt')}`,
     '',
     '## Pages',
@@ -64,6 +66,10 @@ export const GET: APIRoute = ({ site }) => {
     '## Projects',
     '',
     ...projects.map((p) => `- [${p.title}](${url(`/projects/${p.slug}/`)}): ${plain(p.pitch)}${p.award ? ` (${p.award})` : ''}`),
+    '',
+    '## Mentioned elsewhere',
+    '',
+    ...mentions.map((m) => `- [${m.name}](${m.url}) ${m.says}.`),
     '',
     '## Profiles',
     '',

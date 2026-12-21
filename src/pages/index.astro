@@ -14,6 +14,7 @@ import { projects } from '../data/projects';
 import { categoriesByProject } from '../data/project-categories';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { awardStrings, hackathonWins } from '../data/hackathons';
+import { mentions } from '../data/mentions';
 import { jsonLd } from '../lib/seo';
 import { getHeroFrames, HERO_SIZES, HERO_MOBILE_MEDIA } from '../lib/hero-photos';
 
@@ -116,6 +117,7 @@ const structuredData = {
         address: { '@type': 'PostalAddress', addressLocality: profile.locality.city, addressRegion: profile.locality.region, addressCountry: profile.locality.country },
       },
       sameAs: profile.sameAs,
+      subjectOf: mentions.map((m) => ({ '@type': 'WebPage', name: m.name, url: m.url })),
     },
     { '@type': 'CollegeOrUniversity', '@id': `${siteUrl}#utd`, name: 'University of Texas at Dallas', url: 'https://www.utdallas.edu' },
     { '@type': 'Organization', '@id': `${siteUrl}#mlh`, name: 'Major League Hacking', alternateName: 'MLH', url: 'https://mlh.io' },
