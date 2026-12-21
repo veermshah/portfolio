@@ -5,9 +5,9 @@ import blogHost from './integrations/blog-host.mjs';
 import agentRoutes from './integrations/agent-routes.mjs';
 
 // Canonical origin used for the sitemap, canonical links and the OG image URL.
-// Vercel redirects the apex veermickey.com to www, so www is canonical.
-export const SITE = process.env.SITE_URL ?? 'https://www.veermickey.com';
-export const BLOG_HOST = process.env.BLOG_HOST ?? 'blog.veermickey.com';
+// Vercel redirects the apex veermshah.com to www, so www is canonical.
+export const SITE = process.env.SITE_URL ?? 'https://www.veermshah.com';
+export const BLOG_HOST = process.env.BLOG_HOST ?? 'blog.veermshah.com';
 
 export default defineConfig({
   site: SITE,
@@ -26,7 +26,7 @@ export default defineConfig({
         }
         return item;
       },
-    }), blogHost({ host: BLOG_HOST, mainHosts: ['veermickey.com', 'www.veermickey.com'], aliasHosts: ['portfolio-wheat-xi-reyo27zre0.vercel.app'], canonicalOrigin: SITE.replace(/\/$/, '') }), agentRoutes({ blogHost: BLOG_HOST })],
+    }), blogHost({ host: BLOG_HOST, mainHosts: ['veermshah.com', 'www.veermshah.com'], aliasHosts: ['portfolio-wheat-xi-reyo27zre0.vercel.app'], canonicalOrigin: SITE.replace(/\/$/, '') }), agentRoutes({ blogHost: BLOG_HOST })],
   image: {
     responsiveStyles: false,
   },

@@ -1,17 +1,17 @@
 // Tells IndexNow (Bing, Yandex, Seznam, Naver and others) that the pages in the sitemap changed.
 //
-//   npm run indexnow             submit every URL in the live sitemap of www.veermickey.com
+//   npm run indexnow             submit every URL in the live sitemap of www.veermshah.com
 //   npm run indexnow -- --local  read the URLs from dist/ instead (run `npm run build` first)
 //   npm run indexnow -- --dry-run  list the URLs without submitting
 //
-// The key is public by design: IndexNow checks that https://www.veermickey.com/<key>.txt holds it.
+// The key is public by design: IndexNow checks that https://www.veermshah.com/<key>.txt holds it.
 // It lives in public/<key>.txt; to rotate it, replace that file with a new 32-character hex name and content.
 
 import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ORIGIN = 'https://www.veermickey.com';
+const ORIGIN = 'https://www.veermshah.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const local = process.argv.includes('--local');
 const dryRun = process.argv.includes('--dry-run');

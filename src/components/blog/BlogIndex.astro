@@ -27,7 +27,7 @@ const description = section?.description ?? (tag ? `Posts by Veer Mickey Shah ta
 const canonical = canonicalFor(section ? `/${section.path}` : tag ? `/tags/${encodeURIComponent(tag)}` : '/');
 ---
 <Base title={title} description={description} canonical={canonical} sitemap="/sitemap.xml" noindex={Boolean(tag)} ogImage={`${BLOG_ORIGIN}/og.png`} ogImageAlt="Veer Mickey Shah">
-  <BackLink href={section ? `${base}/` : 'https://www.veermickey.com/'} label={section ? 'All posts' : 'Veer Mickey Shah'} />
+  <BackLink href={section ? `${base}/` : 'https://www.veermshah.com/'} label={section ? 'All posts' : 'Veer Mickey Shah'} />
   <h1 class="blog-title">{section?.heading ?? 'Blog'}</h1>
   {section && <p class="blog-lede">{section.description}</p>}
   {tag && <p class="blog-filter">Posts tagged <strong>{tag}</strong> · <a href={`${base}/`}>All posts</a></p>}

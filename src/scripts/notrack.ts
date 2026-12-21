@@ -1,8 +1,8 @@
 // Who the first-party tracker leaves out. Shared by the tracker and the blog admin.
 
-const COOKIE_DOMAIN = () => (location.hostname.endsWith('veermickey.com') ? '; domain=.veermickey.com' : '');
+const COOKIE_DOMAIN = () => (location.hostname.endsWith('veermshah.com') ? '; domain=.veermshah.com' : '');
 
-/** Marks this browser as opted out for a year: a localStorage flag plus a .veermickey.com cookie so it covers the blog too. */
+/** Marks this browser as opted out for a year: a localStorage flag plus a .veermshah.com cookie so it covers the blog too. */
 export function setOptOut() {
   try {
     localStorage.setItem('notrack', '1');

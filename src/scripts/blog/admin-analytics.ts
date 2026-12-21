@@ -18,7 +18,7 @@ type Row = {
 };
 
 const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel)!;
-const SITE_HOSTS = ['www.veermickey.com', 'blog.veermickey.com'];
+const SITE_HOSTS = ['www.veermshah.com', 'blog.veermshah.com', 'www.veermickey.com', 'blog.veermickey.com'];
 // A page visit can report scroll/engaged more than once; scroll keeps the max, engaged is summed.
 const perVisit = (rs: Row[], combine: (a: number, b: number) => number) => {
   const by = new Map<string, number>();
@@ -28,7 +28,7 @@ const perVisit = (rs: Row[], combine: (a: number, b: number) => number) => {
   }
   return [...by.values()];
 };
-const page = (r: Row) => `${r.host.replace(/^veermickey\.com$/, 'www.veermickey.com')}${r.path}`;
+const page = (r: Row) => `${r.host.replace(/^veermshah\.com$/, 'www.veermshah.com').replace(/^veermickey\.com$/, 'www.veermickey.com')}${r.path}`;
 const secs = (ms: number) => (ms >= 60000 ? `${(ms / 60000).toFixed(1)} min` : `${(ms / 1000).toFixed(1)} s`);
 const median = (a: number[]) => (a.length ? [...a].sort((p, q) => p - q)[Math.floor(a.length / 2)] : 0);
 const WIDTH: Record<string, number> = { desktop: 1280, tablet: 820, mobile: 390 };
@@ -187,7 +187,7 @@ function drawHeatmap() {
 
   const pageUrl = new URL(`https://${selected}`);
   if (!SITE_HOSTS.includes(pageUrl.hostname)) {
-    meta.textContent = '· not a veermickey.com page';
+    meta.textContent = '· not a veermshah.com page';
     return;
   }
   pageUrl.searchParams.set('notrack', '1');

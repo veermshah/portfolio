@@ -6,56 +6,56 @@
   "redirects": [
     {
       "source": "/notes",
-      "destination": "https://blog.veermickey.com/",
+      "destination": "https://blog.veermshah.com/",
       "permanent": true,
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
     {
       "source": "/notes/",
-      "destination": "https://blog.veermickey.com/",
+      "destination": "https://blog.veermshah.com/",
       "permanent": true,
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
     {
       "source": "/notes/:path+",
-      "destination": "https://blog.veermickey.com/",
+      "destination": "https://blog.veermshah.com/",
       "permanent": true,
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
     {
       "source": "/notes/:path+/",
-      "destination": "https://blog.veermickey.com/",
+      "destination": "https://blog.veermshah.com/",
       "permanent": true,
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
     {
       "source": "/rss.xml",
-      "destination": "https://blog.veermickey.com/rss.xml",
+      "destination": "https://blog.veermshah.com/rss.xml",
       "permanent": true,
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
@@ -136,7 +136,7 @@
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     }
@@ -194,7 +194,7 @@
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     },
@@ -204,7 +204,7 @@
       "missing": [
         {
           "type": "host",
-          "value": "blog.veermickey.com"
+          "value": "blog.veermshah.com"
         }
       ]
     }

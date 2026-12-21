@@ -74,7 +74,7 @@ The canonical origin (sitemap, canonical links, OG image URL) is `SITE` in `astr
 
 ## Domain
 
-The site is served at `https://www.veermickey.com`; the apex `veermickey.com` redirects to www (308). The blog is on `blog.veermickey.com` in the same Vercel project. Three older project sites that used to live at `veermickey.com/<repo>/` on GitHub Pages are redirected by `vercel.json` to `https://veermshah.github.io/<repo>/`:
+The site is served at `https://www.veermshah.com`; the apex `veermshah.com` redirects to www (308). The blog is on `blog.veermshah.com` in the same Vercel project. Three older project sites that used to live at `veermshah.com/<repo>/` on GitHub Pages are redirected by `vercel.json` to `https://veermshah.github.io/<repo>/`:
 
 - `/dishbrain-playground/*`
 - `/wetware-emulator/*`
@@ -82,7 +82,7 @@ The site is served at `https://www.veermickey.com`; the apex `veermickey.com` re
 
 ## Featured projects
 
-Writing lives on the blog at blog.veermickey.com, which has its own feed at `https://blog.veermickey.com/rss.xml`. The old `/notes` pages and the old `/rss.xml` feed on the main site redirect there (see `vercel.json`). `/llms.txt`, a plain-text summary of the site for language models, is generated from `src/data` at build time.
+Writing lives on the blog at blog.veermshah.com, which has its own feed at `https://blog.veermshah.com/rss.xml`. The old `/notes` pages and the old `/rss.xml` feed on the main site redirect there (see `vercel.json`). `/llms.txt`, a plain-text summary of the site for language models, is generated from `src/data` at build time.
 
 The `featured` list in `src/pages/index.astro` selects the home-page highlights (currently five). The contact button uses the Email link in `src/data/profile.ts`.
 
@@ -100,7 +100,7 @@ Drop a square photo at `src/assets/portrait.jpg` (or `.png`, `.webp`) and a smal
 
 ## Blog sections: Books and Travel
 
-`blog.veermickey.com/books` and `/travel` list published posts tagged `books` and `travel`. They are defined in `SECTIONS` in `src/lib/blog/config.ts`. A section's link (on the blog index) and its sitemap entry appear once it has a published post. Both slugs are reserved; run `supabase/migrations/20261220000000_blog_sections.sql` once so the database enforces it too.
+`blog.veermshah.com/books` and `/travel` list published posts tagged `books` and `travel`. They are defined in `SECTIONS` in `src/lib/blog/config.ts`. A section's link (on the blog index) and its sitemap entry appear once it has a published post. Both slugs are reserved; run `supabase/migrations/20261220000000_blog_sections.sql` once so the database enforces it too.
 
 ### Book notes from Notion
 
@@ -117,7 +117,7 @@ npm test                         # converter tests
 
 ### Recall (private spaced repetition)
 
-`blog.veermickey.com/admin/recall` (admin only) shows up to 10 cards due today: recall questions and Apple Books highlights. Reveal the answer, then grade Again, Hard, Good or Easy; each button shows when the card will come back (`src/lib/recall/schedule.ts`, a small SM-2 variant). Cards can also be added by hand on that page. Run `supabase/migrations/20261221000000_recall.sql` once to create the tables (admin-only by RLS).
+`blog.veermshah.com/admin/recall` (admin only) shows up to 10 cards due today: recall questions and Apple Books highlights. Reveal the answer, then grade Again, Hard, Good or Easy; each button shows when the card will come back (`src/lib/recall/schedule.ts`, a small SM-2 variant). Cards can also be added by hand on that page. Run `supabase/migrations/20261221000000_recall.sql` once to create the tables (admin-only by RLS).
 
 ```sh
 npm run recall:import -- --notion --dry-run   # "Recall questions" (Q:/A: bullets) from every Notion book page
@@ -129,11 +129,11 @@ Imports never reset a card's schedule, so rerun them whenever. Same env vars as 
 
 ## Engagement tracking (private)
 
-`src/scripts/track.ts` runs on every public page of veermickey.com and blog.veermickey.com. It sends page views, engaged time, max scroll depth, time each `section[id]` (or `[data-track]` element) is on screen, and clicks with their position into the Supabase table `analytics_events` (`supabase/migrations/20261124000000_analytics.sql`). It sets no tracking cookies (only a `notrack` opt-out cookie), stores no IP or user agent, and skips visitors with Do Not Track or Global Privacy Control, admin pages, iframes, and hosts other than the production ones.
+`src/scripts/track.ts` runs on every public page of veermshah.com and blog.veermshah.com. It sends page views, engaged time, max scroll depth, time each `section[id]` (or `[data-track]` element) is on screen, and clicks with their position into the Supabase table `analytics_events` (`supabase/migrations/20261124000000_analytics.sql`). It sets no tracking cookies (only a `notrack` opt-out cookie), stores no IP or user agent, and skips visitors with Do Not Track or Global Privacy Control, admin pages, iframes, and hosts other than the production ones.
 
 Visitors can only insert. Only the blog admin can read:
 
-- **Dashboard:** https://blog.veermickey.com/admin/analytics (sign in on `/admin` first). Tables for pages, sections, clicks, outbound links, referrers and devices, plus a click heatmap and scroll-reach bar per page and device.
+- **Dashboard:** https://blog.veermshah.com/admin/analytics (sign in on `/admin` first). Tables for pages, sections, clicks, outbound links, referrers and devices, plus a click heatmap and scroll-reach bar per page and device.
 - **Agents / CLI:** `SUPABASE_ACCESS_TOKEN=... npm run analytics -- 7` prints the same report for the last 7 days; `npm run analytics -- --sql "select ..."` runs any query. The views `analytics_daily`, `analytics_sections` and `analytics_clicks` hold common rollups.
 - **Exclude your own visits:** open any page once with `?notrack=1` on each device (`?notrack=0` undoes it).
 
