@@ -15,11 +15,11 @@ export const education = [
 ];
 
 export const skills = [
-  { label: 'Languages', items: 'Python, Java, Go, TypeScript, JavaScript, C++, C, SQL, Rust, Dart' },
-  { label: 'Cloud', items: 'AWS (Lambda, ECS Fargate, DynamoDB, S3, RDS, SQS, EventBridge, API Gateway, OpenSearch, CDK, CloudFormation, KMS, IAM, CloudWatch), GCP, Azure, Docker, Kubernetes, Terraform, Jenkins, Ansible' },
-  { label: 'Backend & data', items: 'PostgreSQL, MySQL, MongoDB, Redis, Kafka, Flask, Node.js, REST, WebSockets, distributed systems' },
-  { label: 'Frontend', items: 'React, Next.js, Svelte, React Native, Flutter' },
-  { label: 'AI / ML', items: 'PyTorch, TensorFlow, scikit-learn, pandas, NumPy, Spark, Hugging Face, LangChain, LangGraph, RAG, embeddings, FAISS, HNSW, vector search, fine-tuning, Ollama' },
+  { label: 'Languages', items: 'Python, Java, Go, TypeScript, JavaScript, C++, Rust, Swift, SQL' },
+  { label: 'Cloud', items: 'AWS (Lambda, ECS Fargate, DynamoDB, S3, RDS, SQS, EventBridge, API Gateway, OpenSearch, CDK, CloudFormation, KMS, IAM, CloudWatch), Docker, Jenkins, GitHub Actions, Ansible, Linux' },
+  { label: 'Backend & data', items: 'PostgreSQL, Redis, Flask, FastAPI, Node.js, REST, WebSockets, MCP, distributed systems' },
+  { label: 'Web & mobile', items: 'React, Next.js, React Native, Expo, SwiftUI' },
+  { label: 'AI / ML', items: 'PyTorch, scikit-learn, pandas, NumPy, Hugging Face, LLM agents, RAG, embeddings, FAISS, HNSW, vector search, fine-tuning, Ollama' },
   { label: 'Certifications', items: 'AWS Certified Cloud Practitioner; Stanford Advanced Learning Algorithms and Unsupervised Learning' },
 ];
 
@@ -30,7 +30,8 @@ export const knowsAbout = [
   'Go',
   'TypeScript',
   'AWS',
-  'Kubernetes',
+  'C++',
+  'Rust',
   'Distributed systems',
   'PostgreSQL',
   'React',

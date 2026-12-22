@@ -116,7 +116,8 @@ const [lead, ...rest] = frames;
     width: 100%;
     max-width: calc(var(--wide) + 2 * var(--gutter));
     margin: 0 auto;
-    padding: 0 var(--gutter) clamp(1.5rem, 1rem + 2vw, 3rem);
+    /* The top padding keeps the name clear of the header when the text fills a short screen. */
+    padding: calc(var(--header-h) + 0.5rem) var(--gutter) clamp(1.5rem, 1rem + 2vw, 3rem);
     display: grid;
     gap: 1.25rem;
   }
@@ -129,6 +130,10 @@ const [lead, ...rest] = frames;
   .hero :global(.button.is-primary) { background: var(--hero-ink); border-color: var(--hero-ink); color: var(--hero-on-ink); }
   .hero :global(.button.is-primary::before) { background: var(--hero-on-ink); }
   .hero :global(.button.is-primary:hover) { color: var(--hero-ink); }
+  /* The second button: a white outline over the photo that fills on hover. */
+  .hero :global(.button.is-outline) { background: rgb(0 0 0 / 0.35); border-color: var(--hero-ink); color: var(--hero-ink); }
+  .hero :global(.button.is-outline::before) { background: var(--hero-ink); }
+  .hero :global(.button.is-outline:hover) { color: var(--hero-on-ink); }
   .hero :global(a:focus-visible), .hero :global(.button:focus-visible) { outline-color: var(--hero-ink); }
 
   .hero-credit {

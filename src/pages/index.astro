@@ -125,7 +125,7 @@ const structuredData = {
 };
 ---
 
-<Base title={`${profile.name} (${profile.shortName}), software engineer`} description={profile.description} wide>
+<Base title={`${profile.name} (${profile.shortName}), software engineer, UT Dallas`} description={profile.description} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   {profile.sameAs.map((href) => <link slot="head" rel="me" href={href} />)}
   <link slot="head" rel="preload" as="image" href={heroLead.mobileSrc} imagesrcset={heroLead.mobileSrcset} imagesizes="100vw" media={HERO_MOBILE_MEDIA} fetchpriority="high" />
@@ -134,7 +134,7 @@ const structuredData = {
     <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1"><span>Veer</span> <span>Mickey Shah</span></h1>
     <p class="tagline" data-reveal style="--reveal-i: 2">{profile.tagline}</p>
     <p class="tagline seeking" data-reveal style="--reveal-i: 3">{profile.seeking}</p>
-    <div slot="actions" class="hero-actions"><ContactButton icon={false} /></div>
+    <div slot="actions" class="hero-actions"><ContactButton icon={false} /><a class="button is-outline" href="/resume.pdf">Resume</a></div>
   </Hero>
 
   <section id="about" class="about" aria-labelledby="about-heading">
@@ -324,6 +324,7 @@ const structuredData = {
     letter-spacing: -0.04em;
     text-shadow: 0 2px 30px rgb(0 0 0 / 0.3);
   }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .display span { display: block; }
   .tagline.seeking { margin-top: 0.35rem; font-weight: 700; }
   .tagline { margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem); max-width: 48rem; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3125rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 12px rgb(0 0 0 / 0.4); text-wrap: pretty; }

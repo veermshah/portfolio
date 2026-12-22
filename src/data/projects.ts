@@ -97,6 +97,28 @@ export const projects: Project[] = [
     images: [{ file: 'demo-loop.webp', alt: 'Riff with its Late Night Tape demo loop open at 84 BPM in A minor, with drum, bass, Rhodes and melody tracks and the Claude composer panel', caption: 'The demo loop, ready to remix' }, { file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
   },
   {
+    slug: 'agent-job-tracker-mcp',
+    title: 'Agent Job Tracker MCP',
+    pitch: 'A self-hosted MCP server that lets several AI agents share one job search: each claims a posting before working on it, and every change keeps its evidence.',
+    role: { kind: 'Solo' },
+    stack: ['TypeScript', 'Next.js', 'MCP', 'PostgreSQL', 'Drizzle', 'OAuth 2.1', 'Vercel'],
+    code: 'https://github.com/veermshah/agent-job-tracker-mcp',
+    extra: [{ label: 'Design notes', href: 'https://github.com/veermshah/agent-job-tracker-mcp/blob/main/docs/design.md' }],
+    problem:
+      'When more than one AI agent helps with a job search, two of them can work on the same posting, and nobody can tell later why a record changed. I wanted one place that all of them write to, with rules the server enforces.',
+    built: [
+      'One MCP endpoint with 17 tools. Agents sign in over OAuth 2.1 or with a hashed personal API key, and a read-only key never sees the write tools.',
+      'Neon’s HTTP driver has no interactive transactions, so claims rely on unique indexes, dedupe keys and upserts. Stale claims expire, and per-company caps are enforced in the same insert.',
+      'Applications have an append-only timeline. A stage inferred from email only moves forward and carries the message and confidence behind it; uncertain emails go to a review queue. Mail access is read-only, and follow-ups come back as drafts.',
+      'A poller reads public job boards (Greenhouse, Lever, Ashby, Workday and others) every 15 minutes, most overdue first. Anything the server fetches for an agent goes through an SSRF guard. A private Kanban board shows me the same data.',
+    ],
+    results: [
+      '376 tests run against an in-process Postgres (PGlite) with a fake Gmail, so they need no network or secrets.',
+      'Open source under MIT. Each person hosts their own copy.',
+    ],
+    images: [{ file: 'architecture.png', alt: 'Architecture: AI agents and a private board write to one Next.js server on Vercel, which stores claims, events and postings in Neon Postgres and reads job boards and Gmail', caption: 'How the pieces fit together' }],
+  },
+  {
   "slug": "fog-map",
   "title": "Fog Map",
   "pitch": "Compare interpretations of a spec and rank the decisions that need clarification.",
@@ -273,13 +295,13 @@ export const projects: Project[] = [
       'Contexts are linear values. Every operation (append, generate, fork, splice, speculate, drop) consumes its context, so leaks, use-after-free and ambiguous edits are compile errors.',
       'A static planner, written as an abstract interpreter over paged KV segments, proves upper bounds on peak KV bytes, prefill and decode tokens, context length and splice re-prefill cost. `@budget(kv = 2GiB, prefill = 12000)` is a compile-time contract.',
       'Precision types carry a proven error bound through quantization, matmul and activations across FP8, INT8, MXFP4 and NVFP4, so `@accuracy(rel <= 0.25)` is also checked at compile time.',
-      'A six-crate Rust workspace: parser and diagnostics, bit-exact quantization simulators, type checker, planner, a runtime with a simulated engine and an OpenAI-compatible HTTP engine, and the `lumvar` CLI (`check`, `plan`, `run`, `audit`, `explain`).',
+      'A Rust workspace of seven crates and about 16,000 lines: parser and diagnostics, bit-exact quantization simulators, type checker, planner, a runtime with a simulated engine and an OpenAI-compatible HTTP engine, a WebAssembly build, and the `lumvar` CLI (`check`, `plan`, `run`, `audit`, `explain`).',
     ],
     results: [
-      'v0.1.0 released with binaries for macOS (arm64, x64), Windows (x64, MSI) and Linux (x64, arm64), plus shell and PowerShell installers.',
-      'The test suite includes soundness property tests for the planner and error-bound algebra, and every program in the docs is compiled in CI.',
+      'On npm and PyPI (`npx lumvar init` starts a project), with binaries for macOS (arm64, x64), Windows (x64) and Linux (x64, arm64).',
+      '150 tests run in CI. They include soundness property tests for the planner and error-bound algebra, and every program in the docs is compiled in CI.',
     ],
-    images: [{ file: 'site.webp', alt: 'The Lumvar documentation site home page', caption: 'Docs and downloads at lumvar.veermickey.com' }],
+    images: [{ file: 'compile-error.png', alt: 'Terminal output of lumvar check: error L0400, the body of a send_email call may be controlled by untrusted data, with the path from read_email through the model’s reply', caption: 'lumvar check refusing to compile an agent that emails a reply it drafted from an untrusted message' }],
   },
   {
     slug: 'wander',

@@ -11,25 +11,25 @@ export const profile = {
   /** One line under the name on the home page. */
   bio: 'I’m a master’s student at UT Dallas studying intelligent systems. I’ve built cloud and AI systems as an intern at Capital One and Fidelity. I love competing in and organizing hackathons, and I coach events for MLH.',
   /** The line under the name in the home hero. */
-  tagline: 'Software engineer. MS CS at UT Dallas. Builds at hackathons, runs them too.',
+  tagline: 'Software engineer, MS CS at UT Dallas. Interned at Capital One and Fidelity. Builds at hackathons, runs them too.',
   /** What roles I'm looking for, shown under the tagline and in structured data. */
-  seeking: 'Open to new grad software and ML engineering roles for 2027.',
+  seeking: 'Open to new grad software and ML engineering roles from June 2027.',
   /** The big sentence and the short facts in the home About block. */
   about: {
     lead: 'I build software, mostly at the edges of AI, systems and hardware, and I help run the hackathons where a lot of it starts.',
     facts: [
-      { label: 'Now', value: 'MS Computer Science, Intelligent Systems, UT Dallas' },
+      { label: 'Now', value: 'MS Computer Science, Intelligent Systems, UT Dallas, graduating May 2027' },
       { label: 'Before', value: 'Software engineering intern at Capital One and Fidelity' },
       { label: 'Also', value: 'Coach for Major League Hacking, HackUTD Director (2026)' },
       { label: 'Based in', value: 'Dallas, Texas' },
-      { label: 'Looking for', value: 'New grad software and ML engineering roles, 2027' },
+      { label: 'Looking for', value: 'New grad software and ML engineering roles, starting June 2027' },
     ],
   },
   /** Other names people search for; used in structured data and the home page title. */
   alternateNames: ['Veer Shah', 'Veer M. Shah', 'Veer Mickey'],
   /** Used for <meta name="description"> on the home page. */
   description:
-    'Veer Mickey Shah (Veer Shah): software engineer, UT Dallas computer science master’s student and MLH Coach who loves competing in and organizing hackathons.',
+    'Veer Mickey Shah (Veer Shah) is a software engineer and UT Dallas master’s student graduating in May 2027, with internships at Capital One and Fidelity.',
   links: [
     { label: 'GitHub', href: 'https://github.com/veermshah' },
     { label: 'Devpost', href: 'https://devpost.com/veermickey' },
