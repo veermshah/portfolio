@@ -80,6 +80,10 @@ The site is served at `https://www.veermshah.com`; the apex `veermshah.com` redi
 - `/wetware-emulator/*`
 - `/jev-calibration-lab/*`
 
+### Profile short links
+
+`vercel.json` also sends short paths to my profiles, with or without a trailing slash: `/github`, `/linkedin`, `/devpost`, `/unsplash`, `/huggingface`, `/npm` and `/pypi`. They are temporary redirects (307), so a profile URL can change without browsers holding on to the old one. If one changes, update it in `vercel.json` and `src/data/profile.ts`. `/blog` already goes to the blog (`integrations/blog-host.mjs`).
+
 ## Featured projects
 
 Writing lives on the blog at blog.veermshah.com, which has its own feed at `https://blog.veermshah.com/rss.xml`. The old `/notes` pages and the old `/rss.xml` feed on the main site redirect there (see `vercel.json`). `/llms.txt`, a plain-text summary of the site for language models, is generated from `src/data` at build time.

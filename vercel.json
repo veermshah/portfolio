@@ -93,6 +93,160 @@
       ]
     },
     {
+      "source": "/github",
+      "destination": "https://github.com/veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/github/",
+      "destination": "https://github.com/veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/veermickeyshah/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/linkedin/",
+      "destination": "https://www.linkedin.com/in/veermickeyshah/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/devpost",
+      "destination": "https://devpost.com/veermickey",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/devpost/",
+      "destination": "https://devpost.com/veermickey",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/unsplash",
+      "destination": "https://unsplash.com/@veermickey",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/unsplash/",
+      "destination": "https://unsplash.com/@veermickey",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/huggingface",
+      "destination": "https://huggingface.co/veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/huggingface/",
+      "destination": "https://huggingface.co/veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/npm",
+      "destination": "https://www.npmjs.com/~veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/npm/",
+      "destination": "https://www.npmjs.com/~veermshah",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/pypi",
+      "destination": "https://pypi.org/user/veermshah/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
+      "source": "/pypi/",
+      "destination": "https://pypi.org/user/veermshah/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.veermshah.com"
+        }
+      ]
+    },
+    {
       "source": "/dishbrain-playground",
       "destination": "https://veermshah.github.io/dishbrain-playground/",
       "permanent": false
