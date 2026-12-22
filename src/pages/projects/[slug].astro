@@ -8,7 +8,7 @@ import { projects, type Project } from '../../data/projects';
 import { roleSummary, myPart } from '../../lib/format';
 import { categoriesByProject } from '../../data/project-categories';
 import { winBySlug } from '../../data/hackathons';
-import { breadcrumbs, jsonLd, metaDescription, personRef, projectDescriptions, projectTitle, schemaIds } from '../../lib/seo';
+import { breadcrumbs, jsonLd, languagesIn, metaDescription, personRef, projectDescriptions, projectTitle, schemaIds } from '../../lib/seo';
 
 export const getStaticPaths = (() =>
   projects.map((project, i) => ({
@@ -76,6 +76,8 @@ const og = lead
 const pageUrl = new URL(`/projects/${p.slug}/`, Astro.site).href;
 const ogImageUrl = new URL(og?.src ?? '/og.png', Astro.site).href;
 const ids = schemaIds(Astro.site);
+const year = winBySlug(p.slug)?.year ?? p.year;
+const languages = languagesIn(p.stack);
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -97,6 +99,8 @@ const structuredData = {
       description: stripped(p.pitch),
       url: pageUrl,
       ...(p.code && !p.codePrivate && p.code.startsWith('https://') ? { codeRepository: p.code } : {}),
+      ...(year ? { dateCreated: String(year) } : {}),
+      ...(languages.length ? { programmingLanguage: languages } : {}),
       keywords: p.stack.join(', '),
       image: ogImageUrl,
       author: personRef(Astro.site),
@@ -143,6 +147,12 @@ const structuredData = {
             <dt>Role</dt>
             <dd>{roleSummary(p)}{myPart(p) && `. My part: ${myPart(p)}.`}</dd>
           </div>
+          {year && (
+            <div>
+              <dt>Year</dt>
+              <dd>{year}</dd>
+            </div>
+          )}
           <div>
             <dt>Stack</dt>
             <dd>{p.stack.join(', ')}</dd>

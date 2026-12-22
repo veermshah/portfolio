@@ -1,6 +1,8 @@
 /** Helpers for page titles, meta descriptions and JSON-LD structured data. */
 
 const BRAND = 'Veer Mickey Shah';
+/** Project titles end in the short name: it is what people search for, and it leaves room to say what the project is. */
+const TITLE_BRAND = 'Veer Shah';
 
 /** Stable @id values shared by the home page graph and every other page. */
 export const schemaIds = (site: URL | string | undefined) => {
@@ -38,6 +40,10 @@ export const clip = (text: string, max: number) => {
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:(–-]+$/, '')}…`;
 };
 
+/** Stack entries that are languages, for `programmingLanguage` in structured data. */
+const LANGUAGES = new Set(['C++', 'C++20', 'Go', 'Java', 'JavaScript', 'Kotlin', 'Lean 4', 'Python', 'Rust', 'Solidity', 'Swift', 'TypeScript']);
+export const languagesIn = (stack: string[]) => stack.filter((s) => LANGUAGES.has(s));
+
 /**
  * A meta description of roughly 110 to 160 characters built from real copy:
  * whole sentences from the parts in order, or a clipped run of them when whole sentences fall short.
@@ -59,27 +65,28 @@ export const metaDescription = (parts: (string | undefined)[], min = 110, max = 
  * New projects work without an entry: projectTitle() falls back to the pitch's first clause.
  */
 export const projectTitlePhrases: Record<string, string> = {
-  'agent-job-tracker-mcp': 'Shared by agents',
-  'fog-map': 'Ranking unclear spec decisions',
-  'popup-optimizer': 'Civic stops in Dallas',
-  'statebench-harness': 'State tracking',
-  lumvar: 'Language for LLM programs',
+  'agent-job-tracker-mcp': 'Shared by AI agents',
+  'fog-map': 'Finds unclear decisions in a spec',
+  'popup-optimizer': 'Civic-service stops in Dallas',
+  'statebench-harness': 'LLM state tracking',
+  'dynaflow-orchestrator': 'Agent coordination',
+  lumvar: 'Programming language for AI agents',
   wander: 'Indoor navigation for the blind',
-  cambrian: 'Self-evolving DeFi agent swarm',
+  cambrian: 'Self-evolving DeFi trading agents',
   'kaggle-agent': 'Autonomous Kaggle agent',
-  'dishbrain-playground': 'Neurons play Pong',
-  'jev-calibration-lab': 'Calibration testing',
+  'dishbrain-playground': 'Spiking neurons play Pong',
+  'jev-calibration-lab': 'Model calibration benchmark',
   'organoid-reservoir': 'Reservoir computing',
   destina: 'Party game with Vision Pro',
   habla: 'Spanish tutor you talk to',
-  'hack-stash': 'San Antonio getaway game',
+  'hack-stash': 'Hand-steered getaway game',
   'hack-odds': 'Hackathon prediction market',
   moneyplant: 'Black-Litterman robo-advisor',
   'jev-support-desk': 'Support ticket routing',
   whatdoesdafoxsay: 'Dyslexia reading helper',
   'charity-clarity': 'Solana donation tracker',
   aerovision: 'Gesture-driven rover',
-  proofsnap: 'Checks handwritten proofs',
+  proofsnap: 'Lean 4 checks for handwritten proofs',
   riff: 'AI music studio in the browser',
   firelens: 'Wildfire damage assessment',
   quantumloans: 'Crypto-backed lending',
@@ -102,12 +109,12 @@ export const projectDescriptions: Record<string, string> = {
 };
 
 /**
- * "<Title>: <short phrase> | Veer Mickey Shah". The phrase comes from projectTitlePhrases, or else the
+ * "<Title>: <short phrase> | Veer Shah". The phrase comes from projectTitlePhrases, or else the
  * pitch's first clause, cut only at a comma or before a connecting word so it still reads as a phrase.
- * Falls back to "<Title> | Veer Mickey Shah" when nothing fits within `max` characters.
+ * Falls back to "<Title> | Veer Shah" when nothing fits within `max` characters.
  */
 export const projectTitle = (slug: string, title: string, pitch: string, max = 60) => {
-  const suffix = ` | ${BRAND}`;
+  const suffix = ` | ${TITLE_BRAND}`;
   const curated = projectTitlePhrases[slug];
   if (curated) return `${title}: ${curated}${suffix}`.length <= max ? `${title}: ${curated}${suffix}` : `${title}${suffix}`;
   const room = max - title.length - 2 - suffix.length;

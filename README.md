@@ -35,6 +35,7 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ho
 | `slug` | URL of the write-up: `/projects/<slug>/` |
 | `title`, `pitch` | name and one line for the home page |
 | `award` | optional badge, e.g. `1st Place, HackFin` |
+| `year` | optional year the project started; hackathon wins take it from `hackathons.ts` |
 | `context` | optional hackathon or course name |
 | `role` | `{ kind: 'Solo' }` or `{ kind: 'Team', size, mine }`, where `mine` is what I did |
 | `stack` | tags |

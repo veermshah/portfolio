@@ -30,6 +30,8 @@ export interface Project {
   /** One line for the home page list. */
   pitch: string;
   award?: string;
+  /** Year it was started. Hackathon wins take theirs from hackathons.ts; leave out when unsure. */
+  year?: number;
   /** Hackathon, course or context, shown next to the role. */
   context?: string;
   /** Short research prototypes; they sort after shipped work and award winners. */
@@ -54,6 +56,7 @@ export const projects: Project[] = [
   {
     slug: 'proofsnap',
     title: 'ProofSnap',
+    year: 2026,
     pitch: 'Snap a photo of a handwritten proof and see exactly which step breaks: each step is translated into Lean 4 and checked by the proof assistant.',
     role: { kind: 'Solo' },
     stack: ['TypeScript', 'Next.js', 'Lean 4', 'Mathlib', 'AI SDK', 'Vercel Sandbox', 'Zod', 'Tailwind CSS'],
@@ -99,6 +102,7 @@ export const projects: Project[] = [
   {
     slug: 'agent-job-tracker-mcp',
     title: 'Agent Job Tracker MCP',
+    year: 2026,
     pitch: 'A self-hosted MCP server that lets several AI agents share one job search: each claims a posting before working on it, and every change keeps its evidence.',
     role: { kind: 'Solo' },
     stack: ['TypeScript', 'Next.js', 'MCP', 'PostgreSQL', 'Drizzle', 'OAuth 2.1', 'Vercel'],
@@ -121,6 +125,7 @@ export const projects: Project[] = [
   {
   "slug": "fog-map",
   "title": "Fog Map",
+  "year": 2026,
   "pitch": "Compare interpretations of a spec and rank the decisions that need clarification.",
   "stack": [
     "Python",
@@ -156,6 +161,7 @@ export const projects: Project[] = [
   {
   "slug": "dynaflow-orchestrator",
   "title": "DynaFlow-style Orchestrator",
+  "year": 2026,
   "pitch": "Executable agent coordination with an honest solo-versus-pipeline cost comparison.",
   "stack": [
     "Python",
@@ -196,6 +202,7 @@ export const projects: Project[] = [
   {
   "slug": "popup-optimizer",
   "title": "Pop-Up Optimizer",
+  "year": 2026,
   "pitch": "Rank civic-service stops on a Dallas map using need-weighted clustering.",
   "stack": [
     "Python",
@@ -230,6 +237,7 @@ export const projects: Project[] = [
   {
   "slug": "statebench-harness",
   "title": "StateBench-style Harness",
+  "year": 2026,
   "pitch": "State-tracking chains, bounded replay controls and exact memory tools with reproducible curves.",
   "stack": [
     "Python",
@@ -276,6 +284,7 @@ export const projects: Project[] = [
   {
     slug: 'lumvar',
     title: 'Lumvar',
+    year: 2026,
     pitch:
       'A programming language for AI agents whose compiler rejects prompt-injection flows to privileged tools and proves KV-cache memory and token cost before anything runs.',
     role: { kind: 'Solo' },
@@ -306,6 +315,7 @@ export const projects: Project[] = [
   {
     slug: 'wander',
     title: 'Wander',
+    year: 2026,
     pitch:
       'Indoor navigation for blind and low-vision people: a chest-worn iPhone, a scanned 3D map of the building, and a voice guide.',
     context: 'Hack the North 2026',
@@ -339,6 +349,7 @@ export const projects: Project[] = [
   {
     slug: 'cambrian',
     title: 'Cambrian',
+    year: 2026,
     pitch:
       'A self-evolving swarm of DeFi trading agents on Solana and Base, written in Go: losing agents are killed, profitable ones reproduce with mutated strategies.',
     role: { kind: 'Solo' },
@@ -363,6 +374,7 @@ export const projects: Project[] = [
   {
     slug: 'kaggle-agent',
     title: 'kaggle-agent',
+    year: 2026,
     pitch:
       'An autonomous agent for Kaggle competitions: it profiles the data, freezes validation, runs experiments for hours, and submits only with my approval.',
     role: { kind: 'Solo' },
@@ -385,6 +397,7 @@ export const projects: Project[] = [
   {
     slug: 'dishbrain-playground',
     title: 'DishBrain Playground',
+    year: 2026,
     pitch:
       'A thousand simulated spiking neurons on a virtual electrode array play Pong in the browser. The paper’s feedback teaches them nothing; feedback the network can switch off itself does.',
     role: { kind: 'Solo' },
@@ -411,6 +424,7 @@ export const projects: Project[] = [
   {
     slug: 'jev-calibration-lab',
     title: 'Jev Calibration Lab',
+    year: 2026,
     pitch:
       'An independent benchmark that checks whether a decision model’s probabilities match human labels, against frontier LLMs and a cheap baseline.',
     role: { kind: 'Solo' },
@@ -436,6 +450,7 @@ export const projects: Project[] = [
   {
     slug: 'wetware-emulator',
     title: 'Wetware Emulator',
+    year: 2026,
     pitch:
       'A simulated cortical culture on a virtual multi-electrode array, with an SDK, HTTP API and live dashboard for prototyping biocompute experiments without a wet lab.',
     role: { kind: 'Solo' },
@@ -462,6 +477,7 @@ export const projects: Project[] = [
   {
     slug: 'organoid-reservoir',
     title: 'Organoid Reservoir',
+    year: 2026,
     pitch:
       'Brainoware-style reservoir computing on a simulated organoid, benchmarked against an echo state network and an LSTM.',
     role: { kind: 'Solo' },
@@ -488,6 +504,7 @@ export const projects: Project[] = [
   {
     slug: 'adaptrees',
     title: 'Adaptrees',
+    year: 2026,
     pitch:
       'A C++20 B+tree for variable-length keys, after the SIGMOD 2025 paper “B-Trees Are Back”. Up to 2× faster inserts than a textbook B+tree.',
     context: 'CS 6360, Database Design',
@@ -569,6 +586,7 @@ export const projects: Project[] = [
   {
     slug: 'firelens',
     title: 'FireLens',
+    year: 2026,
     pitch:
       'Building-level wildfire damage assessment: Gemini compares pre- and post-fire satellite crops of every building, and the results go on a map with a chat assistant.',
     context: 'CS 4485 capstone, UT Dallas',
@@ -593,6 +611,7 @@ export const projects: Project[] = [
   {
     slug: 'habla',
     title: 'Habla',
+    year: 2025,
     pitch: 'A Spanish tutor you talk to, in the browser or on a scheduled phone call, that writes reading lessons at your level and remembers you.',
     role: { kind: 'Solo' },
     stack: ['Next.js', 'TypeScript', 'Supabase', 'pg_cron', 'ElevenLabs', 'Twilio', 'Gemini'],
@@ -676,6 +695,7 @@ export const projects: Project[] = [
   {
     slug: 'chainfund',
     title: 'ChainFund',
+    year: 2026,
     pitch: 'All-or-nothing crowdfunding on Ethereum: creators withdraw only if the goal is met, and backers can reclaim their ETH if it isn’t.',
     context: 'Blockchain course project, UT Dallas',
     role: { kind: 'Team', size: 2, mine: 'the Solidity contract and its tests, the Sepolia deployment, and wiring the frontend to the chain' },
@@ -759,6 +779,7 @@ export const projects: Project[] = [
   {
     "slug": "jev-support-desk",
     "title": "Jev Support Desk",
+    "year": 2026,
     "pitch": "Developer-support tooling that routes tickets by confidence, prepares shift handoffs, and diagnoses API requests offline.",
     "role": {
       "kind": "Solo"
@@ -792,6 +813,7 @@ export const projects: Project[] = [
   {
     "slug": "utdlang",
     "title": "UTDLang Compiler",
+    "year": 2026,
     "pitch": "A Java compiler front-end with a generated lexer and parser, an AST, scoped symbol tables and semantic type checking.",
     "role": {
       "kind": "Solo"
