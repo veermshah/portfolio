@@ -59,6 +59,7 @@ export const metaDescription = (parts: (string | undefined)[], min = 110, max = 
  * New projects work without an entry: projectTitle() falls back to the pitch's first clause.
  */
 export const projectTitlePhrases: Record<string, string> = {
+  'agent-job-tracker-mcp': 'Shared by agents',
   'fog-map': 'Ranking unclear spec decisions',
   'popup-optimizer': 'Civic stops in Dallas',
   'statebench-harness': 'State tracking',

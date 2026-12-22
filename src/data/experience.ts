@@ -1,4 +1,4 @@
-/** Updated from the supplied resume; earlier research retained from the prior resume. */
+/** Updated from the supplied resume; earlier research retained from the prior resume. Internships come first, for recruiters. */
 export const experience = [
   {
     company: 'Capital One',
@@ -11,29 +11,6 @@ export const experience = [
       'Built a distributed scheduler using DynamoDB conditional writes to prevent duplicate runs across workers in both regions, with runtime versioning for 127 playbooks served from Artifactory.',
       'Led the multi-region production launch with KMS encryption, DynamoDB global tables, cross-region replication and least-privilege IAM. Hardened endpoints against SSRF, path traversal and log injection.',
       'Added CloudWatch logging with per-run correlation IDs, an immutable audit trail, point-in-time recovery and an SQS dead-letter queue; contributed to a suite of more than 280 tests.',
-    ],
-  },
-  {
-    company: 'HackUTD · ACM',
-    logo: 'hackutd.png',
-    /** Its own page on this site. */
-    page: { href: '/hackutd/', label: 'More on HackUTD' },
-    role: 'Director (previously Experience Organizer, January 2024 – November 2025)',
-    period: 'December 2025 – December 2026',
-    location: 'Dallas, TX',
-    highlights: [
-      'Led a 45-member team organizing HackUTD, the largest 24-hour collegiate hackathon in North America, with 1,200+ participants, 15+ sponsors and more than $50,000 in prizes.',
-      'Competed in hackathons across the country, with wins at HackTX, PennApps, TAMUhack, HackSMU, HackUTA, HackFin, HackUPC, RowdyHacks and HackTheChains.',
-    ],
-  },
-  {
-    company: 'Major League Hacking (MLH)',
-    logo: 'mlh.png',
-    role: 'MLH Coach',
-    period: 'September 2026 – present',
-    location: 'Travel to MLH events',
-    highlights: [
-      'Staff MLH member hackathons as an event coach. At CodeRED Orion at the University of Houston I ran hardware lending and helped with judging.',
     ],
   },
   {
@@ -50,11 +27,34 @@ export const experience = [
     ],
   },
   {
+    company: 'HackUTD · ACM',
+    logo: 'hackutd.png',
+    /** Its own page on this site. */
+    page: { href: '/hackutd/', label: 'More on HackUTD' },
+    role: 'Director (previously Experience Organizer, January 2024 – November 2025)',
+    period: 'December 2025 – December 2026',
+    location: 'Dallas, TX',
+    highlights: [
+      'Led a 45-member team organizing HackUTD, one of the largest student hackathons in the US, with 1,200+ participants, 15+ sponsors and more than $50,000 in prizes.',
+      'Competed in hackathons across the country, with wins at HackTX, PennApps, TAMUhack, HackSMU, HackUTA, HackFin, HackUPC, RowdyHacks and HackTheChains.',
+    ],
+  },
+  {
+    company: 'Major League Hacking (MLH)',
+    logo: 'mlh.png',
+    role: 'MLH Coach',
+    period: 'September 2026 – present',
+    location: 'Travel to MLH events',
+    highlights: [
+      'Staff MLH member hackathons as an event coach. At CodeRED Orion at the University of Houston I ran hardware lending and helped with judging.',
+    ],
+  },
+  {
     company: 'University of Texas at Dallas',
     logo: 'ut-dallas.jpg',
     role: 'Undergraduate Research Intern',
     period: 'June 2023 – January 2024',
     location: 'Richardson, TX',
-    highlights: ['Wrote scripts to set up and run ROS2 simulations for anomaly detection in autonomous vehicles, and tested autonomous drones with high-frequency noise on Linux systems.'],
+    highlights: ['Wrote scripts to set up and run ROS2 simulations on Linux.'],
   },
 ];
