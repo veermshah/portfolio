@@ -18,12 +18,6 @@ export interface ProjectImage {
   caption?: string;
 }
 
-export interface ProjectVideo {
-  /** Path under public/, e.g. /demos/<slug>/demo.mp4 */
-  src: string;
-  caption: string;
-}
-
 export interface Project {
   slug: string;
   title: string;
@@ -46,8 +40,6 @@ export interface Project {
   built: string[];
   results: string[];
   images: ProjectImage[];
-  /** Short muted demo clip shown under the lead image. */
-  video?: ProjectVideo;
 }
 
 export const projects: Project[] = [
@@ -92,7 +84,7 @@ export const projects: Project[] = [
     ],
     results: [
       'Live in the browser with your own Anthropic API key.',
-      '16 unit tests cover song normalization, MIDI output, music theory, locked tracks and lyric matching.',
+      '45 unit tests cover song normalization, MIDI output, music theory, locked tracks and lyric matching.',
     ],
     images: [{ file: 'demo-loop.webp', alt: 'Riff with its Late Night Tape demo loop open at 84 BPM in A minor, with drum, bass, Rhodes and melody tracks and the Claude composer panel', caption: 'The demo loop, ready to remix' }, { file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
   },
@@ -764,8 +756,7 @@ export const projects: Project[] = [
       "On 36 synthetic labeled tickets, Jev routed 33 correctly (92%), versus 27 (75%) for keyword rules. At a 0.8 confidence threshold, 81% were auto-routed with no routing errors in that sample.",
       "This is a small synthetic evaluation, not a production accuracy estimate."
     ],
-    "images": [{"file": "doctor.png", "alt": "Terminal running jev-desk doctor on a failing API request: errors for the Authorization header and criteria, then a key-free curl reproduction", "caption": "The offline request doctor"}],
-    "video": {"src": "/demos/jev-support-desk/demo.mp4", "caption": "Terminal demo: the request doctor, the committed evaluation report and the shift handoff"}
+    "images": [{"file": "doctor.png", "alt": "Terminal running jev-desk doctor on a failing API request: errors for the Authorization header and criteria, then a key-free curl reproduction", "caption": "The offline request doctor"}]
   },
   {
     "slug": "utdlang",
@@ -790,8 +781,7 @@ export const projects: Project[] = [
     "results": [
       "The repository includes lexer, scanner and type-checking drivers, plus test inputs and expected semantic-analysis outputs."
     ],
-    "images": [{"file": "type-check.png", "alt": "Terminal showing a UTDLang program with a float and bool ternary, and the type checker reporting incompatible branches", "caption": "The type checker rejecting incompatible ternary branches"}],
-    "video": {"src": "/demos/utdlang/demo.mp4", "caption": "Terminal demo: the compiler rejecting two invalid programs and accepting a 70-line valid one"}
+    "images": [{"file": "type-check.png", "alt": "Terminal showing a UTDLang program with a float and bool ternary, and the type checker reporting incompatible branches", "caption": "The type checker rejecting incompatible ternary branches"}]
   },
   {
     "slug": "midpoint",

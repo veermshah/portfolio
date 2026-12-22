@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import { profile } from '../../data/profile';
+import { videoFor } from '../../data/videos';
 import { projects, type Project } from '../../data/projects';
 import { roleSummary, myPart } from '../../lib/format';
 import { categoriesByProject } from '../../data/project-categories';
@@ -74,6 +75,7 @@ const og = lead
   ? await getImage({ src: lead.src, width: Math.min(1200, lead.src.width), format: 'jpg', quality: 80 })
   : undefined;
 const pageUrl = new URL(`/projects/${p.slug}/`, Astro.site).href;
+const video = videoFor(p.slug);
 const ogImageUrl = new URL(og?.src ?? '/og.png', Astro.site).href;
 const ids = schemaIds(Astro.site);
 const structuredData = {
@@ -102,6 +104,20 @@ const structuredData = {
       author: personRef(Astro.site),
       ...(p.award ? { award: p.award } : {}),
     },
+    ...(video
+      ? [{
+          '@type': 'VideoObject',
+          '@id': `${pageUrl}#video`,
+          name: `${p.title}: ${video.caption}`,
+          description: stripped(p.pitch),
+          thumbnailUrl: new URL(video.poster, Astro.site).href,
+          contentUrl: new URL(video.src, Astro.site).href,
+          uploadDate: video.uploaded,
+          duration: `PT${video.seconds}S`,
+          about: { '@id': `${pageUrl}#project` },
+          creator: personRef(Astro.site),
+        }]
+      : []),
     breadcrumbs(`${pageUrl}#breadcrumb`, [
       ['Home', ids.home],
       ['Projects', new URL('/projects/', Astro.site).href],
@@ -164,6 +180,15 @@ const structuredData = {
     </header>
 
     {
+      video && (
+        <figure class="plate lead">
+          <video src={video.src} poster={video.poster} width={1600} height={900} controls muted playsinline preload="none" aria-label={video.caption} />
+          <figcaption>{video.caption}</figcaption>
+        </figure>
+      )
+    }
+
+    {
       lead && (
         <figure class="plate lead">
           <Image
@@ -177,15 +202,6 @@ const structuredData = {
             fetchpriority="high"
           />
           {lead.caption && <figcaption>{lead.caption}</figcaption>}
-        </figure>
-      )
-    }
-
-    {
-      p.video && (
-        <figure class="plate lead">
-          <video src={p.video.src} controls muted playsinline preload="metadata" aria-label={p.video.caption} />
-          <figcaption>{p.video.caption}</figcaption>
         </figure>
       )
     }
@@ -476,6 +492,7 @@ const structuredData = {
   }
 
   .plate video {
+    height: auto;
     background: #0a0a0a;
   }
 
