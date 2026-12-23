@@ -27,11 +27,37 @@ const films: Record<string, Film> = {
     seconds: 38,
     uploaded: '2026-12-23T17:48:19Z',
   },
+  cambrian: {
+    caption: 'An engraved plate of Cambrian animals comes alive. Each one is a trading agent, drawn from its genome in a simulated run.',
+    alt: 'Hand-tinted engravings of Cambrian animals swim, divide and are struck out as a tide rises and falls. A family tree fills the margin, the project\'s site replays the same run, and a brass balance with eight weights settles level.',
+    seconds: 45,
+    uploaded: '2026-12-23T19:49:37Z',
+  },
+  destina: {
+    caption: 'Tina, a small robot in a black hat, hosts a paper game show; then the board flips to show the parts Veer built.',
+    alt: 'Paper cut-out game show. A robot in a witch hat bans phones, players scan its face, tap a star chip and earn a badge. A gloved hand tries to cheat, the board flips, and a relay, badge firmware and Solana program refuse it.',
+    seconds: 45,
+    uploaded: '2026-12-23T19:49:36Z',
+  },
+  'hack-stash': {
+    caption: 'A getaway game you steer with your bare hands, and a real vault on the table that you have to crack.',
+    alt: 'Inked comic hands grip an invisible wheel, a red car turns through a 3D San Antonio, a map shows three vaults, a box wrapped in printed hundred-dollar bills is cracked with a joystick and a word, then the police close in and the hands go up.',
+    seconds: 45,
+    uploaded: '2026-12-23T19:49:35Z',
+    spoken: true,
+  },
   chainfund: {
     caption: 'One crowdfunding campaign ends two ways at once: the creator is paid, or every coin flies back to the backer who sent it.',
     alt: 'Split screen in cobalt and orange. Backers drop coins into two tanks. On the left the goal is met and the tank opens to the creator. On the right it is missed and each coin returns to its backer. The contract\'s code and 13 passing tests follow.',
     seconds: 45,
     uploaded: '2026-12-23T17:48:20Z',
+  },
+  'jev-support-desk': {
+    caption: 'A 1950s-style cartoon mail room sorts 36 test support tickets and hands the seven it isn\'t sure about to a person.',
+    alt: 'Cartoon in teal, mustard and orange: a sorting machine with a dial for a face reads letters, sends 29 sure ones up a tube and slides 7 unsure ones to a person at a lamp-lit desk. Then a doctor machine shows a real terminal checking a bad request.',
+    seconds: 45,
+    uploaded: '2026-12-23T19:49:36Z',
+    spoken: true,
   },
 };
 
