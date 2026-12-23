@@ -18,6 +18,7 @@ One face, Bricolage Grotesque. Display 800 weight, tracking no tighter than -0.0
 - The portrait sits in the About block under the hero: head and shoulders at 4:5, beside a big sentence and a Now / Before / Also / Based in list; stacked on phones.
 - Header: the name in small tracked capitals (the short name on phones). The phone menu lists the links from the top in the hero's 800 weight, with the dark mode switch and an even grid of contact links at the bottom, and fades in and out. Clear over the home hero at the top of the page, solid as soon as you scroll. From 60rem every link sits in the bar (About, Projects, Hackathons, Experience, Photos, Blog when it has posts, Resume), the same list as the phone menu, and they draw an underline on hover and on the current page. Below 60rem every link lives in a full-screen menu (a modal dialog). The dark mode switch is in the menu and the footer.
 - Frames sit edge to edge with 3px gutters on film black.
+- Every project card carries a picture made for that project (`src/assets/thumbs/`), each in its own style: one bold subject that still reads at 180px, no project name, nothing important near the edges. Screenshots stay on the project page.
 - A project's film leads its page as a full-width 16:9 poster with a flat "Play film" button and the length, bottom left. Pressing it swaps in the browser's own player, with sound. Nothing plays by itself. Each film has its own look; the frame around it stays neutral.
 
 ## Motion

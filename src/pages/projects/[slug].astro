@@ -7,6 +7,7 @@ import ProjectLinks from '../../components/ProjectLinks.astro';
 import { profile } from '../../data/profile';
 import { projects, type Project } from '../../data/projects';
 import { filmFor, videoObject } from '../../data/films';
+import { thumbFor } from '../../data/thumbs';
 import { roleSummary, myPart } from '../../lib/format';
 import { categoriesByProject } from '../../data/project-categories';
 import { winBySlug } from '../../data/hackathons';
@@ -53,13 +54,9 @@ if (film && !poster) throw new Error(`Missing poster src/assets/films/${p.slug}.
 const plates = film ? images : rest;
 const stripped = (s: string) => s.replace(/`/g, '');
 
-/** The first image of any project, for the frames on the contact strip at the foot of the page. */
-const frameOf = (project: Project) => {
-  const first = project.images[0];
-  return first ? assets[`../../assets/projects/${project.slug}/${first.file}`]?.default : undefined;
-};
-const prevFrame = prev && frameOf(prev);
-const nextFrame = next && frameOf(next);
+// Card pictures for the strip at the foot of the page.
+const prevFrame = prev && thumbFor(prev)?.src;
+const nextFrame = next && thumbFor(next)?.src;
 
 // The title is set as large as the column allows. Its longest word sets the ceiling, so a long
 // single word (WhatDoesDaFoxSay) shrinks to fit a 360px phone instead of breaking mid-word.
