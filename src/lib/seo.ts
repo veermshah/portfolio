@@ -105,7 +105,7 @@ export const projectDescriptions: Record<string, string> = {
   'popup-optimizer': "Ranks civic-service stops on a Dallas map with need-weighted clustering, to help pop-up health vans, food banks and vaccine clinics pick locations.",
   'riff': "A music studio where Claude writes a multitrack loop from a described vibe, builds a band around chords you play on your keyboard, and co-writes lyrics.",
   'statebench-harness': "A benchmark harness with state-tracking chains, replay controls and exact memory tools that tests whether a model keeps state over long assignment chains.",
-  'wetware-emulator': "A simulated cortical culture on a virtual multi-electrode array, with an SDK, HTTP API and live dashboard for biocompute experiments without a wet lab.",
+  'wetware-emulator': "Practice a neuron-stimulation experiment on 1,000 simulated cells before you use living ones. Runs in the browser, with a Python SDK and an HTTP API.",
 };
 
 /**
