@@ -452,9 +452,9 @@ export const projects: Project[] = [
     title: 'Wetware Emulator',
     year: 2026,
     pitch:
-      'A simulated cortical culture on a virtual multi-electrode array, with an SDK, HTTP API and live dashboard for prototyping biocompute experiments without a wet lab.',
+      'Practice a neuron experiment on 1,000 simulated cells before you use living ones. Try it in the browser, or script it with the Python SDK and HTTP API.',
     role: { kind: 'Solo' },
-    stack: ['Python', 'NumPy', 'HDF5', 'HTTP API', 'pytest', 'mypy'],
+    stack: ['Python', 'NumPy', 'Pyodide', 'HDF5', 'HTTP API', 'pytest'],
     live: 'https://veermshah.github.io/wetware-emulator/',
     code: 'https://github.com/veermshah/wetware-emulator',
     problem:
@@ -462,7 +462,8 @@ export const projects: Project[] = [
     built: [
       'A NumPy simulation core: Izhikevich neurons placed in 2D, distance-dependent wiring, short-term plasticity, STDP and spontaneous bursts.',
       'A virtual MEA that turns spikes into extracellular signals with noise, stimulation artifacts and blanking, plus biphasic stimulation that raises on unsafe waveforms instead of clipping them.',
-      'Closed loops on the simulation clock, culture aging (neurons and electrodes die), HDF5 export, YAML protocols, an HTTP server with a matching client, and a live browser dashboard.',
+      'Closed loops on the simulation clock, culture aging (neurons and electrodes die), HDF5 export, YAML protocols, an HTTP server with a matching client, and a live bench.',
+      'A public site that runs the same Python package in the visitor’s browser with Pyodide: stimulate the culture, watch it respond, edit and run code, and export the session as a script. No server.',
     ],
     results: [
       'A 1000-neuron culture runs about 15× faster than real time on one laptop core.',
@@ -470,7 +471,7 @@ export const projects: Project[] = [
       'Closed-loop Pong, 6 cultures per condition: no learning (0.57 hits per rally with feedback, 0.48 without). I kept it as an example of wiring a closed loop, not as evidence the model learns.',
     ],
     images: [
-      { file: 'dashboard.webp', alt: 'Live dashboard with an electrode heatmap, spike raster and firing rate', caption: 'The live dashboard' },
+      { file: 'dashboard.webp', alt: 'An oscilloscope-style bench: spikes on 64 electrodes, one voltage trace, an electrode grid and knobs for current, rate and pulses', caption: 'The bench, running in a browser' },
       { file: 'frequency_tuning.webp', alt: 'Plots of evoked response against stimulation frequency and amplitude', caption: 'Frequency tuning example' },
     ],
   },
