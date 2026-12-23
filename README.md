@@ -22,7 +22,7 @@ IndexNow lets Bing and other engines recrawl right after a deploy. The key is `p
 
 ## Edit experience
 
-Experience entries live in `src/data/experience.ts`. The home page uses the first project image as its thumbnail; projects without screenshots get a text cover.
+Experience entries live in `src/data/experience.ts`. Project cards are described under [Edit projects](#edit-projects).
 
 Project filters are defined in `src/data/project-categories.ts`. Projects may belong to several types. Add each new project’s slug there; a missing category fails the build. Filters support shareable `?type=ai-ml` URLs, and all projects remain visible when JavaScript is disabled.
 
@@ -46,6 +46,10 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ho
 | `images` | file names in `src/assets/projects/<slug>/` with alt text and an optional caption. The first image goes above the write-up |
 
 Images are converted to responsive WebP at build time. Drop a PNG, JPG or WebP into the project's folder and list it in `images`.
+
+The picture on a project's card is separate from its screenshots: a 3:2 JPG at `src/assets/thumbs/<slug>.jpg`, described in [`src/data/thumbs.ts`](src/data/thumbs.ts). The home page, `/projects/` and the previous and next links use it. A project without one shows its first screenshot, and a project with neither gets a text cover.
+
+Each project can have a film. The files go in `public/videos/` and `src/assets/films/`, and the caption and length in [`src/data/films.ts`](src/data/films.ts), which lists the exact file names. The film then leads the project page, appears in the blog post about that project (matched by the post's slug), and adds a Film link on the project lists. Only the poster loads with the page. Sound credits are in `public/videos/credits.txt`.
 
 Profile text and the top links (GitHub, LinkedIn, email, resume) are in [`src/data/profile.ts`](src/data/profile.ts). A link without an `href` is hidden.
 

@@ -1,17 +1,21 @@
 ---
 import LinkIcon from './LinkIcon.astro';
 import type { Project } from '../data/projects';
+import { filmFor } from '../data/films';
 
 interface Props {
   project: Project;
   /** Include the link to the project's own page. */
   writeup?: boolean;
+  /** Include the link to the project's film, when it has one. */
+  film?: boolean;
 }
 
-const { project: p, writeup = true } = Astro.props;
+const { project: p, writeup = true, film = true } = Astro.props;
 ---
 
 <p class="actions">
+  {film && filmFor(p.slug) && <a class="icon-link" href={`/projects/${p.slug}/#film`}><LinkIcon name="Film" />Film<span class="visually-hidden"> about {p.title}</span></a>}
   {p.live && <a class="icon-link live-link" href={p.live}><LinkIcon name="Live" />Live site<span class="visually-hidden"> for {p.title}</span></a>}
   {
     p.codePrivate ? (

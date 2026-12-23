@@ -2,11 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import ContactButton from '../../components/ContactButton.astro';
 import BackLink from '../../components/blog/BackLink.astro';
+import Film from '../../components/Film.astro';
 import { publishedPost, type Post } from '../../lib/blog/posts';
 import { formatPostDate, readingMinutes, renderMarkdown, tagSlug } from '../../lib/blog/text';
 import { BLOG_ORIGIN, blogBase } from '../../lib/blog/config';
 import { CDN_CACHE, canonicalFor } from '../../lib/blog/http';
 import { projects } from '../../data/projects';
+import { filmFor, videoObject } from '../../data/films';
 import '../../styles/blog.css';
 
 export const prerender = false;
@@ -25,6 +27,7 @@ const project = projects
   .filter((x) => slug === x.slug || slug.startsWith(`${x.slug}-`))
   .sort((a, b) => b.slug.length - a.slug.length)[0];
 const projectUrl = project ? new URL(`/projects/${project.slug}/`, Astro.site).href : undefined;
+const film = project && filmFor(project.slug);
 const description = post.excerpt || `${post.title}, by Veer Mickey Shah.`;
 // Share cards and Article data use the cover, else the post's first image, else the site card.
 const firstImage = post.content.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)/)?.[1] ?? null;
@@ -44,6 +47,7 @@ const jsonLd = {
   publisher: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: 'Veer Mickey Shah' },
   keywords: post.tags.join(', '),
   ...(projectUrl ? { about: { '@id': `${projectUrl}#project` } } : {}),
+  ...(film ? { video: { '@id': `${projectUrl}#film`, ...videoObject(film, project.title, project.pitch.replace(/`/g, ''), Astro.site!) } } : {}),
 };
 ---
 {!found ? (
@@ -80,6 +84,14 @@ const jsonLd = {
         </ul>
       )}
     </header>
+    {film && (
+      <figure class="post-film">
+        <Film film={film} title={project.title}>
+          <img src={film.poster} alt={film.alt} width="1280" height="720" decoding="async" />
+        </Film>
+        <figcaption>{film.caption} <a href="/videos/credits.txt">Sound credits</a></figcaption>
+      </figure>
+    )}
     {post.cover_image_url && <img class="post-cover" src={post.cover_image_url} alt="" />}
     <div class="prose" set:html={html} />
   </article>
@@ -105,6 +117,9 @@ const jsonLd = {
 </script>
 <style>
   .post-aside { margin-top: clamp(3rem, 2rem + 4vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .post-film { margin: clamp(1.75rem, 1.25rem + 2vw, 2.75rem) 0 0; }
+  .post-film img { border: 1px solid var(--rule); border-radius: var(--radius); }
+  .post-film figcaption { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); line-height: 1.45; }
   .post-project { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; }
   .post-aside p { margin-bottom: 1rem; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; }
 </style>

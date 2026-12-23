@@ -2,9 +2,12 @@
 import type { GetStaticPaths, ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import { profile } from '../../data/profile';
 import { projects, type Project } from '../../data/projects';
+import { filmFor, videoObject } from '../../data/films';
+import { thumbFor } from '../../data/thumbs';
 import { roleSummary, myPart } from '../../lib/format';
 import { categoriesByProject } from '../../data/project-categories';
 import { winBySlug } from '../../data/hackathons';
@@ -42,15 +45,18 @@ const inline = (text: string) =>
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 
 const [lead, ...rest] = images;
+
+// The film leads the page when there is one, and the screenshots all follow the write-up.
+const film = filmFor(p.slug);
+const posters = import.meta.glob<{ default: ImageMetadata }>('../../assets/films/*.jpg', { eager: true });
+const poster = film && posters[`../../assets/films/${p.slug}.jpg`]?.default;
+if (film && !poster) throw new Error(`Missing poster src/assets/films/${p.slug}.jpg`);
+const plates = film ? images : rest;
 const stripped = (s: string) => s.replace(/`/g, '');
 
-/** The first image of any project, for the frames on the contact strip at the foot of the page. */
-const frameOf = (project: Project) => {
-  const first = project.images[0];
-  return first ? assets[`../../assets/projects/${project.slug}/${first.file}`]?.default : undefined;
-};
-const prevFrame = prev && frameOf(prev);
-const nextFrame = next && frameOf(next);
+// Card pictures for the strip at the foot of the page.
+const prevFrame = prev && thumbFor(prev)?.src;
+const nextFrame = next && thumbFor(next)?.src;
 
 // The title is set as large as the column allows. Its longest word sets the ceiling, so a long
 // single word (WhatDoesDaFoxSay) shrinks to fit a 360px phone instead of breaking mid-word.
@@ -105,7 +111,9 @@ const structuredData = {
       image: ogImageUrl,
       author: personRef(Astro.site),
       ...(p.award ? { award: p.award } : {}),
+      ...(film ? { video: { '@id': `${pageUrl}#film` } } : {}),
     },
+    ...(film ? [{ '@id': `${pageUrl}#film`, ...videoObject(film, p.title, stripped(p.pitch), Astro.site!), about: { '@id': `${pageUrl}#project` } }] : []),
     breadcrumbs(`${pageUrl}#breadcrumb`, [
       ['Home', ids.home],
       ['Projects', new URL('/projects/', Astro.site).href],
@@ -160,7 +168,7 @@ const structuredData = {
         </dl>
       </div>
       <div class="links">
-        <ProjectLinks project={p} writeup={false} />
+        <ProjectLinks project={p} writeup={false} film={false} />
         {
           p.extra && (
             <p class="actions extra">
@@ -174,7 +182,27 @@ const structuredData = {
     </header>
 
     {
-      lead && (
+      film && poster && (
+        <figure class="plate lead" id="film">
+          <Film film={film} title={p.title}>
+            <Image
+              src={poster}
+              alt={film.alt}
+              widths={[640, 960, 1280, 1600, 1920]}
+              sizes="(max-width: 40rem) 100vw, (max-width: 80rem) 92vw, 74rem"
+              format="webp"
+              quality={80}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </Film>
+          <figcaption>{film.caption} <a href="/videos/credits.txt">Sound credits</a></figcaption>
+        </figure>
+      )
+    }
+
+    {
+      lead && !film && (
         <figure class="plate lead">
           <Image
             src={lead.src}
@@ -192,7 +220,7 @@ const structuredData = {
     }
 
     {
-      p.video && (
+      p.video && !film && (
         <figure class="plate lead">
           <video src={p.video.src} controls muted playsinline preload="metadata" aria-label={p.video.caption} />
           <figcaption>{p.video.caption}</figcaption>
@@ -223,7 +251,16 @@ const structuredData = {
       </section>
 
       {
-        rest.map((img) => (
+        p.video && film && (
+          <figure class="plate">
+            <video src={p.video.src} controls muted playsinline preload="metadata" aria-label={p.video.caption} />
+            <figcaption>{p.video.caption}</figcaption>
+          </figure>
+        )
+      }
+
+      {
+        plates.map((img) => (
           <figure class="plate">
             <Image
               src={img.src}
@@ -507,6 +544,7 @@ const structuredData = {
     }
 
     .lead :global(img),
+    .lead :global(.film-player),
     .lead video {
       border-inline: 0;
       border-radius: 0;
