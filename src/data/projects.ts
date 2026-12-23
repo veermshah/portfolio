@@ -509,25 +509,30 @@ export const projects: Project[] = [
     title: 'Adaptrees',
     year: 2026,
     pitch:
-      'A C++20 B+tree for variable-length keys, after the SIGMOD 2025 paper “B-Trees Are Back”. Up to 2× faster inserts than a textbook B+tree.',
+      'A database index that stores the text its keys share only once per page. Up to 2× faster inserts than a textbook B+tree, in C++20, with a demo that runs in the browser.',
     context: 'CS 6360, Database Design',
     role: { kind: 'Solo' },
-    stack: ['C++20', 'CMake', 'Benchmarking'],
+    stack: ['C++20', 'WebAssembly', 'CMake', 'Benchmarking'],
+    live: 'https://adaptrees.vercel.app',
     code: 'https://github.com/veermshah/Adaptrees',
     problem:
-      'B-trees with variable-length keys (URLs, titles) waste space and comparisons when nodes store full keys. Müller, Benson and Leis showed that careful node layout closes much of the gap to in-memory structures while keeping pages pageable. I implemented their main techniques to measure them myself.',
+      'Databases find rows through B+trees: sorted pages of keys. Keys like URLs and titles on one page usually start the same way, and a textbook tree stores and compares that text every time. In “B-Trees Are Back” (SIGMOD 2025), Müller, Benson and Leis showed that careful node layout closes much of the gap to in-memory structures while keeping pages pageable. I implemented their main techniques to measure them myself.',
     built: [
       'Fixed 4 KB slotted pages with 16-byte slots, static per-node prefix truncation, 4-byte key heads for fast comparison, and a 16-entry hint array to narrow binary search.',
       'Iterative descent with a fixed path stack and a fast path for ascending inserts.',
       'A plain baseline B-tree used as a correctness oracle, synthetic integer, URL and Wikipedia-title datasets, and insert, point-lookup and range-scan benchmarks.',
+      'A browser demo that compiles both trees to WebAssembly. You can race them, follow a lookup, look at a page byte by byte or paste your own keys.',
     ],
     results: [
       'At 1M keys on an Apple M5 Pro (median of 5 runs): 1.3–2.0× faster inserts and 1.2–1.6× faster point lookups than the baseline B+tree.',
       'The gains are largest on long shared-prefix keys: Wikipedia-title inserts run 2.04× faster, URL lookups 1.56×.',
-      'Range scans over short integer keys are slower (0.70×) because each row rebuilds the full key into a new string; returning suffix views would likely fix it.',
+      'Range scans over short integer keys are slower (0.70×) because each row rebuilds the full key into a new string. A later scan that returns views instead beat the baseline by 1.25× on a Linux VM.',
       'Lookup and scan checksums match the baseline on every dataset.',
     ],
-    images: [{ file: 'benchmark.webp', alt: 'Bar charts of throughput for adaptive and baseline B-trees on integer, URL and Wikipedia keys', caption: 'Throughput at 1M keys, million operations per second' }],
+    images: [
+      { file: 'drawers.webp', alt: 'Two card catalogue drawers with the same keys. The textbook B+tree repeats the shared start on every card; Adaptrees writes it once on the label', caption: 'One page of keys, stored both ways' },
+      { file: 'benchmark.webp', alt: 'Bar charts of throughput for adaptive and baseline B-trees on integer, URL and Wikipedia keys', caption: 'Throughput at 1M keys, million operations per second' },
+    ],
   },
   {
     slug: 'destina',
