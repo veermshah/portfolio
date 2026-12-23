@@ -1,0 +1,12 @@
+Credits for the project films on veermshah.com
+
+Films: made in code for Veer Shah's portfolio. Each film shows the project's own interface, output or data.
+
+Music: played by Riff, Veer's own music app (https://github.com/veermshah/riff).
+Instrument samples: FluidR3 by Frank Wen, through midi-js-soundfonts, Creative Commons Attribution 3.0
+(https://creativecommons.org/licenses/by/3.0/). Notes are resampled, filtered and mixed.
+Drum and percussion samples: the Sonic Pi sample library, public domain (CC0).
+
+Sound effects: made for the films, or from SFX Kit by Wyzowl, public domain (CC0).
+
+Map data in the Hack Stash film: OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright).

@@ -35,6 +35,11 @@ const kind = name.toLowerCase();
       <ellipse cx="12" cy="12" rx="4" ry="10" />
       <path d="M2 12h20" />
     </>
+  ) : kind === 'film' ? (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M10 8.5v7l6-3.5Z" />
+    </>
   ) : ['write-up', 'notes'].includes(kind) ? (
     <>
       <path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1ZM12 5v15" />

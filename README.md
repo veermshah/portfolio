@@ -47,6 +47,8 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ho
 
 Images are converted to responsive WebP at build time. Drop a PNG, JPG or WebP into the project's folder and list it in `images`.
 
+Each project can have a film. The files go in `public/videos/` and `src/assets/films/`, and the caption and length in [`src/data/films.ts`](src/data/films.ts), which lists the exact file names. The film then leads the project page, appears in the blog post about that project (matched by the post's slug), and adds a Film link on the project lists. Only the poster loads with the page. Sound credits are in `public/videos/credits.txt`.
+
 Profile text and the top links (GitHub, LinkedIn, email, resume) are in [`src/data/profile.ts`](src/data/profile.ts). A link without an `href` is hidden.
 
 ### TODO
