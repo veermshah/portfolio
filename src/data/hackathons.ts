@@ -1,3 +1,5 @@
+import type { ProjectImage } from './projects';
+
 /**
  * Hackathon prizes, one entry per winning project. Each prize matches the `award` on that project
  * in projects.ts and its Devpost page; add a win here only once it is confirmed there.
@@ -10,6 +12,8 @@ export interface HackathonWin {
   /** City of the host school, left out where it isn't confirmed. */
   place?: string;
   prizes: string[];
+  story: string[];
+  extraImages?: ProjectImage[];
 }
 
 export const hackathonWins: HackathonWin[] = [

@@ -5,29 +5,28 @@
 import { getHeroFrames, creditText, HERO_SIZES, HERO_MOBILE_MEDIA } from '../lib/hero-photos';
 
 const frames = await getHeroFrames();
-const [lead, ...rest] = frames;
+const [lead] = frames;
 ---
 
 <section class="hero" aria-labelledby="hero-name">
   <div class="hero-bg" aria-hidden="true">
-    <div class="hero-photos" style={`background-color: ${lead.color}`} data-media={HERO_MOBILE_MEDIA} data-frames={JSON.stringify(rest.map(({ src, srcset, mobileSrcset, page, place, alt }) => ({ src, srcset, mobileSrcset, page, place, alt })))}>
-      <picture>
-        <source media={HERO_MOBILE_MEDIA} srcset={lead.mobileSrcset} sizes="100vw" />
-        <img
-        class="hero-photo is-active"
-        src={lead.src}
-        srcset={lead.srcset}
-        sizes={HERO_SIZES}
-        width={lead.width}
-        height={lead.height}
-        alt={lead.alt}
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        data-page={lead.page}
-        data-place={lead.place}
-      />
-      </picture>
+    <div class="hero-photos" style={{ backgroundColor: lead.color }}>
+      {frames.map((frame) => (
+        <template data-color={frame.color}>
+          <picture>
+            <source media={HERO_MOBILE_MEDIA} srcset={frame.mobileSrcset} sizes="100vw" />
+            <img class="hero-photo" src={frame.src} srcset={frame.srcset} sizes={HERO_SIZES}
+              width={frame.width} height={frame.height} alt={frame.alt} decoding="async"
+              data-page={frame.page} data-place={frame.place} />
+          </picture>
+        </template>
+      ))}
+      <noscript>
+        <picture>
+          <source media={HERO_MOBILE_MEDIA} srcset={lead.mobileSrcset} sizes="100vw" />
+          <img class="hero-photo is-active" src={lead.src} srcset={lead.srcset} sizes={HERO_SIZES} alt={lead.alt} />
+        </picture>
+      </noscript>
     </div>
     <div class="hero-scrim"></div>
   </div>
@@ -42,6 +41,31 @@ const [lead, ...rest] = frames;
     </div>
   </div>
 </section>
+
+<!-- Choose before paint. Inert templates keep the browser from fetching a fixed first photo. -->
+<script is:inline>
+  (() => {
+    const hero = document.currentScript.previousElementSibling;
+    const stage = hero.querySelector('.hero-photos');
+    const photos = [...stage.querySelectorAll('template')];
+    const key = 'lastHeroPhoto';
+    let previous;
+    try { previous = localStorage.getItem(key); } catch {}
+    const choices = photos.filter((photo) => photo.content.querySelector('img').getAttribute('src') !== previous);
+    const chosen = choices[Math.floor(Math.random() * choices.length)] ?? photos[0];
+    const image = chosen.content.querySelector('img');
+    image.classList.add('is-active');
+    image.fetchPriority = 'high';
+    stage.style.backgroundColor = chosen.dataset.color;
+    stage.append(chosen.content);
+    chosen.remove();
+    try { localStorage.setItem(key, image.getAttribute('src')); } catch {}
+    const credit = hero.querySelector('[data-photo-link]');
+    const { place, page } = image.dataset;
+    credit.textContent = place ? 'Photo by me, ' + place : 'Photo by me';
+    if (page) credit.href = page;
+  })();
+</script>
 
 <script>
   import { initHeroPhotos } from '../scripts/hero-photos';

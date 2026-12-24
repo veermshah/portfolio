@@ -8,7 +8,7 @@ export const ogCards = {
   about: { title: 'About Veer Shah', line: 'Software engineer, UT Dallas MS student, hackathon director and photographer.' },
   projects: { title: 'Projects', line: 'Compilers, AI systems and hackathon builds, each with a write-up.' },
   hackathons: { title: 'Hackathon wins', line: '10 prize-winning projects at hackathons across Texas and beyond.' },
-  hackutd: { title: 'Directing HackUTD', line: 'December 2025 to December 2026: 1,200+ hackers and a 45-member team.' },
+  hackutd: { title: 'Directing HackUTD', line: 'January 2026 to November 2026: 1,200+ hackers and a 45-member team.' },
 } as const;
 
 export type OgCard = keyof typeof ogCards;

@@ -31,8 +31,8 @@ export const experience = [
     logo: 'hackutd.png',
     /** Its own page on this site. */
     page: { href: '/hackutd/', label: 'More on HackUTD' },
-    role: 'Director (previously Experience Organizer, January 2024 – November 2025)',
-    period: 'December 2025 – December 2026',
+    role: 'Director (previously Experience Organizer, January 2024 – January 2026)',
+    period: 'January 2026 – November 2026',
     location: 'Dallas, TX',
     highlights: [
       'Led a 45-member team organizing HackUTD, one of the largest student hackathons in the US, with 1,200+ participants, 15+ sponsors and more than $50,000 in prizes.',
