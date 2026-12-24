@@ -23,6 +23,7 @@ const alts: Record<string, string> = {
   'dishbrain-playground': 'Fluorescence-style picture of a dish of simulated green and magenta neurons, with a glowing Pong paddle and ball playing across them.',
   'jev-calibration-lab': 'Swiss-style poster: a black column says 76% sure and a taller red column beside it says 92% right.',
   'wetware-emulator': 'Beige 1970s oscilloscope in daylight: a green trace shows a pulse and a burst of spikes. Masking tape under the tube reads: not real neurons.',
+  'organoid-reservoir': 'A glossy peach jelly sphere half sunk in shallow aqua water, with hundreds of small seeds inside, some glowing, and ripples spreading from it.',
   adaptrees: 'An oak card-catalogue drawer: the brass label reads Database_Title_ once, and colored tabs sort the cards behind it by four letters.',
   destina: 'Tina, a small wheeled robot with a witch hat and a winking screen face, in a pink game-show wheel on yellow rays.',
   quantumloans: 'Banknote-style line engraving: a coin marked with the bitcoin sign and the word collateral sits in a teal and violet rosette beside the word LOAN.',
