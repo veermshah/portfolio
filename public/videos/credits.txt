@@ -2,7 +2,7 @@ Credits for the project films on veermshah.com
 
 Films: made in code for Veer Shah's portfolio. Each film shows the project's own interface, output or data.
 
-Music: played by Riff, Veer's own music app (https://github.com/veermshah/riff). Three films are exceptions:
+Music: played by Riff, Veer's own music app (https://github.com/veermshah/riff). Exceptions:
 - Hack Stash: the music is synthesized for the film without samples.
 - Wetware Emulator: the sound is made from the project's own simulated electrodes, with a synthesizer written for the film.
 - Organoid Reservoir: sung by the nine speakers of the Japanese Vowels dataset (M. Kudo, J. Toyama and M. Shimbo,
