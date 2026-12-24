@@ -2,8 +2,12 @@ Credits for the project films on veermshah.com
 
 Films: made in code for Veer Shah's portfolio. Each film shows the project's own interface, output or data.
 
-Music: played by Riff, Veer's own music app (https://github.com/veermshah/riff). The Hack Stash film is the exception:
-its music is synthesized for the film without samples.
+Music: played by Riff, Veer's own music app (https://github.com/veermshah/riff). Exceptions:
+- Hack Stash: the music is synthesized for the film without samples.
+- Wetware Emulator: the sound is made from the project's own simulated electrodes, with a synthesizer written for the film.
+- Organoid Reservoir: sung by the nine speakers of the Japanese Vowels dataset (M. Kudo, J. Toyama and M. Shimbo,
+  UCI Machine Learning Repository, https://doi.org/10.24432/C5NS47), Creative Commons Attribution 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The voices are rebuilt from the numbers the dataset stores.
 Instrument samples: FluidR3 by Frank Wen, through midi-js-soundfonts, Creative Commons Attribution 3.0
 (https://creativecommons.org/licenses/by/3.0/). Notes are resampled, filtered and mixed.
 Drum and percussion samples: the Sonic Pi sample library, public domain (CC0).

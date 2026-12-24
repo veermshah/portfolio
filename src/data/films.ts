@@ -21,17 +21,47 @@ interface Film {
 }
 
 const films: Record<string, Film> = {
+  proofsnap: {
+    caption: 'A pencil doodle in a hard hat jumps on each step of a handwritten proof. Step 1 holds. Step 2 tears.',
+    alt: 'A handwritten proof on squared paper is photographed and turned into Lean code. A doodle in a hard hat jumps on each step, falls through step 2, and lands on minus 3, the number that proves it wrong.',
+    seconds: 45,
+    uploaded: '2026-12-24T11:11:58Z',
+  },
   riff: {
     caption: 'You play a few chords, Claude writes a band around them, and Riff puts your part back if a reply changes it.',
     alt: 'Print-style animation: a yellow finger plays chords, the notes wind onto a cassette reel, a pink and blue band prints around them, and the Riff app keeps the yellow part unchanged when the band turns darker.',
     seconds: 38,
     uploaded: '2026-12-23T17:48:19Z',
   },
+  lumvar: {
+    caption: 'A stranger\'s email is a drop of red ink. It runs through an AI agent\'s code until the Lumvar compiler seals the page.',
+    alt: 'Red ink spreads through clear water over printed code, from read_email to the prompt, the reply and toward send_email. A glass slab stops it, the compiler prints error L0400, and its four numbered steps match the ink\'s route.',
+    seconds: 43,
+    uploaded: '2026-12-24T11:11:56Z',
+  },
   cambrian: {
     caption: 'An engraved plate of Cambrian animals comes alive. Each one is a trading agent, drawn from its genome in a simulated run.',
     alt: 'Hand-tinted engravings of Cambrian animals swim, divide and are struck out as a tide rises and falls. A family tree fills the margin, the project\'s site replays the same run, and a brass balance with eight weights settles level.',
     seconds: 45,
     uploaded: '2026-12-23T19:49:37Z',
+  },
+  'wetware-emulator': {
+    caption: 'A 1970s oscilloscope that runs in your browser: practice on 1,000 simulated neurons before you use real ones.',
+    alt: 'A beige bench oscilloscope draws a dish of firing neurons in green light. One bad pulse wipes it out, so the dish turns into the web app, where the same pulse goes faster and faster until the cells go quiet, and the session prints out as a script.',
+    seconds: 45,
+    uploaded: '2026-12-24T11:12:02Z',
+  },
+  'organoid-reservoir': {
+    caption: 'A simulated blob of brain cells names the speaker 96.5% of the time. Then the film takes the cells away, and the score goes up.',
+    alt: 'A peach jelly sphere sits in shallow water inside a crown of electrodes and flashes as a voice plays. A glass pipette sucks it up, the electrodes stay, and the same test scores 97.6% without it. Then the sphere is dropped back in.',
+    seconds: 45,
+    uploaded: '2026-12-24T11:12:03Z',
+  },
+  adaptrees: {
+    caption: 'A wall of oak card drawers explains a database index: cut the repeated words off once, and it fits in a third of the space.',
+    alt: 'Stop motion with a library card catalogue. Every card starts with the same words, so a paper cutter slices them off and they go on the drawer\'s label. Two cabinets fill with the same million titles, and the smaller one finishes first.',
+    seconds: 45,
+    uploaded: '2026-12-24T11:12:00Z',
   },
   destina: {
     caption: 'Tina, a small robot in a black hat, hosts a paper game show; then the board flips to show the parts Veer built.',
