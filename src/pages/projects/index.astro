@@ -1,13 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
-import { projects } from '../../data/projects';
+import { rankedProjects as all } from '../../data/projects';
 import { profile } from '../../data/profile';
 import { breadcrumbs, jsonLd, personRef, schemaIds } from '../../lib/seo';
-
-// Shipped work and award winners first, prototype sessions last (same rule as the home page sheet).
-const isPrototype = (p: (typeof projects)[number]) => Boolean(p.prototype);
-const all = [...projects].sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
 
 const pageUrl = new URL('/projects/', Astro.site).href;
 const ids = schemaIds(Astro.site);

@@ -14,7 +14,6 @@ import netSculpture from '../assets/photos/net-sculpture.jpg';
 export type HeroFrame = {
   src: string;
   srcset: string;
-  mobileSrc: string;
   mobileSrcset: string;
   width: number;
   height: number;
@@ -59,7 +58,6 @@ const LOCAL: { src: ImageMetadata; place?: string; alt: string }[] = [
 
 let pending: Promise<HeroFrame[]> | undefined;
 
-/** The hero photos, lead first. Shared by the hero and the page head (which preloads the lead). */
 export function getHeroFrames() {
   return (pending ??= load());
 }
@@ -79,7 +77,6 @@ async function load(): Promise<HeroFrame[]> {
       return {
         src: unsplashUrl(p.raw, 1920),
         srcset: HERO_WIDTHS.filter((w) => w <= p.width).map((w) => `${unsplashUrl(p.raw, w)} ${w}w`).join(', '),
-        mobileSrc: unsplashCrop(p.raw, 960, fx),
         mobileSrcset: mobileWidths.map((w) => `${unsplashCrop(p.raw, w, fx)} ${w}w`).join(', '),
         width: p.width,
         height: p.height,
@@ -107,7 +104,6 @@ async function load(): Promise<HeroFrame[]> {
       return {
         src: image.src,
         srcset: image.srcSet.attribute,
-        mobileSrc: crop.src,
         mobileSrcset: crop.srcSet.attribute,
         width: src.width,
         height: src.height,

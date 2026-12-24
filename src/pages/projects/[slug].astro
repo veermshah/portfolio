@@ -293,7 +293,7 @@ const structuredData = {
     )
   }
 
-  <p class="ask">Questions about {p.title}? <a href={profile.links.find((l) => l.label === 'Email')?.href}>Email me</a></p>
+  <p class="ask">Questions about {p.title}? <a href={profile.links.find((l) => l.label === 'Email')?.href}>Email me</a> or <a href={profile.schedulingUrl} target="_blank" rel="noopener">schedule a meeting</a>.</p>
 
   <nav class="strip" aria-label="More projects">
     {

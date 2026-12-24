@@ -1,5 +1,5 @@
 /**
- * Every project on the site lives here. The home page lists them in array
+ * Every project on the site lives here. The home page lists them in editorial
  * order, and each one gets a page at /projects/<slug>.
  *
  * Images go in src/assets/projects/<slug>/ and are referenced by file name.
@@ -289,7 +289,7 @@ export const projects: Project[] = [
       'A programming language for AI agents whose compiler rejects prompt-injection flows to privileged tools and proves KV-cache memory and token cost before anything runs.',
     role: { kind: 'Solo' },
     stack: ['Rust', 'Type systems', 'Abstract interpretation', 'LLM inference'],
-    live: 'https://lumvar.veermickey.com',
+    live: 'https://lumvar-lang.vercel.app',
     code: 'https://github.com/veermshah/lumvar',
     extra: [
       { label: 'Blog post', href: 'https://blog.veermshah.com/lumvar-language' },
@@ -325,9 +325,14 @@ export const projects: Project[] = [
       mine: 'navigation backend, agent tools, Modal pipeline, assistant chat',
     },
     stack: ['Swift', 'ARKit', 'Python', 'FastAPI', 'Modal', 'Next.js', 'OpenAI', 'Elasticsearch'],
-    live: 'https://wander-htn.vercel.app',
-    code: 'https://github.com/veermshah/hackthenorth',
-    extra: [{ label: 'Blog post', href: 'https://blog.veermshah.com/wander-hack-the-north' }, { label: 'Devpost', href: 'https://devpost.com/software/wander-hlqxz2' }],
+    live: 'https://wander.veermshah.com',
+    code: 'https://github.com/veermshah/Wander',
+    extra: [
+      { label: 'Hackathon code', href: 'https://github.com/veermshah/hackthenorth' },
+      { label: 'Original demo', href: 'https://wander-htn.vercel.app' },
+      { label: 'Blog post', href: 'https://blog.veermshah.com/wander-hack-the-north' },
+      { label: 'Devpost', href: 'https://devpost.com/software/wander-hlqxz2' },
+    ],
     problem:
       'GPS stops at the door. A white cane finds the ground in front of you, but it can’t say which hallway leads to room 3B. We wanted to add the layer the cane was never meant to cover, and let someone you trust help from anywhere.',
     built: [
@@ -338,7 +343,7 @@ export const projects: Project[] = [
       'Caleb Bae led the web app, Alan Roybal led the iOS app and the Niantic SDK integration, and Ayro Escobar built the marketing site.',
     ],
     results: [
-      'Built by four people in one weekend; the helper web app is live.',
+      'Four of us built the original app in one weekend. The current version lets you practice a route in your browser and runs on your phone.',
       'End to end: scan, align, propose the graph, publish, localize at about 5 Hz, route, and speak cues while walking.',
     ],
     images: [
@@ -379,6 +384,7 @@ export const projects: Project[] = [
       'An autonomous agent for Kaggle competitions: it profiles the data, freezes validation, runs experiments for hours, and submits only with my approval.',
     role: { kind: 'Solo' },
     stack: ['Python', 'LightGBM', 'XGBoost', 'CatBoost', 'Optuna', 'PyTorch', 'SQLite', 'Streamlit'],
+    live: 'https://kaggle.veermshah.com',
     code: 'https://github.com/veermshah/kaggle-agent',
     extra: [{ label: 'Blog post', href: 'https://blog.veermshah.com/kaggle-agent' }],
     problem:
@@ -1009,3 +1015,19 @@ export const projects: Project[] = [
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
+
+// One editorial order for Selected work, More projects and the filterable index.
+// Lead with technical depth and measurable outcomes. Unranked additions follow in source order.
+const projectOrder = [
+  'lumvar', 'adaptrees', 'proofsnap', 'firelens', 'cambrian', 'wander',
+  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff',
+  'hack-stash', 'dishbrain-playground', 'destina', 'quantumloans',
+  'kaggle-agent', 'habla', 'jev-support-desk', 'jev-calibration-lab',
+  'moneyplant', 'chainfund', 'utdlang', 'hack-odds', 'aerovision',
+  'ebby', 'midpoint', 'charity-clarity', 'whatdoesdafoxsay',
+  'statebench-harness', 'popup-optimizer', 'fog-map', 'dynaflow-orchestrator',
+];
+const rank = new Map(projectOrder.map((slug, index) => [slug, index]));
+export const rankedProjects = [...projects].sort((a, b) =>
+  (rank.get(a.slug) ?? rank.size) - (rank.get(b.slug) ?? rank.size)
+);

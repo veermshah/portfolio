@@ -23,6 +23,20 @@ export default function blogHost({ host, mainHosts = [], aliasHosts = [], canoni
             status: 308,
             headers: { Location: `${canonicalOrigin}/$1` },
           })),
+          // Only portfolio pages use directory URLs. Blog posts and the textbook have their own conventions.
+          ...mainHosts.flatMap((main) => {
+            const redirect = (src, path) => ({
+              src,
+              has: [{ type: 'host', value: main }],
+              status: 308,
+              headers: { Location: canonicalOrigin + path },
+            });
+            return [
+              redirect('^/sitemap[.]xml$', '/sitemap-index.xml'),
+              redirect('^/index[.]html$', '/'),
+              redirect('^/(about|hackathons|hackutd|photography|projects(?:/(?!veer(?:/|$))[a-z0-9-]+)?)(?:/index[.]html)?$', '/$1/'),
+            ];
+          }),
           // Already-prefixed paths, shared build assets, the project films and the IndexNow key files pass through unchanged.
           { src: '^/(blog(?:/.*)?|_astro/.*|_vercel/.*|videos/.*|favicon\\.(?:svg|ico)|apple-touch-icon\\.png|og\\.png|[0-9a-f]{32}\\.txt)$', has: onBlog, continue: true },
           { src: '^/(?!blog(?:/|$)|_astro/|_vercel/|videos/|favicon\\.(?:svg|ico)$|apple-touch-icon\\.png$|og\\.png$|[0-9a-f]{32}\\.txt$)(.*)$', has: onBlog, dest: '/blog/$1', continue: true },
