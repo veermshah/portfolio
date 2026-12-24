@@ -30,6 +30,7 @@ export const profile = {
   /** Used for <meta name="description"> on the home page. */
   description:
     'Veer Mickey Shah (Veer Shah) is a software engineer and UT Dallas master’s student graduating in May 2027, with internships at Capital One and Fidelity.',
+  schedulingUrl: 'https://cal.com/veermshah',
   links: [
     { label: 'GitHub', href: 'https://github.com/veermshah' },
     { label: 'Devpost', href: 'https://devpost.com/veermickey' },

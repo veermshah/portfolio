@@ -1,10 +1,8 @@
-// Slow crossfade between a few of Veer's photos behind the home hero. Only the first photo is in
+// Slow crossfade between a few of Veer's photos behind the home hero. Only the first photo is active in
 // the HTML; the rest load a few seconds after the page has loaded, and only on a decent connection without
 // Save-Data. No crossfade with reduced motion. Pauses off screen and in a hidden tab.
 
 const HOLD_MS = 7000;
-
-type Frame = { src: string; srcset: string; mobileSrcset?: string; page?: string; place?: string; alt?: string };
 
 export function initHeroPhotos() {
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -14,13 +12,11 @@ export function initHeroPhotos() {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? '')) return;
 
-  let rest: Frame[] = [];
-  try {
-    rest = JSON.parse(stage.dataset.frames ?? '[]');
-  } catch {}
+  const rest = stage.querySelectorAll('template');
   if (!rest.length) return;
 
-  const first = stage.querySelector<HTMLImageElement>('.hero-photo')!;
+  const first = stage.querySelector<HTMLImageElement>('.hero-photo');
+  if (!first) return;
   // The credit names the place in the photo on screen and links to it on Unsplash.
   const credit = hero.querySelector<HTMLElement>('[data-photo-link]');
   const frames: HTMLImageElement[] = [first];
@@ -52,29 +48,11 @@ export function initHeroPhotos() {
   };
 
   const loadRest = () => {
-    rest.forEach((frame, i) => {
-      // Same shape as the lead: a picture with the phone crop as its source.
-      const picture = document.createElement('picture');
-      if (frame.mobileSrcset && stage.dataset.media) {
-        const source = document.createElement('source');
-        source.media = stage.dataset.media;
-        source.sizes = '100vw';
-        source.srcset = frame.mobileSrcset;
-        picture.append(source);
-      }
-      // The img goes into the picture before it gets a src, so a phone fetches only the crop.
-      const img = new Image();
-      picture.append(img);
-      img.className = 'hero-photo';
-      img.alt = frame.alt ?? '';
-      img.decoding = 'async';
-      img.sizes = first.sizes;
-      img.srcset = frame.srcset;
-      img.src = frame.src;
-      if (frame.page) img.dataset.page = frame.page;
-      if (frame.place) img.dataset.place = frame.place;
+    rest.forEach((template, i) => {
+      const img = template.content.querySelector('img')!;
       frames.push(img);
-      stage.append(picture);
+      stage.append(template.content);
+      template.remove();
       img.decode().then(() => {
         ready.add(i + 1);
         if (!timer) schedule();

@@ -10,47 +10,38 @@ import ProjectLinks from '../components/ProjectLinks.astro';
 import Hero from '../components/Hero.astro';
 import HeroPortrait from '../components/HeroPortrait.astro';
 import { profile } from '../data/profile';
-import { projects } from '../data/projects';
+import { rankedProjects as projects } from '../data/projects';
 import { categoriesByProject } from '../data/project-categories';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { awardStrings, hackathonWins } from '../data/hackathons';
 import { mentions } from '../data/mentions';
 import { thumbFor } from '../data/thumbs';
 import { jsonLd } from '../lib/seo';
-import { getHeroFrames, HERO_SIZES, HERO_MOBILE_MEDIA } from '../lib/hero-photos';
-
 const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/experience/*.{jpg,png}', { eager: true });
 
 for (const project of projects) {
   if (!categoriesByProject[project.slug]?.length) throw new Error(`Missing categories for ${project.slug}`);
 }
 
-const featured = [
-  { slug: 'proofsnap', label: 'Product', detail: 'Photo of a handwritten proof in, a Lean 4 check of every step out.' },
-  { slug: 'lumvar', label: 'Compiler engineering', detail: 'Prompt-injection safety and KV-cache budgets, checked at compile time.' },
-  { slug: 'dishbrain-playground', label: 'Experimental work', detail: 'Controlled experiments with paired seeds, ablations and held-out evaluation.' },
-  { slug: 'wander', label: 'Accessibility', detail: 'Indoor navigation with a voice guide, 3D mapping and deterministic routing.' },
-  { slug: 'destina' },
-  { slug: 'quantumloans' },
-].map((feature: { slug: string; label?: string; detail?: string }) => {
-  const project = projects.find((project) => project.slug === feature.slug);
-  if (!project) throw new Error(`Missing featured project: ${feature.slug}`);
-  return { project, label: project.award ?? '', detail: feature.detail ?? project.pitch };
-});
+const highlights: Record<string, string> = {
+  lumvar: 'A compiler that checks prompt-injection risks and KV-cache budgets before an AI agent runs.',
+  adaptrees: 'A C++ database index with up to 2× faster inserts than a textbook B+tree at one million keys.',
+  proofsnap: 'Photo of a handwritten proof in, a Lean 4 check of every step out.',
+  firelens: 'Satellite imagery and Gemini to assess wildfire damage, evaluated on 4,214 buildings.',
+  cambrian: 'A Go simulation where trading agents compete and evolve across generations.',
+  wander: 'Indoor navigation with a voice guide, 3D mapping and deterministic routing.',
+};
+const featured = projects.slice(0, 6).map((project) => ({
+  project,
+  label: project.award,
+  detail: highlights[project.slug] ?? project.pitch,
+}));
 // Same places and order as the menu and footer; Unsplash lives on the Photography page.
 const links = ['GitHub', 'LinkedIn', 'Devpost', 'Resume']
   .map((label) => profile.links.find((l) => l.label === label))
   .filter((l): l is { label: string; href: string } => Boolean(l?.href));
-// The sheet holds everything not already shown in Selected work. Prototype sessions go last so
-// shipped work and award winners lead.
-const featuredSlugs = new Set(featured.map((f) => f.project.slug));
-const isPrototype = (p: (typeof projects)[number]) => Boolean(p.prototype);
-const sheetAll = projects.filter((p) => !featuredSlugs.has(p.slug)).sort((a, b) => Number(isPrototype(a)) - Number(isPrototype(b)));
-// The home page shows a short sheet; the full, filterable list lives on /projects/.
-const sheet = sheetAll.slice(0, 8);
+const sheet = projects.slice(featured.length, featured.length + 8);
 const siteUrl = new URL('/', Astro.site).href;
-// The lead hero photo is the page's largest paint, so the head preloads it.
-const [heroLead] = await getHeroFrames();
 // Same 640x800 portrait at a stable, descriptive URL (public/veer-mickey-shah.jpg) for structured data and the image sitemap.
 const stablePortrait = new URL('/veer-mickey-shah.jpg', Astro.site).href;
 const structuredData = {
@@ -91,8 +82,8 @@ const structuredData = {
         {
           '@type': 'OrganizationRole',
           roleName: 'Director',
-          startDate: '2025-12',
-          endDate: '2026-12',
+          startDate: '2026-01',
+          endDate: '2026-11',
           memberOf: { '@type': 'Organization', name: 'HackUTD', url: 'https://hackutd.co' },
         },
       ],
@@ -121,13 +112,15 @@ const structuredData = {
 <Base title={`${profile.name} (${profile.shortName}), software engineer, UT Dallas`} description={profile.description} wide>
   <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(structuredData)} />
   {profile.sameAs.map((href) => <link slot="head" rel="me" href={href} />)}
-  <link slot="head" rel="preload" as="image" href={heroLead.mobileSrc} imagesrcset={heroLead.mobileSrcset} imagesizes="100vw" media={HERO_MOBILE_MEDIA} fetchpriority="high" />
-  <link slot="head" rel="preload" as="image" href={heroLead.src} imagesrcset={heroLead.srcset} imagesizes={HERO_SIZES} media="(min-width: 48rem)" fetchpriority="high" />
   <Hero>
     <h1 id="hero-name" class="display" data-reveal style="--reveal-i: 1"><span>Veer</span> <span>Mickey Shah</span></h1>
     <p class="tagline" data-reveal style="--reveal-i: 2">{profile.tagline}</p>
     <p class="tagline seeking" data-reveal style="--reveal-i: 3">{profile.seeking}</p>
-    <div slot="actions" class="hero-actions"><ContactButton icon={false} /><a class="button is-outline" href="/resume.pdf">Resume</a></div>
+    <div slot="actions" class="hero-actions">
+      <ContactButton icon={false} />
+      <a class="button is-outline" href="/resume.pdf">Resume</a>
+      <a class="button is-outline" href={profile.schedulingUrl} target="_blank" rel="noopener">Schedule a meeting</a>
+    </div>
   </Hero>
 
   <section id="about" class="about" aria-labelledby="about-heading">
@@ -243,9 +236,10 @@ const structuredData = {
   <section class="contact-section" aria-labelledby="contact-heading">
     <div class="contact-inner" data-rise>
       <h2 id="contact-heading">Let’s talk</h2>
-      <p>Questions about a project, an opportunity, or an idea to build together? Send me an email.</p>
+      <p>Questions about a project, an opportunity, or an idea to build together?</p>
       <div class="contact-actions">
         <ContactButton />
+        <a class="button" href={profile.schedulingUrl} target="_blank" rel="noopener">Schedule a meeting</a>
         <ul class="contact-links" aria-label="Elsewhere">
           {links.map((l) => <li><a class="icon-link" href={l.href}><LinkIcon name={l.label} />{l.label}</a></li>)}
         </ul>
@@ -317,7 +311,9 @@ const structuredData = {
     letter-spacing: -0.04em;
     text-shadow: 0 2px 30px rgb(0 0 0 / 0.3);
   }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .hero-actions :global(.button) { justify-content: center; }
+  .hero-actions a:last-child { grid-column: 1 / -1; }
   .display span { display: block; }
   .tagline.seeking { margin-top: 0.35rem; font-weight: 700; }
   .tagline { margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem); max-width: 48rem; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3125rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 12px rgb(0 0 0 / 0.4); text-wrap: pretty; }
@@ -453,6 +449,7 @@ const structuredData = {
   .contact-section h2 { font-size: var(--step-display); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; }
   .contact-section p { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); max-width: 34rem; font-size: var(--step-1); line-height: 1.5; color: color-mix(in srgb, var(--c-ink) 78%, var(--c-bg)); text-wrap: pretty; }
   .contact-actions { margin-top: clamp(1.75rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+  .contact-actions > a.button { --bg: var(--c-bg); --ink: var(--c-ink); }
   .contact-section :global(.button.is-primary) { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
   .contact-section :global(.button.is-primary::before) { background: var(--c-bg); }
   .contact-section :global(.button.is-primary:hover) { color: var(--c-ink); }
