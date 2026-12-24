@@ -114,12 +114,12 @@ export const projects: Project[] = [
     built: [
       'Drag a file onto the notch and it opens to hold it. The shelf keeps a reference to the file instead of a copy, so you can drag one file or the whole stack back out, AirDrop it or zip it.',
       'Closed, the notch shows small live activities on either side of the camera: the song playing, a timer, a call about to start. The window is resized to the shape you can see, so it doesn’t block clicks on the menu bar.',
-      'Buddy, off by default, answers questions about your screen with your own Claude API key. Hold Control and Option, ask out loud, and a second cursor flies to the button it means. Speech is transcribed on the Mac, and the key stays in the Keychain.',
+      'Buddy, off by default, answers questions about your screen with your own Claude API key. Hold Control and Option, ask out loud, and a second cursor flies to the button it means and circles it. Speech is transcribed on the Mac, and the key stays in the Keychain.',
       'Claude Code can ask for permission in the notch, where you pick Allow Once or Deny. Nothing is approved for you, and if you ignore it the question goes back to the terminal.',
       'A release workflow builds one app for Apple silicon and Intel, renders new screenshots, and updates the download page and the update feed.',
     ],
     results: [
-      'Free to download for macOS 13 or later, with or without a notch. Version 0.9.18 came out in December 2026.',
+      'Free to download for macOS 13 or later, with or without a notch. Version 0.9.20 came out in December 2026.',
       'No accounts and no analytics. The README lists every network request the app makes and what is in it.',
       'It isn’t notarized by Apple yet, so macOS asks you to approve it the first time you open it.',
       'The feature ideas came partly from other notch apps, which the README credits. Playback from browsers and other apps uses the open-source mediaremote-adapter.',
@@ -1052,7 +1052,7 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 // Lead with technical depth and measurable outcomes. Unranked additions follow in source order.
 const projectOrder = [
   'lumvar', 'adaptrees', 'proofsnap', 'firelens', 'cambrian', 'wander',
-  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff',
+  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff', 'goldennotch',
   'hack-stash', 'dishbrain-playground', 'destina', 'quantumloans',
   'kaggle-agent', 'habla', 'jev-support-desk', 'jev-calibration-lab',
   'moneyplant', 'chainfund', 'utdlang', 'hack-odds', 'aerovision',

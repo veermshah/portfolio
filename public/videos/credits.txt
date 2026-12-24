@@ -8,6 +8,8 @@ Instrument samples: FluidR3 by Frank Wen, through midi-js-soundfonts, Creative C
 (https://creativecommons.org/licenses/by/3.0/). Notes are resampled, filtered and mixed.
 Drum and percussion samples: the Sonic Pi sample library, public domain (CC0).
 
+GoldenNotch film: its music, a desert blues, is written and synthesized for the film, without Riff or samples.
+
 Sound effects: made for the films, or from SFX Kit by Wyzowl, public domain (CC0).
 
 Narration in the Jev Support Desk film: a synthetic voice, Kokoro (Apache 2.0).

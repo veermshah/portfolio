@@ -11,6 +11,7 @@ import type { Project } from './projects';
 const alts: Record<string, string> = {
   proofsnap: 'A pencilled proof on squared paper: step 1 is ticked, step 2 is circled hard in red with a counterexample beside it, and a red pen lies across the corner.',
   riff: 'A blue risograph-style cassette with patterned pink and yellow reels, labeled as a music studio where Claude writes the band.',
+  goldennotch: 'A Mac\'s notch playing music hides a desert sun. PDF, KEY and ZIP files stand in the sand and a photo flies up toward the notch.',
   'agent-job-tracker-mcp': 'A split-flap station board reads No, Agent A has this one. Agent A\'s ticket says acquired true, Agent B\'s says acquired false.',
   'fog-map': 'Sunlit peaks above a sea of fog; three red dashed routes leave one tent and climb to three different summits, each marked with a flag.',
   'dynaflow-orchestrator': 'Three glass jars of painted wooden marbles under toy robots: one robot\'s jar holds a small handful, two teams of three have filled theirs far higher.',
