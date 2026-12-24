@@ -100,6 +100,38 @@ export const projects: Project[] = [
     images: [{ file: 'demo-loop.webp', alt: 'Riff with its Late Night Tape demo loop open at 84 BPM in A minor, with drum, bass, Rhodes and melody tracks and the Claude composer panel', caption: 'The demo loop, ready to remix' }, { file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
   },
   {
+    slug: 'goldennotch',
+    title: 'GoldenNotch',
+    year: 2026,
+    pitch:
+      'A Mac app that turns the notch into a drop-down panel: park files there, see what’s playing and what’s next, and ask Claude about whatever is on your screen.',
+    role: { kind: 'Solo' },
+    stack: ['Swift', 'SwiftUI', 'AppKit', 'ScreenCaptureKit', 'Claude API', 'Sparkle', 'GitHub Actions'],
+    live: 'https://goldennotch.veermickey.com',
+    code: 'https://github.com/veermshah/notch-shelf',
+    problem:
+      'The notch takes up the middle of the menu bar and does nothing. It’s also the easiest spot on the screen to reach, because the pointer stops at the top edge. I wanted the small things I kept switching apps for to live there. It began as a file shelf called Notch Shelf, and the repo still has that name.',
+    built: [
+      'Drag a file onto the notch and it opens to hold it. The shelf keeps a reference to the file instead of a copy, so you can drag one file or the whole stack back out, AirDrop it or zip it.',
+      'Closed, the notch shows small live activities on either side of the camera: the song playing, a timer, a call about to start. The window is resized to the shape you can see, so it doesn’t block clicks on the menu bar.',
+      'Buddy, off by default, answers questions about your screen with your own Claude API key. Hold Control and Option, ask out loud, and a second cursor flies to the button it means and circles it. Speech is transcribed on the Mac, and the key stays in the Keychain.',
+      'Claude Code can ask for permission in the notch, where you pick Allow Once or Deny. Nothing is approved for you, and if you ignore it the question goes back to the terminal.',
+      'A release workflow builds one app for Apple silicon and Intel, renders new screenshots, and updates the download page and the update feed.',
+    ],
+    results: [
+      'Free to download for macOS 13 or later, with or without a notch. Version 0.9.20 came out in December 2026.',
+      'No accounts and no analytics. The README lists every network request the app makes and what is in it.',
+      'It isn’t notarized by Apple yet, so macOS asks you to approve it the first time you open it.',
+      'The feature ideas came partly from other notch apps, which the README credits. Playback from browsers and other apps uses the open-source mediaremote-adapter.',
+    ],
+    images: [
+      { file: 'home.webp', alt: 'The open notch panel: a song with playback controls, the weather, the next meeting with a Join button, and 5 hours 10 minutes of battery left', caption: 'The Home section, rendered by the app with sample data' },
+      { file: 'shelf.webp', alt: 'The file shelf holding six files, with a stack tile for dragging them all and an AirDrop All button', caption: 'The shelf. The first tile drags out all the files at once' },
+      { file: 'agents.webp', alt: 'A Claude Code request to run a build command, with Allow Once and Deny buttons and a countdown', caption: 'A Claude Code request waiting for an answer' },
+      { file: 'buddy.webp', alt: 'A short chat in the notch where Claude explains a build error in the terminal', caption: 'Asking Buddy about an error on screen (sample chat)' },
+    ],
+  },
+  {
     slug: 'agent-job-tracker-mcp',
     title: 'Agent Job Tracker MCP',
     year: 2026,
@@ -1020,7 +1052,7 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 // Lead with technical depth and measurable outcomes. Unranked additions follow in source order.
 const projectOrder = [
   'lumvar', 'adaptrees', 'proofsnap', 'firelens', 'cambrian', 'wander',
-  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff',
+  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff', 'goldennotch',
   'hack-stash', 'dishbrain-playground', 'destina', 'quantumloans',
   'kaggle-agent', 'habla', 'jev-support-desk', 'jev-calibration-lab',
   'moneyplant', 'chainfund', 'utdlang', 'hack-odds', 'aerovision',

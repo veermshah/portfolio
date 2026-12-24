@@ -69,6 +69,12 @@ const films: Record<string, Film> = {
     seconds: 45,
     uploaded: '2026-12-23T19:49:36Z',
   },
+  goldennotch: {
+    caption: 'A Mac\'s notch runs a whole desert: it plays the music, parks files, pastes, dims the sun and answers a coding agent at night.',
+    alt: 'A Mac screen shows wide dunes under a black notch. Pointing at the notch opens panels that play music, hold files, paste clips, dim the sun and answer a coding agent. At the end the sun slides behind the notch and rims it in gold.',
+    seconds: 45,
+    uploaded: '2026-12-24T13:14:00Z',
+  },
   'hack-stash': {
     caption: 'A getaway game you steer with your bare hands, and a real vault on the table that you have to crack.',
     alt: 'Inked comic hands grip an invisible wheel, a red car turns through a 3D San Antonio, a map shows three vaults, a box wrapped in printed hundred-dollar bills is cracked with a joystick and a word, then the police close in and the hands go up.',
