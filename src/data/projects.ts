@@ -100,6 +100,39 @@ export const projects: Project[] = [
     images: [{ file: 'demo-loop.webp', alt: 'Riff with its Late Night Tape demo loop open at 84 BPM in A minor, with drum, bass, Rhodes and melody tracks and the Claude composer panel', caption: 'The demo loop, ready to remix' }, { file: 'studio.webp', alt: 'Riff studio in the browser: composer panel, transport with BPM, key, bars and swing, and Arrange and Lyrics tabs', caption: 'The web build, before a loop is composed' }],
   },
   {
+    slug: 'speed-heads',
+    title: 'Speed Heads',
+    year: 2026,
+    pitch:
+      'A small draft model, trained on one DGX Spark, that makes a 33B language model write 1.5 to 2.2 times faster by guessing the next few tokens for it to check.',
+    role: { kind: 'Solo' },
+    stack: ['Python', 'PyTorch', 'vLLM', 'EAGLE-3', 'Speculative decoding', 'CUDA', 'DGX Spark'],
+    code: 'https://github.com/veermshah/speed-heads',
+    extra: [
+      { label: 'Model on Hugging Face', href: 'https://huggingface.co/veermshah/Nanbeige4.3-33B-EAGLE3' },
+      { label: 'Write-up', href: 'https://github.com/veermshah/speed-heads/blob/main/docs/blog/speed-heads-v0.md' },
+      { label: 'Benchmark results', href: 'https://github.com/veermshah/speed-heads/blob/main/docs/results/spark-m3-m4.md' },
+    ],
+    problem:
+      'A 33B model at full BF16 precision is about 66 GB, and a DGX Spark has to read all of it from memory for every token. That capped Nanbeige4.3-33B at 3.7 tokens per second for one request, with the GPU mostly waiting on memory. If a small model guesses several tokens and the big one checks them in a single pass, each read can produce more than one token.',
+    built: [
+      'An EAGLE-3 draft head: one transformer layer that reads the big model’s hidden states at three depths and proposes the next few tokens. The big model keeps the guesses it agrees with and replaces the first one it doesn’t.',
+      'Training data in the model’s own voice. Nanbeige4.3-33B wrote the answers to 10,000 prompts on a rented H200, and I trimmed them to 25 million tokens. The prompts were checked against the benchmark sets so no test questions leaked in.',
+      'Training on one Spark with vLLM’s `speculators` library: 1.43 TB of saved hidden states, then three epochs in 20 h 56 min. The CPU and GPU share one pool of memory, so every long job ran under a guard that stops it before the machine runs out.',
+      'A benchmark harness for vLLM that compares token IDs, not just text, and builds every results table from the run logs. It caught a doubled start token that vLLM was adding to each prompt.',
+    ],
+    results: [
+      'Faster than plain decoding by 1.87 to 2.21 times on math (GSM8K), 1.93 to 2.04 times on code (HumanEval) and 1.54 to 1.61 times on chat (MT-Bench), at batch sizes 1, 4 and 16.',
+      'Ahead of DFlash2, another draft model for the same LLM, in all nine tests, by 3% to 22%. I tuned the draft length for my head and ran DFlash2 at the length it was trained with.',
+      'In vLLM’s batch-invariant mode, all 516 outputs compared matched the big model’s own output token for token.',
+      'Each speed test ran once, on a DGX Spark only. My goal was 2 times faster at batch sizes 1 and 4; it got there on code, on math only at batch size 1, and not on chat.',
+    ],
+    images: [
+      { file: 'speedup.png', alt: 'Bar chart of speedup over plain decoding at 1, 4 and 16 requests at once. The EAGLE-3 head reaches 2.21, 1.87 and 1.91 on math, 2.03, 2.04 and 1.93 on code, and 1.61, 1.61 and 1.54 on chat; DFlash2 is lower in every case.', caption: 'Speedup over plain decoding, for this head and DFlash2' },
+      { file: 'acceptance.png', alt: 'Line chart of how often drafted tokens are accepted. The first guess is accepted 67% of the time on math, 62% on code and 46% on chat, falling to between 7% and 19% by the fourth guess.', caption: 'How often each guess in a row is accepted' },
+    ],
+  },
+  {
     slug: 'agent-job-tracker-mcp',
     title: 'Agent Job Tracker MCP',
     year: 2026,
@@ -1020,7 +1053,7 @@ export const projectBySlug = (slug: string) => projects.find((p) => p.slug === s
 // Lead with technical depth and measurable outcomes. Unranked additions follow in source order.
 const projectOrder = [
   'lumvar', 'adaptrees', 'proofsnap', 'firelens', 'cambrian', 'wander',
-  'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff',
+  'speed-heads', 'organoid-reservoir', 'agent-job-tracker-mcp', 'wetware-emulator', 'riff',
   'hack-stash', 'dishbrain-playground', 'destina', 'quantumloans',
   'kaggle-agent', 'habla', 'jev-support-desk', 'jev-calibration-lab',
   'moneyplant', 'chainfund', 'utdlang', 'hack-odds', 'aerovision',
