@@ -89,6 +89,7 @@ export const projectTitlePhrases: Record<string, string> = {
   proofsnap: 'Lean 4 checks for handwritten proofs',
   riff: 'AI music studio in the browser',
   'speed-heads': 'Faster LLM inference',
+  goldennotch: 'Mac notch file shelf and AI',
   firelens: 'Wildfire damage assessment',
   quantumloans: 'Crypto-backed lending',
   adaptrees: 'Variable-length key B+tree',

@@ -69,6 +69,10 @@ const { film, title } = Astro.props;
     line-height: 1.25;
     transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
   }
+  /* On a phone the button would hide a corner of the picture, so it sits under it. */
+  @media (max-width: 40rem) {
+    .film-play { position: static; display: flex; justify-content: center; }
+  }
   .film:hover .film-play, .film:focus-visible .film-play { background: var(--ink); color: var(--bg); }
   .film-length { font-weight: 400; font-variant-numeric: tabular-nums; }
 </style>
